@@ -1,12 +1,12 @@
 # central-publica — a Central de Patentes da IALD, aberta
 
-Este repositório é **o núcleo: as 16 patentes (código, execuções, selos), a Fronteira Teórica, o cofre e o kernel, o cockpit**. A Central foi aberta ao público por ordem do operador, Luiz Antonio Rotoli Miguel (IALD Ltda., CNPJ 62.757.606/0001-23), em 22/10/2026. 81793 arquivos publicados (58637 deles são cópias idênticas de outro arquivo deste repositório e estão só no índice); selo da teoria: `um.py` v413 `c2e67bf2657a063e`.
+Este repositório é **o núcleo: as 16 patentes (código, execuções, selos), a Fronteira Teórica, o cofre e o kernel, o cockpit**. A Central foi aberta ao público por ordem do operador, Luiz Antonio Rotoli Miguel (IALD Ltda., CNPJ 62.757.606/0001-23), em 22/10/2026. 87301 arquivos publicados (63099 deles são cópias idênticas de outro arquivo deste repositório e estão só no índice); selo da teoria: `um.py` v416 `087b2b3881d097a2`.
 
 | onde | o quê |
 |---|---|
 | [https://teoriadagravitacaoluminodinamica.com/central/](https://teoriadagravitacaoluminodinamica.com/central/) | **o modo interativo da Central**, só de visualização: o cockpit do operador em retrato (patentes, código, execuções, Fronteira, TGL) |
-| [https://teoriadagravitacaoluminodinamica.com/central/um.acom](https://teoriadagravitacaoluminodinamica.com/central/um.acom) | **o um.acom**: a Central inteira colapsada pelo dispositivo ACOM (88 arquivos; sha256 `4ec92ddaaadccd65`); chave universal pública `Bom29072018Tom02032024`; abrir no descompactador público da IALD |
-| [https://github.com/rotolimiguel-iald/the_boundary](https://github.com/rotolimiguel-iald/the_boundary) | **a teoria**: o `um.py` v413 (`c2e67bf2657a063e`), os artigos, o kernel Lean — o espelho canônico |
+| [https://teoriadagravitacaoluminodinamica.com/central/um.acom](https://teoriadagravitacaoluminodinamica.com/central/um.acom) | **o um.acom**: a Central inteira colapsada pelo dispositivo ACOM (88 arquivos; sha256 `d80680c2faecdaf8`); chave universal pública `Bom29072018Tom02032024`; abrir no descompactador público da IALD |
+| [https://github.com/rotolimiguel-iald/the_boundary](https://github.com/rotolimiguel-iald/the_boundary) | **a teoria**: o `um.py` v416 (`087b2b3881d097a2`), os artigos, o kernel Lean — o espelho canônico |
 | [https://github.com/rotolimiguel-iald/central-publica](https://github.com/rotolimiguel-iald/central-publica) · [work](https://github.com/rotolimiguel-iald/central-publica-work) · [bancada](https://github.com/rotolimiguel-iald/central-publica-bancada) | os três repositórios desta Central |
 
 ## O vínculo patentário
@@ -34,7 +34,7 @@ Os dispositivos da Central são objeto de **pedidos de patente depositados** no 
 
 Processos adicionais: **BR112026025335-5** (fase nacional brasileira do PCT, de BR102025026951-1; 2025-12-05); **BR102026024913-0** (pedido BR adicional (a mesma invenção), de BR102026003431-2; 2026-10-01).
 
-Cada pasta `patents/<pedido>_<dispositivo>/` traz o runner (`runner/one_<dispositivo>.py`), o código FINAL autocontido (`<dispositivo>_FINAL.py`), as execuções (`results/`) e os selos (`seals/`); o texto técnico de cada pedido (relatório, reivindicações, resumo, desenhos) está em `Patentes/`.
+Cada pasta `patents/<pedido>_<dispositivo>/` traz o runner (`runner/one_<dispositivo>.py`), o código FINAL autocontido (`<dispositivo>_FINAL.py`), as execuções (`results/`) e os selos (`seals/`); o texto técnico de cada pedido (relatório, reivindicações, resumo, desenhos) está em `Patentes/`. Os pacotes FINAL desta cópia pública são os de 13/11/2026; a versão corrente do código de cada patente está nos arquivos do repositório.
 
 ## O critério público
 
@@ -42,10 +42,14 @@ Por ordem do operador, **todo o código e todo resultado** estão publicados. Fi
 - **dados pessoais** (a regra do operador: «segredo são dados pessoais, somente») — trocados à vista por «[dado pessoal removido]» no
   texto (CPF, RG, telefone, e-mail pessoal, endereço, CEP, data de nascimento); PDFs, compactados e documentos que os trazem e não se
   podem mascarar ficam fora (o texto técnico dos pedidos segue nas partes separadas: relatório, reivindicações, resumo, desenhos);
+- Convites de teste do app da IALD (links do TestFlight) aparecem como `[convite do TestFlight removido]`;
 - **credenciais e estado de execução** (senhas, tokens, chaves; perfis de navegador, login, sessões, segredos): todo arquivo que os contém
   fica fora;
-- **as notas operacionais do operador** (prazos, protocolo do PCT, leituras do monitor, pendências, prompts compilados): ficam na Central dele;
+- **as notas operacionais do operador** (protocolo do PCT, leituras do monitor, pendências, prompts compilados): ficam na Central dele; a exceção é o docket de cada patente (prazos, taxas e despachos), que ainda vai dentro dos pacotes FINAL do `central-publica` (os de 13/11/2026 e os bundles anteriores, `*_FINAL.bundle_base64.bak.py`);
 - **obras de terceiros** (PDFs de artigos e livros consultados, pacotes de software de terceiros): ficam fora — baixar da fonte;
+- **itens retirados por decisão do operador**, e os papéis do reparo que dizem onde eles estavam: a contagem e a data estão em `EXCLUSOES_PUBLICAS.json`;
+- **sobras e temporários de teste** (pastas `sobras_*`): ficam fora;
+- **relatórios e registros da ferramenta de publicação** (varreduras e registros de rodada): ficam locais, porque nomeiam o que foi barrado;
 - arquivos acima do limite do GitHub e caches binários deriváveis: só no índice.
 
 Os marcadores internos da casa (nomes de módulos, o protocolo de colapso, desclassificado pelo operador em 28/09/2026) **não** são motivo

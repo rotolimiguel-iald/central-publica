@@ -1,0 +1,68 @@
+{
+ "schema": "iald.custodia.pilar_quantico_ao_lado/v1",
+ "versao": "v415",
+ "quando": "2026-11-26",
+ "por": "claude-site-custodia",
+ "o_que": "a execução do pilar quântico calculada nesta rodada (mode COMPUTE), copiada da área temporária do rito para o cofre, AO LADO do um_unificado_v415 (que não se sobrescreve); os três arquivos pinados no selo (quantum_pillar_v384) conferem por sha256",
+ "achado": "V415-P03 da verificação independente (work\\custodia_v415_26nov\\VERIFICACAO_INDEPENDENTE_v415\\)",
+ "origem": "C:\\t\\k415\\rodada\\quantum_pillar\\run_20261126_032138_2f825e4f",
+ "run_id": "2f825e4f3010473890b623f9dbf11d15",
+ "chave": "75dc30bc9cc8d330e31f99ca",
+ "arquivos": [
+  {
+   "arquivo": "cpuref.json",
+   "bytes": 124915,
+   "sha256": "26148e5ec2bb22f0bbbd8e3d95f68114561cfd573a85f20cb7a7fbd41ba6b375",
+   "pinado_no_selo": true
+  },
+  {
+   "arquivo": "cpuref.json.sha256",
+   "bytes": 64,
+   "sha256": "a28429d9facb3212c5733e286cca9346961751db518bae31e1dd4e1d43aed81a",
+   "pinado_no_selo": false
+  },
+  {
+   "arquivo": "cpuref.stderr.txt",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "pinado_no_selo": false
+  },
+  {
+   "arquivo": "details.jsonl",
+   "bytes": 6806656,
+   "sha256": "72a4caf515b9ce1377b0cefa3a99fea94961738cd864b2d014b4975997299617",
+   "pinado_no_selo": true
+  },
+  {
+   "arquivo": "progress.json",
+   "bytes": 171,
+   "sha256": "bb5469b61ce2ec2a257366dea43cbce91548e695aafd45df53111f5c51bbf01e",
+   "pinado_no_selo": false
+  },
+  {
+   "arquivo": "result.json",
+   "bytes": 29885,
+   "sha256": "45f6461a5e8790d6f64f8537100b67939ccb88b35e7c980e7d6248682b0fe226",
+   "pinado_no_selo": true
+  },
+  {
+   "arquivo": "result.json.sha256",
+   "bytes": 64,
+   "sha256": "e70bb52635e9526e9e48a3de0b5139d1cdb6f1f387925f84cf491256da09d4da",
+   "pinado_no_selo": false
+  },
+  {
+   "arquivo": "result_partial.json",
+   "bytes": 28893,
+   "sha256": "63ca123c67439627eda69fd92330d9b9e84f334db53101722a1c44df9d3c358c",
+   "pinado_no_selo": false
+  },
+  {
+   "arquivo": "worker_stdout.txt",
+   "bytes": 562,
+   "sha256": "02946776c142f0ce33afd59f928dc3b8b41b6c8e91da009f8079b00f3210337c",
+   "pinado_no_selo": false
+  }
+ ],
+ "le_se": "[COMPUTED]: cálculo do sistema aberto da teoria, não medição; não decide nada do gate. Validade, não creditação."
+}

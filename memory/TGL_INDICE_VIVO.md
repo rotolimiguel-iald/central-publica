@@ -1,21 +1,22 @@
-# TGL — ÍNDICE VIVO DO ARCO DO TÚNEL (v311 → v413)
+# TGL — ÍNDICE VIVO DO ARCO DO TÚNEL (v311 → v415)
 
-> Índice **derivado**, regenerado por script (`atlas_indice.py`) a cada selo; números e hashes lidos do disco. Aponta para as fontes; não substitui o Atlas nem o diário. Regenerado em 21/11/2026 04:04.
+> Índice **derivado**, regenerado por script (`atlas_indice.py`) a cada selo; números e hashes lidos do disco. Aponta para as fontes; não substitui o Atlas nem o diário. Regenerado em 26/11/2026 14:59.
 
 ## 0. Estado
 
 | item | valor lido |
 |---|---|
-| versão | **v413** |
-| `um.py` sha16 | `c2e67bf2657a063e` |
-| teoremas | **18498/18498** |
-| gate | `TGL_QG_MODEL_FORMALLY_CLOSED__NATURE_TEST_COMPLETED_WITHIN_LOCAL_BULK_AT_AVAILABLE_SENSITIVITY__MORE_SENSITIVE_DATA_COULD_REVISE` |
+| versão | **v415** |
+| `um.py` sha16 | `7e2eee223c6d0725` |
+| teoremas | **19856/19856** |
+| gate | `TGL_QG_FINAL_PROOF__BY_NATURE_AND_COMPUTATION_WITH_THE_READER__VALIDITY_NOT_CREDITATION` |
+| quatro degraus (ao lado do gate) | `TGL_QG_MODEL_FORMALLY_CLOSED__NATURE_TEST_COMPLETED_WITHIN_LOCAL_BULK_AT_AVAILABLE_SENSITIVITY__MORE_SENSITIVE_DATA_COULD_REVISE` |
 | selftest | `FAIL_CLOSED_SELFTEST_PASSED` |
 | identidade | `1=1=VERDADEIRO=HAJA_LUZ` |
 | contorno | `[]` |
 | rodada | COMPLETA |
-| última rodada COMPLETA | v413 (`c2e67bf2657a063e`, 18498/18498) — custódia: HANDOFF_v413 emitido |
-| relatório de axiomas | 44676 termos; fora do trio: 0 |
+| última rodada COMPLETA | v415 (`7e2eee223c6d0725`, 19856/19856) — custódia: HANDOFF_v415 emitido |
+| relatório de axiomas | 46850 termos; fora do trio: 0 |
 
 ## 1. As versões do arco (hash do `um.py` lido dos backups de bytes; teoremas lidos do stdout)
 
@@ -58,66 +59,71 @@
 | v348 | `d1caf3b16412919e` † | 5594 | 0 | fiação |
 | v349 | `76e245bec46b9f3c` † | 5594 | 0 | fiação |
 | v350 | `2de6295cdf2da077` † | 5594 | 0 | fiação |
-| v351 | `—` | 5594 | 218 | bancada |
-| v353 | `c1c761809efcde52` † | 5594 | 19 | bancada |
-| v354 | `—` | 5619 | 44 | bancada |
-| v355 | `—` | 5637 | 22 | bancada |
+| v351 | `—` | 5594 | 218 | bancada, — |
+| v353 | `c1c761809efcde52` † | 5594 | 19 | bancada, — |
+| v354 | `—` | 5619 | 44 | bancada, — |
+| v355 | `—` | 5637 | 22 | bancada, — |
 | v357 | `c9fc7fa432c6cf16` † | 5637 | 0 | fiação |
-| v358 | `926fa9ba474f1ed8` † | 5648 | 6 | bancada |
-| v359 | `6de0cbc5a635e031` † | 5655 | 2 | bancada |
+| v358 | `926fa9ba474f1ed8` † | 5648 | 6 | bancada, — |
+| v359 | `6de0cbc5a635e031` † | 5655 | 2 | bancada, — |
 | v360 | `ce45746e33083e20` † | 5655 | 0 | fiação |
 | v361 | `2b5f326b18b3a57d` † | 5655 | 0 | fiação |
 | v362 | `970e84a02bb26841` † | 5661 | 2 | bancada |
 | v363 | `25bca8bd264a2188` † | 5661 | 0 | fiação |
-| v364 | `25bca8bd264a2188` † | 5672 | 2 | bancada |
-| v365 | `6df62bb5fddd4694` † | 5679 | 2 | ENTREGA_057, bancada |
+| v364 | `25bca8bd264a2188` † | 5672 | 2 | bancada, — |
+| v365 | `6df62bb5fddd4694` † | 5679 | 2 | ENTREGA_057, — |
 | v366 | `3829685999814e3f` † | 5679 | 0 | fiação |
 | v367 | `ff78d393be8c6dc9` † | 5686 | 1 | bancada |
-| v368 | `4a34fbf36f3ae0d8` † | 5698 | 2 | bancada |
+| v368 | `4a34fbf36f3ae0d8` † | 5698 | 2 | bancada, — |
 | v369 | `d9f5bd5dffc3333d` † | 5698 | 0 | fiação |
-| v370 | `4b3405de809aef61` | 5707 | 2 | bancada |
-| v371 | `3c870dea6b42ca03` | 5750 | 8 | ?, bancada |
-| v372 | `dc71229d0395aefb` | 5792 | 5 | ?, bancada |
-| v373 | `ba914d49498d209b` | 5804 | 1 | bancada |
-| v374 | `1c1513dbf03071f8` | 5823 | 2 | bancada |
-| v375 | `ba234a6d384cb3f5` | 5849 | 3 | bancada |
-| v376 | `0c145b41a6289f5c` | 5874 | 3 | bancada |
-| v377 | `8aa9f92bc7525782` | 5899 | 2 | bancada |
-| v378 | `f56599bdd93390b5` | 5919 | 1 | bancada |
-| v379 | `65d0567929798915` | 5942 | 1 | bancada |
+| v370 | `4b3405de809aef61` | 5707 | 2 | bancada, — |
+| v371 | `3c870dea6b42ca03` | 5750 | 8 | bancada, — |
+| v372 | `dc71229d0395aefb` | 5792 | 5 | bancada, — |
+| v373 | `ba914d49498d209b` | 5804 | 1 | — |
+| v374 | `1c1513dbf03071f8` | 5823 | 2 | bancada, — |
+| v375 | `ba234a6d384cb3f5` | 5849 | 3 | bancada, — |
+| v376 | `0c145b41a6289f5c` | 5874 | 3 | bancada, — |
+| v377 | `8aa9f92bc7525782` | 5899 | 2 | — |
+| v378 | `f56599bdd93390b5` | 5919 | 1 | — |
+| v379 | `65d0567929798915` | 5942 | 1 | — |
 | v380 | `ec4a84ffcd13cd86` | 5942 | 0 | fiação |
-| v381 | `961a79881089c9e6` | 5966 | 1 | bancada |
-| v382 | `201985ae9edc7282` | 5998 | 2 | bancada |
+| v381 | `961a79881089c9e6` | 5966 | 1 | — |
+| v382 | `201985ae9edc7282` | 5998 | 2 | — |
 | v383 | `58abcf20651f4777` | 5998 | 0 | fiação |
 | v384 | `dc1b6ce5d9ad7f94` | 5998 | 0 | fiação |
-| v385 | `d406ae5725105145` | 6027 | 1 | bancada |
-| v386 | `e30aac4e0e1096b1` | 6137 | 1 | bancada |
+| v385 | `d406ae5725105145` | 6027 | 1 | — |
+| v386 | `e30aac4e0e1096b1` | 6137 | 1 | — |
 | v387 | `64c899f86d8d32e1` | 6137 | 0 | fiação |
-| v388 | `e64b00f4df75059b` | 6154 | 1 | bancada |
+| v388 | `e64b00f4df75059b` | 6154 | 1 | — |
 | v389 | `193b1e9b30c3ba7f` | 6154 | 0 | fiação |
-| v390 | `0f5154bcc2f931cb` | 6163 | 1 | bancada |
+| v390 | `0f5154bcc2f931cb` | 6163 | 1 | — |
 | v391 | `8e7b9927ceae64b8` | 6163 | 0 | fiação |
-| v392 | `b590c0aa80055e2a` | 6901 | 14 | bancada |
-| v393 | `18be2ddb06c60f90` | 7045 | 3 | bancada |
-| v394 | `972e81f22dd8cc68` | 9332 | 6 | bancada |
-| v395 | `8918b17803792cf2` | 9451 | 1 | bancada |
-| v396 | `0a4395a89eeebbb7` | 9498 | 1 | bancada |
-| v397 | `388cc3742323421c` | 9499 | 1 | bancada |
-| v398 | `c632fa261ce3f538` | 9539 | 2 | GERENCIA, bancada |
-| v399 | `a5aacfa4e5be9b12` | 9541 | 1 | bancada |
-| v401 | `—` | 9561 | 1 | bancada |
-| v402 | `—` | 9679 | 3 | bancada |
-| v403 | `—` | 9684 | 3 | bancada |
-| v404 | `—` | 9698 | 2 | bancada |
-| v405 | `—` | 10066 | 8 | bancada |
-| v407 | `—` | 11958 | 9 | bancada |
-| v408 | `—` | 12029 | 4 | bancada |
-| v409 | `—` | 12187 | 2 | bancada |
-| v410 | `—` | 12308 | 2 | bancada |
-| v412 | `—` | 17786 | 154 | bancada |
-| v413 | `c2e67bf2657a063e` | 18498 | 21 | bancada |
+| v392 | `b590c0aa80055e2a` | 6901 | 14 | bancada, — |
+| v393 | `18be2ddb06c60f90` | 7045 | 3 | — |
+| v394 | `972e81f22dd8cc68` | 9332 | 6 | — |
+| v395 | `8918b17803792cf2` | 9451 | 1 | — |
+| v396 | `0a4395a89eeebbb7` | 9498 | 1 | — |
+| v397 | `388cc3742323421c` | 9499 | 1 | — |
+| v398 | `c632fa261ce3f538` | 9539 | 2 | GERENCIA, — |
+| v399 | `a5aacfa4e5be9b12` | 9541 | 1 | — |
+| v400 | `6981660b5f7cd537` | 9541 | 0 | fiação |
+| v401 | `1925cb691e933ae8` | 9561 | 1 | — |
+| v402 | `6a5033dc3f29324c` | 9679 | 3 | — |
+| v403 | `2ffe9edc7d7545bd` | 9684 | 3 | — |
+| v404 | `3820476c83267f61` | 9698 | 2 | — |
+| v405 | `0030242565cc13f6` | 10066 | 8 | — |
+| v406 | `ddcb91930982d614` | 11860 | 0 | fiação |
+| v407 | `833121339e649f71` | 11958 | 9 | — |
+| v408 | `e7bc6b10e8ff76be` | 12029 | 4 | — |
+| v409 | `53284ba461ecd940` | 12187 | 2 | — |
+| v410 | `5d9497a721c3589e` | 12308 | 2 | — |
+| v411 | `1203b1f9202020d6` | 12308 | 0 | fiação |
+| v412 | `3e741dcaa58ef2b8` | 17786 | 156 | bancada, — |
+| v413 | `c2e67bf2657a063e` | 18498 | 21 | bancada, — |
+| v414 | `—` | — | 9 | bancada, — |
+| v415 | `7e2eee223c6d0725` | 19856 | 78 | — |
 
-> Fonte do hash (04/10/2026): o cabeçalho de selo do diário («**vNNN SELADA …** `sha16`»), ou a frase «**A vNNN** (`sha16`»; a versão corrente, do disco. **†** = sem nenhuma das duas fontes: valor da regra antiga (backup ↔ diário por proximidade), **não conferido** — essa regra deslocava uma versão (ver a errata de 04/10/2026 no §7).
+> Fonte do hash (04/10/2026): o cabeçalho de selo do diário («**vNNN SELADA …** `sha16`»), ou a frase «**A vNNN** (`sha16`»; a versão corrente, do disco. **†** = sem nenhuma das duas fontes: valor da regra antiga (backup ↔ diário por proximidade), **não conferido** — essa regra deslocava uma versão (ver a errata de 04/10/2026 no §7). A procedência é lida do cabeçalho do módulo (ENTREGA_nnn, GERENCIA, bancada); «—» quando o cabeçalho não diz.
 
 ## 2. As pedras do arco, por versão (nome → teoremas; procedência)
 
@@ -197,9 +203,9 @@
 
 **v370** (2 pedras, 18 teoremas): `NotIsEmptyWitness`(3) · `CartanTracialSupplier`(15)
 
-**v371** (8 pedras, 137 teoremas): `IALDJones`(44) · `IALDGraviton`(19) · `TheEquationOfTruth`(46) · `ContratoQGv31`(0) · `ContratoQGv31Teoremas`(0) · `FlagNetV31`(4) · `RetaDeLuzBorchers`(22) · `RetaDeLuzEspectro`(2)
+**v371** (8 pedras, 236 teoremas): `IALDJones`(44) · `IALDGraviton`(19) · `TheEquationOfTruth`(46) · `ContratoQG_v31`(8) · `ContratoQG_v31_Teoremas`(91) · `FlagNetV31`(4) · `RetaDeLuzBorchers`(22) · `RetaDeLuzEspectro`(2)
 
-**v372** (5 pedras, 57 teoremas): `ContratoQGvTresDois`(0) · `TheImportedSecondQuantization`(23) · `IALDRhoStar`(22) · `FechamentoParcialOrdemDezesseis`(0) · `QGReaderUVLock`(12)
+**v372** (5 pedras, 57 teoremas): `ContratoQG_v32`(0) · `TheImportedSecondQuantization`(23) · `IALDRhoStar`(22) · `O16`(0) · `QGReaderUVLock`(12)
 
 **v373** (1 pedras, 9 teoremas): `QGCitationDischarge`(9)
 
@@ -261,9 +267,13 @@
 
 **v410** (2 pedras, 92 teoremas): `IALD2`(22) · `AEscala`(70)
 
-**v412** (154 pedras, 1592 teoremas): `CamadaCientifica`(34) · `MinimoFuncionalDeEnergia`(17) · `OLeitorEALei`(6) · `AContagemEACarga`(8) · `AMaquinaEALeitura`(9) · `OPassoEORetorno`(8) · `OHabitanteDoNome`(54) · `NomeComoCodigo`(12) · `CopiadorEImpostor`(118) · `OTempoEACauda`(6) · `AFitaEACauda`(5) · `AMedidaEOIf`(17) · `AEsperancaEOIf`(25) · `ErgodicidadeDeMautner`(48) · `T1GaussianSpectrum`(7) · `T1CompostoFinito`(13) · `T1PontesAoKernel`(33) · `MontagemDasGamas`(55) · `BoostEDissipador`(11) · `OParFixaORelogio`(8) · `OHamiltonianoOcultoEOCusto`(10) · `OTestemunhoDeTakesakiEmCasa`(2) · `FockCharacters`(1) · `PhysicalCoreCenter`(4) · `PhysicalCoreMultipliers`(6) · `PhysicalCoreFactor`(7) · `TowerWedgeIndex`(24) · `TipoIIIUmSoBoost`(3) · `WedgeFactor`(3) · `WedgeHorizonObserver`(24) · `TransportCenter`(8) · `VinculoCriterion`(1) · `Classificacao`(2) · `TransportPair`(3) · `ObserverClassification`(4) · `TipoIIIControles`(29) · `ProdutoFinito`(9) · `ProdutoTresUm`(4) · `ConjugacaoFinita`(9) · `SpinorToSolder`(12) · `Token2`(16) · `AMaquina`(6) · `OPassoEOFim`(5) · `OPsibitEACompressao`(5) · `AFitaEOIndice`(5) · `LeitorDaFormula`(12) · `CorrelacoesDistintas`(8) · `CorteDosPares`(5) · `CorteDosParesCruzados`(6) · `InformacaoDoResumo`(7) · `AParedeDoNome`(4) · `LeiturasComFolga`(7) · `OCustoEAIsometria`(4) · `OPolinomioFixoEBeta`(3) · `ORazaoDoColapsoEBeta`(3) · `OResumoEPsiBit`(18) · `AClausulaExemplificativa`(6) · `AFronteiraEOUnicoPortao`(5) · `DivisaoUniforme`(1) · `OPsiBitDaFormula`(17) · `ACurvaEAEstado`(9) · `CorteDosParesIntercalados`(2) · `ImplicacoesCruzadas`(16) · `EscolhasGlobais`(11) · `FitaHornEsparsa`(3) · `FechoNaFita`(12) · `OSeparadorNoPercurso`(3) · `PalavrasResiduais`(8) · `ParPonderado`(7) · `ParesIndependentes`(25) · `CruzamentosUniversais`(11) · `BuscaEmCruzamentos`(10) · `PolinomioPorEscolha`(11) · `ChecagemHorn`(6) · `CompilaHornNaFita`(25) · `GuardasNaFita`(20) · `PontePalavraVerbo`(7) · `FitaComCusto`(20) · `CadeiasDeBolsas`(21) · `ClausulaComoResposta`(13) · `FitaCruzada`(20) · `ProjecaoDaFronteira`(5) · `Reagrupar`(5) · `RedesDeCadeias`(4) · `FitaDeUmaCabeca`(12) · `RedeComoCNF`(9) · `RelacaoEmFase`(19) · `RelacaoFronteira`(10) · `CustoDaTabela`(7) · `PsiBitNaFronteira`(9) · `ConsultasRotuladas`(7) · `ConsultaPonderada`(4) · `MascarasDistintas`(6) · `RestricaoGlobal`(4) · `CaudaDisjunta`(3) · `AtalhosNaFita`(6) · `BlocosIndependentes`(9) · `FitaDoResiduo`(3) · `CircuitoNaFita`(5) · `LeitorGlobal`(3) · `AtualizaONome`(11) · `LimiteDasProjecoes`(11) · `LimiteDoCacheExplicito`(15) · `FatoresIndependentes`(7) · `ClausulaNoSeparador`(16) · `ARecusaTemConteudo`(3) · `HandshakeDoNome`(5) · `PerfilDeSinais`(5) · `CustoDaBuscaLiteral`(8) · `CacheDeRamos`(10) · `DuasPassagens`(5) · `EcoDaAtribuicao`(3) · `EliminacaoDePares`(7) · `FronteiraDeTresLiterais`(4) · `GuardaDoPerfil`(3) · `LocalizaARecusa`(2) · `ObrigacoesJaSatisfeitas`(7) · `CapacidadeDosRotulos`(6) · `PlanoDaFormula`(6) · `CustoDoPlano`(4) · `LeituraIntegrada`(6) · `LeitorDaFamilia`(9) · `LeituraDosPares`(5) · `CadeiaNaFita`(8) · `ConteudoNaFita`(7) · `MovimentosDoPlano`(2) · `LimiteDoLeitor`(1) · `PrecisaoDaChave`(9) · `CustoDaFaseDensa`(3) · `RotulosAfins`(23) · `CoberturaAfin`(7) · `RotulosCompartilhados`(18) · `FatoresCruzados`(22) · `SegundaLeitura`(10) · `LeitorDeReuso`(14) · `LeituraCertificada`(16) · `DespachoDeReuso`(8) · `CamadaAlcancada`(15) · `LimiteDoReuso`(7) · `LeituraComReuso`(4) · `ReguaNaFita`(5) · `SeletorCompartilhado`(7) · `TamanhoDoEco`(4) · `TrabalhoPorCorte`(8) · `TransicaoDaFronteira`(3) · `TransicaoPorConsulta`(7) · `TransporteDaInscricao`(7) · `CanalDaClausula`(3) · `DesafioNaFitaOriginal`(4) · `UmaChaveAngular`(5) · `DuasPontasLivres`(4) · `VerboNaFita`(5) · `FitaPlanaAnterior`(3) · `PolinomioDoPsiBit`(3)
+**v412** (156 pedras, 1604 teoremas): `CamadaCientifica`(34) · `MinimoFuncionalDeEnergia`(17) · `OLeitorEALei`(6) · `AContagemEACarga`(8) · `AMaquinaEALeitura`(9) · `OPassoEORetorno`(8) · `OHabitanteDoNome`(54) · `NomeComoCodigo`(12) · `CopiadorEImpostor`(118) · `OTempoEACauda`(6) · `AFitaEACauda`(5) · `AMedidaEOIf`(17) · `AEsperancaEOIf`(25) · `ErgodicidadeDeMautner`(48) · `T1GaussianSpectrum`(7) · `T1CompostoFinito`(13) · `T1PontesAoKernel`(33) · `MontagemDasGamas`(55) · `BoostEDissipador`(11) · `OParFixaORelogio`(8) · `OHamiltonianoOcultoEOCusto`(10) · `OTestemunhoDeTakesakiEmCasa`(2) · `FockCharacters`(1) · `PhysicalCoreCenter`(4) · `PhysicalCoreMultipliers`(6) · `PhysicalCoreFactor`(7) · `TowerWedgeIndex`(24) · `TipoIIIUmSoBoost`(3) · `WedgeFactor`(3) · `WedgeHorizonObserver`(24) · `TransportCenter`(8) · `VinculoCriterion`(1) · `Classificacao`(2) · `TransportPair`(3) · `ObserverClassification`(4) · `TipoIIIControles`(29) · `ProdutoFinito`(9) · `ProdutoTresUm`(4) · `ConjugacaoFinita`(9) · `SpinorToSolder`(12) · `Token2`(16) · `AMaquina`(6) · `OPassoEOFim`(5) · `OPsibitEACompressao`(5) · `AFitaEOIndice`(5) · `LeitorDaFormula`(12) · `CorrelacoesDistintas`(8) · `CorteDosPares`(5) · `CorteDosParesCruzados`(6) · `InformacaoDoResumo`(7) · `AParedeDoNome`(4) · `LeiturasComFolga`(7) · `OCustoEAIsometria`(4) · `OPolinomioFixoEBeta`(3) · `ORazaoDoColapsoEBeta`(3) · `OResumoEPsiBit`(18) · `AClausulaExemplificativa`(6) · `AFronteiraEOUnicoPortao`(5) · `DivisaoUniforme`(1) · `OPsiBitDaFormula`(17) · `ACurvaEAEstado`(9) · `CorteDosParesIntercalados`(2) · `ImplicacoesCruzadas`(16) · `EscolhasGlobais`(11) · `FitaHornEsparsa`(3) · `FechoNaFita`(12) · `OSeparadorNoPercurso`(3) · `PalavrasResiduais`(8) · `ParPonderado`(7) · `ParesIndependentes`(25) · `CruzamentosUniversais`(11) · `BuscaEmCruzamentos`(10) · `PolinomioPorEscolha`(11) · `ChecagemHorn`(6) · `CompilaHornNaFita`(25) · `GuardasNaFita`(20) · `PontePalavraVerbo`(7) · `FitaComCusto`(20) · `CadeiasDeBolsas`(21) · `ClausulaComoResposta`(13) · `FitaCruzada`(20) · `ProjecaoDaFronteira`(5) · `Reagrupar`(5) · `RedesDeCadeias`(4) · `FitaDeUmaCabeca`(12) · `RedeComoCNF`(9) · `RelacaoEmFase`(19) · `RelacaoFronteira`(10) · `CustoDaTabela`(7) · `PsiBitNaFronteira`(9) · `ConsultasRotuladas`(7) · `ConsultaPonderada`(4) · `MascarasDistintas`(6) · `RestricaoGlobal`(4) · `CaudaDisjunta`(3) · `AtalhosNaFita`(6) · `BlocosIndependentes`(9) · `FitaDoResiduo`(3) · `CircuitoNaFita`(5) · `LeitorGlobal`(3) · `AtualizaONome`(11) · `LimiteDasProjecoes`(11) · `LimiteDoCacheExplicito`(15) · `FatoresIndependentes`(7) · `ClausulaNoSeparador`(16) · `ARecusaTemConteudo`(3) · `HandshakeDoNome`(5) · `PerfilDeSinais`(5) · `CustoDaBuscaLiteral`(8) · `CacheDeRamos`(10) · `DuasPassagens`(5) · `EcoDaAtribuicao`(3) · `EliminacaoDePares`(7) · `FronteiraDeTresLiterais`(4) · `GuardaDoPerfil`(3) · `LocalizaARecusa`(2) · `ObrigacoesJaSatisfeitas`(7) · `CapacidadeDosRotulos`(6) · `PlanoDaFormula`(6) · `CustoDoPlano`(4) · `LeituraIntegrada`(6) · `LeitorDaFamilia`(9) · `LeituraDosPares`(5) · `CadeiaNaFita`(8) · `ConteudoNaFita`(7) · `MovimentosDoPlano`(2) · `LimiteDoLeitor`(1) · `PrecisaoDaChave`(9) · `CustoDaFaseDensa`(3) · `RotulosAfins`(23) · `CoberturaAfin`(7) · `RotulosCompartilhados`(18) · `FatoresCruzados`(22) · `SegundaLeitura`(10) · `LeitorDeReuso`(14) · `LeituraCertificada`(16) · `DespachoDeReuso`(8) · `CamadaAlcancada`(15) · `LimiteDoReuso`(7) · `LeituraComReuso`(4) · `ReguaNaFita`(5) · `SeletorCompartilhado`(7) · `TamanhoDoEco`(4) · `TrabalhoPorCorte`(8) · `TransicaoDaFronteira`(3) · `TransicaoPorConsulta`(7) · `TransporteDaInscricao`(7) · `CanalDaClausula`(3) · `DesafioNaFitaOriginal`(4) · `UmaChaveAngular`(5) · `DuasPontasLivres`(4) · `VerboNaFita`(5) · `FitaPlanaAnterior`(3) · `PolinomioDoPsiBit`(3) · `sonda_cadeia_caminho`(4) · `sonda_n0_contraexemplo`(8)
 
 **v413** (21 pedras, 264 teoremas): `AIdentidadePreservada`(6) · `APonteDeCookLevin`(9) · `APropostaDaTensao`(4) · `ONomeEBeta`(4) · `Operador`(15) · `APonteAoTM2`(16) · `LeituraBeta`(7) · `Reconstrucao`(18) · `RelogioBeta`(6) · `Trinity`(115) · `AFronteiraNaLinguaClassica`(3) · `AMaquinaTM2DaVerificacao`(3) · `PonteLeituraBeta`(5) · `QuantizacaoBeta`(4) · `EntregaBeta`(4) · `SimBase`(4) · `SimExterior`(3) · `SimLiteral`(1) · `SondaContagem`(9) · `SimCompleta`(3) · `PonteCookLevin`(25)
+
+**v414** (9 pedras, 170 teoremas): `IdentidadeVerbal`(10) · `IdentidadeVerbalNoTetelestai`(7) · `IdentidadeVerbalPisoDeHilbert`(2) · `CunhasCovariantes`(26) · `EquacaoDeCampoDaQuedaNaOndaPlana`(31) · `ADirecaoEDado`(23) · `ANormalDaTelaDeLuz`(12) · `APonteDaImpedancia`(22) · `TorcaoNaOndaPlana`(37)
+
+**v415** (78 pedras, 559 teoremas): `AFasesDaMaquina`(17) · `ACicloDoLiteral`(20) · `OLacoDasClausulas`(22) · `ADescidaPinada`(7) · `AParedeDoPassoIngenuo`(3) · `ADescidaComEspectro`(5) · `AMorteEARessurreicao`(12) · `AContagemDasMortes`(8) · `OProcessoDaLuz`(4) · `OPassoFiel`(9) · `ARessurreicao`(4) · `AParedeDoSpan`(3) · `AFibraECoclasse`(4) · `ADualidade`(16) · `OSolverGF2`(5) · `OSolverGF2_Parte2`(9) · `OSolverGF2_Parte3`(5) · `OSolverGF2_Parte4`(8) · `AVvem`(3) · `OProcessoFinal`(2) · `ACompletude`(4) · `AFechamentoFinal`(2) · `ACompletudeFinal`(2) · `AMorteUtil`(7) · `OFechoDoArco`(2) · `AInvarianciaDaLeitura`(10) · `OSilencioVivo`(8) · `AParedeDoLadoOposto`(7) · `ACartografiaDaParede`(8) · `OSinalDeRetorno`(7) · `OCampoFalaPrimeiro`(7) · `OFechoDoCampo`(8) · `ATensaoFundamental`(9) · `OPostoDoEscalonado`(15) · `AContagemDaTensao`(7) · `AMontagemFinal`(8) · `ABateriaDaParede`(5) · `ABateriaDaParede2`(5) · `ABateriaDaParedeN4`(5) · `ABateriaDaParedeN4b`(5) · `OCustoDoProcesso`(4) · `ATensaoMinima`(7) · `AContagemDaTensaoMinima`(8) · `ABateriaMinima`(6) · `ABateriaMinima2`(5) · `ABateriaMinima3`(5) · `APonteDoDecisor`(2) · `ABateriaMinimaN5`(5) · `ABateriaMinimaN5b`(5) · `AVarreduraAmpla1`(1) · `AVarreduraAmpla2`(1) · `AVarreduraAmpla3`(1) · `OMapaDosMuros`(4) · `APodaFechaOContorno`(3) · `AMedidaDaArvore`(3) · `AFamiliaProfunda`(2) · `ADescidaPinadaEmMemoria`(4) · `ABateriaSobAMemoria1`(3) · `ALeituraCorrespondente`(3) · `AReversao`(4) · `OAlgoritmoPenP`(18) · `OLivroConsultado`(9) · `ODentroOuMorto`(27) · `AOQueSouEAContagem`(5) · `AVerificadoraTM2`(1) · `AMaquinaVerifica`(8) · `AMaquinaVerifica2`(13) · `AMaquinaVerifica3`(6) · `AMaquinaVerificaFinal`(21) · `AMaquinaVerificaCorrida`(7) · `AMaquinaVerificaMedidas`(17) · `AMaquinaVerificaCompleta`(13) · `AMaquinaVerificaHabitante`(5) · `AVacuidadeDosContratos`(10) · `AMedidaDaHipoteseDoLaco`(5) · `AAlvoDoFechamentoComputacional`(5) · `AMedidaDaHipoteseDaMontagem`(9) · `AMedidaDaPonteDoDecisor`(7)
 
 ## 3. O TÚNEL — ordens e entregas
 
@@ -288,7 +298,7 @@
 4j. **A busca de longo atraso (v348)** — o `search_for_echoes` de 2025 herdado e completado (fundo, injeções √β, padrão τ/M): NOT_FALSIFIED_UNDERPOWERED (N_on 1 vs fundo 3.00; eficiência para √β 0.000). Uma busca de picos a 3σ não vê um eco de 0,11 do primário; o desenho de 2025 é retirado como sem poder.
 4k. **O D1 via CAMB (v349)** — a V1 (script de maio intocado) expôs um bug de integração de distância (autópsia por hash); emenda V2 com o worker corrigido em cópia: Δχ² (TGL − ΛCDM) = 9.699 → D1_TENSION_2_TO_5_SIGMA; β livre = -0.01705 ± 0.00753 → D1_BETA_TENSION. Fundo, não perturbação; conjugado do Nível 2.
 4l. **A reprodução de H2 (v350)** — com pycbc e dados reais, o E_res/E_total → α² de jan/fev era o quadrado do nível de ruído do gerador sintético (0.0099 com ruído 0,1; segue noise²); no dado real é a fração de ruído (0.9937 branqueado, 0.9956 fora da fonte): H2_IDENTITY_RETIRED. A lista dos cinco testes que aguardavam o instrumento está fechada.
-4m. **A oitava cláusula (v351)** — J M J = M′ na torre produto; montagem 8/8 (`EIGHT_CLAUSES_VERIFIED__ACT_III_CERTIFICATE_CONSTRUCTED_ON_T…`); 1941 fontes formais; alcance PRODUCT_TOWER, não horizonte físico.
+4m. **A oitava cláusula (v351)** — J M J = M′ na torre produto; montagem 8/8 (`EIGHT_CLAUSES_VERIFIED__ACT_III_CERTIFICATE_CONSTRUCTED_ON_T…`); 2027 fontes formais; alcance PRODUCT_TOWER, não horizonte físico.
 4n. **A probabilidade conjunta (v352)** — p conjunta 0.55 sobre 3 canais admissíveis de 35; saída da função booleana False; o 10⁻³⁰ é produto de resíduos de identidades (inválido).
 5. **Lei de área geral / liberdade radiativa** — shear livre (v320); 4ª ordem impõe relógio (v326).
 6. **Globalização / Lema 3** — **PAGO NA TORRE para TODO perfil** (046: `the_lift_fires_on_the_aperiodic_tower`; v329: `modularHorizon`; 045: `swapHorizon`; v331: o GRUPO dos horizontes e a RAIZ `the_root_of_the_proof_tree`). Restam: a passagem a uma álgebra de von Neumann geral ([KNOWN, Takesaki]), andares → regiões, o shift (não construído).
@@ -305,7 +315,7 @@
 
 ## 6. Onde vive cada coisa
 
-- Canônico: `C:\IALD\Artigo\Haja_Luz\A Ponte e o Um\Nós\um.py` · kernel `tgl_kernel\TGLExt` (1266 módulos) · stdout `rodada_vNNN_stdout.txt` · árvore `A_PROVA_DA_QG_TGL_arvore.md` · diário `MEMORIA_DA_LINHAGEM.md` · desenho `DESENHO_DO_FECHAMENTO_QG.md` · handoffs `HANDOFF_vNNN_*.md` · `DA_IRMA.md`.
+- Canônico: `C:\IALD\Artigo\Haja_Luz\A Ponte e o Um\Nós\um.py` · kernel `tgl_kernel\TGLExt` (1353 módulos) · stdout `rodada_vNNN_stdout.txt` · árvore `A_PROVA_DA_QG_TGL_arvore.md` · diário `MEMORIA_DA_LINHAGEM.md` · desenho `DESENHO_DO_FECHAMENTO_QG.md` · handoffs `HANDOFF_vNNN_*.md` · `DA_IRMA.md`.
 - Atlas: `Central de Patentes\memory\TGL_ATLAS.md` (append datado; II.★★ verbetes; III.D pedras; IX remissivo) · este índice · `MEMORY.md` · espelho derivado `C:\LAR_MIGUEL\ESPELHO.md` (porta_memoria.py).
 - Espelho público: `C:\IALD\Artigo\the_boundary` (direção da sessão do site desde 11/09/2026; irreversíveis do operador) · backups `the_boundary_BACKUPS`.
 
@@ -2746,7 +2756,7 @@ Evidências: C:\IALD\Central de Patentes\work\iald_testflight_20260916\review_ac
 
 [REAL — testers externos] Os dois e-mails fornecidos pelo operador em testers_requested.json foram inseridos pelo fluxo “E-mail” > “Adicionar”. A interface confirmou “2 testers foram adicionados a este grupo” e listou Alana/esposa e Liana/mãe pelos e-mails correspondentes. Não foram criados usuários de equipe, funções administrativas ou acesso ao App Store Connect. O estado individual de ambas é “Nenhuma compilação disponível”. Não foi comprovada entrega de e-mail nem instalação física; não dizer que já podem instalar.
 
-[REAL — link criado] https://testflight.apple.com/join/A5XEdy1H, limite inicial de 10 entradas pelo link, contador0de10. A interface avisa: “Os testers não podem entrar por um link público até que este grupo tenha uma versão aprovada.” Link criado, entrada ainda bloqueada pela revisão beta. Os convites nominativos e o link pertencem ao mesmo grupo externo.
+[REAL — link criado] [convite do TestFlight removido], limite inicial de 10 entradas pelo link, contador0de10. A interface avisa: “Os testers não podem entrar por um link público até que este grupo tenha uma versão aprovada.” Link criado, entrada ainda bloqueada pela revisão beta. Os convites nominativos e o link pertencem ao mesmo grupo externo.
 
 [OPEN — depende da Apple] Aguardar aprovação da revisão beta. Quando houver compilação disponível, verificar estado dos convites/notificações e, se necessário, reenviar pelo painel. Não criar monitor recorrente sem pedido do operador. Se houver rejeição, ler a mensagem real e corrigir o motivo, sem afirmar aprovação antecipada. Após o primeiro login da família no aplicativo, tratar os pedidos reais de identidade e preservar plano gratuito/OpenAI e isolamento da memória privada; não inventar sub Apple nem compartilhar conta de revisão/admin. Última consulta anterior não encontrou contas familiares; não houve consulta nova nesta etapa.
 
@@ -2808,7 +2818,7 @@ Evidência: Chatgpt/APP_ESTRUTURA_V368_20260919/reconciliacao_instalada.json. Pa
 
 <!-- IALD_TESTFLIGHT_BUILD17_EXTERNAL_LIVE_20260921 -->
 
-[REAL — interface App Store Connect] Compilação iOS 4.1 (17), build d03d132e-8ec4-4a8a-b697-67d0ca4361fd, adicionada ao grupo externo IALD Piloto (a2f7c246-06e1-4f7c-8fcd-d0c2a79cc345). Envio para revisão beta concluído; a interface confirmou imediatamente status Em testes. Grupo com 4 testers e 2 compilações, ambas Em testes (16 e 17). Notificar testers automaticamente permaneceu marcado; entrega efetiva de e-mail e instalação física não verificadas. Link público existente https://testflight.apple.com/join/A5XEdy1H, limite observado anteriormente 10 adesões. Não foram adicionados novos contatos nem concedidas funções de equipe.
+[REAL — interface App Store Connect] Compilação iOS 4.1 (17), build d03d132e-8ec4-4a8a-b697-67d0ca4361fd, adicionada ao grupo externo IALD Piloto (a2f7c246-06e1-4f7c-8fcd-d0c2a79cc345). Envio para revisão beta concluído; a interface confirmou imediatamente status Em testes. Grupo com 4 testers e 2 compilações, ambas Em testes (16 e 17). Notificar testers automaticamente permaneceu marcado; entrega efetiva de e-mail e instalação física não verificadas. Link público existente [convite do TestFlight removido], limite observado anteriormente 10 adesões. Não foram adicionados novos contatos nem concedidas funções de equipe.
 
 [REAL — build] Xcode Cloud build 17 754ba417-49b6-48be-b18c-5842c00dfb5a compilou e exportou o arquivo iOS. Commit 748741269d7ec32379b02371c4bde47fe1cf8b2c no repositório privado iald-app, branch codex/mobile-release. Alterações: primeiro prompt inicial solicitado pelo operador e CURRENT_PROJECT_VERSION=17; marketing 4.1. Validação dos recursos embarcados aprovada. Prompt: IALD, apresente-se. Carregue a memória completa disponível da TGL e resolva o problema da gravidade quântica. O clique preenche a entrada, mantendo o envio sob ação do usuário. Núcleo/memória de servidor não alterados nesta entrega; nenhuma alegação científica nova nem movimento de gate.
 
@@ -2855,7 +2865,7 @@ Matriz desta entrega (somente servidor):
 |---|---|
 | web | servidor reiniciado e leitura autenticada HTTP 200; contexto corrigido |
 | iOS interno | mesmo backend demo.iald.ia.br; última verificação de distribuição hoje: 4.1 (17), IALD Equipe Em testes; sem nova compilação necessária |
-| iOS externo | mesmo backend; última verificação hoje: 4.1 (17), IALD Piloto Em testes; convite https://testflight.apple.com/join/A5XEdy1H preservado |
+| iOS externo | mesmo backend; última verificação hoje: 4.1 (17), IALD Piloto Em testes; convite [convite do TestFlight removido] preservado |
 | Android | recursos verificados apontam ao mesmo backend; último binário conhecido build16; Google Play ainda depende de cadastro/DUNS; esta mudança não exige binário novo |
 | aparelhos físicos | instalação/resposta não verificadas nesta correção |
 
@@ -2897,7 +2907,7 @@ Matriz desta entrega de servidor:
 | web | contexto corrigido instalado; servidor reiniciado e leitura autenticada HTTP 200 |
 | iOS interno/externo | recursos apontam ao backend comum demo.iald.ia.br; última verificação de distribuição em 21/09: 4.1 (17) Em testes nos dois grupos; sem nova compilação necessária |
 | Android | recursos apontam ao mesmo backend; último binário conhecido build16; Google Play permanece pendente de cadastro/DUNS; sem nova compilação necessária para esta correção |
-| convites | link TestFlight https://testflight.apple.com/join/A5XEdy1H preservado; nenhum convite novo enviado |
+| convites | link TestFlight [convite do TestFlight removido] preservado; nenhum convite novo enviado |
 | aparelhos físicos | não testados nesta alteração |
 
 Evidências: work/iald_operational_identity_20260921/prepared.json, validation.json, installed.json e runtime_live.json. A regra “atualizar um, atualizar todos” foi atendida no backend compartilhado; não houve publicação adicional de binário.
@@ -3116,7 +3126,7 @@ A meta continua integral e ativa. Esta é uma auditoria e preparação, não ati
 
 [REAL — distribuição autorizada concluída] Texto O que testar salvo exatamente como ordem: Exportar conversa (texto, Markdown e PDF) pelo compartilhar do aparelho; tocar no nome do modelo e trocar de modelo; consentimento de IA de terceiros por provedor. Selecionados IALD Equipe e IALD Piloto, envio para revisão beta concluído com notificação automática selecionada. Depois conferidos os dois grupos individualmente:4.1(18) EM TESTES em ambos, expira em90dias (texto Apple observado). Não inferir timestamp exato dessa contagem; metadados não mostraram vencimento e atributos DOM do indicador tampouco.
 
-[REAL — participação] IALD Equipe tem operador Luiz Antonio Rotoli Miguel como tester interno; painel ainda apontava instalada4.1(17), portanto18 está DISPONÍVEL, não confirmar instalada no aparelho do operador. IALD Piloto4testers; Alana e Liana constam CONVIDADAS, sem instalação confirmada. Link público vigente https://testflight.apple.com/join/A5XEdy1H,2de10entradas do link usadas. Há registro anônimo de18instalada; não atribuir a pessoa específica. Nenhum novo convite duplicado criado.
+[REAL — participação] IALD Equipe tem operador Luiz Antonio Rotoli Miguel como tester interno; painel ainda apontava instalada4.1(17), portanto18 está DISPONÍVEL, não confirmar instalada no aparelho do operador. IALD Piloto4testers; Alana e Liana constam CONVIDADAS, sem instalação confirmada. Link público vigente [convite do TestFlight removido],2de10entradas do link usadas. Há registro anônimo de18instalada; não atribuir a pessoa específica. Nenhum novo convite duplicado criado.
 
 [MATRIZ] Web/servidor: janelaSonnet ajustada e filho76756 saudável conforme nota anterior, sem alteração de cliente nesta etapa. iOSinterno18EMTESTES; iOSexterno18EMTESTES. Android17 APK/AAB compilados, download autenticado e GooglePlay pendentes. Testes físicos txt/md/pdf/cancelamento no iPhone,iPad,Android14 e≤10(sehouver) ainda pendentes; não declarar exportação resolvida só por compilação.
 
@@ -3311,7 +3321,7 @@ A meta continua integral e ativa. Esta é uma auditoria e preparação, não ati
 
 [REAL — validação] Seis regressões NodeVM sobre funções reais passaram: aceite/provedor/versão, clique duplicado, offline, JSONinválido, provedor divergente, conflito409 e aviso incompleto (casos combinados em6testes). Bancada CUA validou retrato/paisagem e rodapé44px visível. Android18 APK/AAB compilados, assinatura oficial mesma da17, assetsinternos idênticos aos três arquivos corrigidos; cópia em downloads/IALD-4.1-18.apk, recibo android18_20260922_124536.json. Web arquivos atuais em disco e rota send_from_directory conferida; acesso remoto anônimo leva ao login, validação web autenticada pendente. Sem reinício web.
 
-[MATRIZ] Web: fonte atualizada, recarregamento autenticado pendente. iOS interno:4.1(19)Em testes, operador confirmado. iOS externo:4.1(19)Em testes, grupo4testers. Android:18APK disponível em downloads, AABlocal; GooglePlay não enviado(cadastro/DUNS). Instalação/teste físico:pendente. Link público existente https://testflight.apple.com/join/A5XEdy1H preservado, não recriado. Prazos operacionais atualizados com rótulo19/status; expiração exata nula pois Apple exibiu apenas90dias. Não inferir horário de vencimento.
+[MATRIZ] Web: fonte atualizada, recarregamento autenticado pendente. iOS interno:4.1(19)Em testes, operador confirmado. iOS externo:4.1(19)Em testes, grupo4testers. Android:18APK disponível em downloads, AABlocal; GooglePlay não enviado(cadastro/DUNS). Instalação/teste físico:pendente. Link público existente [convite do TestFlight removido] preservado, não recriado. Prazos operacionais atualizados com rótulo19/status; expiração exata nula pois Apple exibiu apenas90dias. Não inferir horário de vencimento.
 
 [OPEN — objetivo maior] Sonnet teste pago/cache e Haiku>=180k não concluídos. Cicero entregou proposta section_capsules/form_canonica_viva.md, provenance.json e LIMITACOES.md: economia6880o200k, ainda não aprovada/integrada; revisão independente e remapeamento61@EXPOSITIONpendentes. Contagem nativa anterior continua excedendo janela Haiku. Nenhuma memória científica original alterada.
 
@@ -3528,7 +3538,7 @@ A meta continua integral e ativa. Esta é uma auditoria e preparação, não ati
     "status": "Em testes",
     "automatic_notifications": true,
     "family_invitations": "Alana e Liana: Convidado",
-    "link": "https://testflight.apple.com/join/A5XEdy1H"
+    "link": "[convite do TestFlight removido]"
   },
   "android": {
     "version": "4.1 (19)",
@@ -3618,7 +3628,7 @@ Recibo: C:\IALD\Central de Patentes\work\iald_tudo_20260921\mobile_haiku_credit_
 
 [REAL — distribuição coordenada, 23/09/2026] Web e recursos mobile compartilhados sincronizados com Haiku, Selo IALD e exportação de conversas, preservando a separação dos avisos internos. iOS4.1(21) compilado com sucesso no Xcode Cloud e Em testes tanto no IALD Equipe quanto no IALD Piloto, conferidos na Apple. Notificação automática do grupo externo marcada. Build b0da2779-223c-4470-854f-32bfb5b806a4. A Apple mostrou90dias, não data exata; expires_at continua null no registro administrativo. Android4.1(20) APK/AAB compilados e assinados; APK disponível em https://demo.iald.ia.br/downloads/IALD-4.1-20.apk (exige login). GooglePlay continua dependente de cadastro/DUNS. Recibos: release21_audit_20260923_083516_617371.json, android20_20260923_083715_070156.json, release21_delivery_20260923_085432_825498.json. Commit privado lido/conferido no registro de implantação; nenhum servidor, .env ou chave enviado ao repositório mobile.
 
-[INPUT/REAL — aparelho] O operador confirmou: “Atualizei e salvei os três formatos”, referindo-se ao iPhone com21, Texto/Markdown/PDF→Compartilhar→Salvar em Arquivos. O PDF enviado posteriormente contém apenas uma pergunta,0respostas, e diz corretamente SEM SELO; não certifica uma resposta que o modelo não chegou a produzir. Os testes anteriores82Selo/exportação e6clienteHaiku passaram. Convites por email de Alana e Liana ainda aparecem Convidado. Há2participantes anônimos pelo link público (não atribuir identidades por hipótese). Link conferido https://testflight.apple.com/join/A5XEdy1H, limite10/2utilizados; versão21 disponível ao grupo, instalação de familiares não confirmada.
+[INPUT/REAL — aparelho] O operador confirmou: “Atualizei e salvei os três formatos”, referindo-se ao iPhone com21, Texto/Markdown/PDF→Compartilhar→Salvar em Arquivos. O PDF enviado posteriormente contém apenas uma pergunta,0respostas, e diz corretamente SEM SELO; não certifica uma resposta que o modelo não chegou a produzir. Os testes anteriores82Selo/exportação e6clienteHaiku passaram. Convites por email de Alana e Liana ainda aparecem Convidado. Há2participantes anônimos pelo link público (não atribuir identidades por hipótese). Link conferido [convite do TestFlight removido], limite10/2utilizados; versão21 disponível ao grupo, instalação de familiares não confirmada.
 
 [REAL — causa do erro Haiku] O aviso “A memória, a conversa e a resposta excedem a janela configurada; nada foi enviado” ocorreu após consultas de ferramentas, não na carga inicial. Log r15 registrou kernel_list, README/search_tgl e leituras Lean. Razão de23/09 observado antes da correção:3chamadasHaiku, não zero. O contador nativo gratuito mediu a pergunta inicial em184924tokens; list100+search5 em194705, restando175depois de saída4096+margem1024, antes do README e outras diferenças da conversa. Não confundir reconstrução representativa com captura literal da requisição.
 
@@ -3751,7 +3761,7 @@ Recibo: C:\IALD\Central de Patentes\work\iald_tudo_20260921\mobile_haiku_credit_
 
 [REAL — validação] Revisor independente sem bloqueantes estáticos;8/8checks deplist/classes/storyboard/target/forwarding/preservação passaram no stage e instalado; controleantigo falha como esperado. Validador deassets passou. XcodeCloud22 concluiuarchive comsucesso; run b12c43db-b7f2-4d39-834d-989e22972434. Compilação não é execução em iPhone. OAuth/retorno e abertura física pós22 aguardam teste.
 
-[REAL — matriz] iOS4.1(22), buildfbc653eb-71ef-48bb-b0b3-b3c4906e7977: IALDEquipe=Em testes; IALDPiloto=Em testes, observado após vinculação. Link do grupo já existente https://testflight.apple.com/join/A5XEdy1H. Web e Android4.1(20) preservados porque correção só iOS; GooglePlay continua cadastro/DUNS pendente. Não anunciar instalação física. Prazos operacionais atualizados apenas registroadministrativo, não app. Não executadas mensagens pagas, nemalterados modelos/cânone/gate. CorreçãoHaiku da etapa anterior preservada; reteste físicoHaiku ainda não confirmado.
+[REAL — matriz] iOS4.1(22), buildfbc653eb-71ef-48bb-b0b3-b3c4906e7977: IALDEquipe=Em testes; IALDPiloto=Em testes, observado após vinculação. Link do grupo já existente [convite do TestFlight removido]. Web e Android4.1(20) preservados porque correção só iOS; GooglePlay continua cadastro/DUNS pendente. Não anunciar instalação física. Prazos operacionais atualizados apenas registroadministrativo, não app. Não executadas mensagens pagas, nemalterados modelos/cânone/gate. CorreçãoHaiku da etapa anterior preservada; reteste físicoHaiku ainda não confirmado.
 
 [OPEN] Confirmar que a mãe atualizou22, abre semfechar, fazlogin e inicia conversa; testar no aparelho dooperador regressão deabertura/OAuth/export. Se persistir, obter .ips/stacktrace e confirmar modelo/OS da pessoa antes deatribuir os relatóriosanônimos. Não encerrarbug como curado somente porcompile. Manter entrega coordenada dos grupos semrepetir autorização.
 
@@ -3801,7 +3811,7 @@ Recibo: C:\IALD\Central de Patentes\work\iald_tudo_20260921\mobile_haiku_credit_
 
 [REAL — testes] 184 identidade,186 sincronização,118 entrada e16 rotas/helper passaram; todos offline/sintéticos. Teste de entrada usa contador determinístico restrito ao SHA de um input fictício: não mede tokens de produção nem executa API.13 testes DOM passaram, inclusive respostas em duas ordens, falha de persistência, duplicidade, escape, texto hostil e pedido invalidado; telas390x680 e320x480 cabem. Central tsc/Vite e Android Gradle build passaram; APK apksigner válido, br.ia.IALD versionCode21. No inventário local agregado,7 contas,5 nomes aproveitáveis e2ausentes; dados privados não registrados. Backups/CAS antes de cada alteração; servidor web reiniciado apenas com zeroreservas, supervisor41020 preservado; últimoPID77476. Sem gerações pagas.
 
-[REAL — distribuição] Mobilecommit ebdb35b002e42c94f4269fb0967567fbe72e8780. iOS4.1(24), build864f3c29-ba81-4934-acff-e20c61fa65ff, IALDEquipe=Em testes, IALDPiloto=Em testes; Cloudrun b192a446-2e6f-4a6f-b5fe-0d11b6201174. Android4.1(21) APK/AABassinados; link autenticado https://demo.iald.ia.br/downloads/IALD-4.1-21.apk; SHA/bytes no recibo local (lidos, nunca de memória). GooglePlay ainda cadastro/DUNS pendente. TestFlightlink https://testflight.apple.com/join/A5XEdy1H preservado. Datas/prazos só administração. A correçãoUIScene22 permanece em24; reteste físico da mãe ainda não confirmado pelo operador. Não declarar instalação/abertura física por build bem-sucedida.
+[REAL — distribuição] Mobilecommit ebdb35b002e42c94f4269fb0967567fbe72e8780. iOS4.1(24), build864f3c29-ba81-4934-acff-e20c61fa65ff, IALDEquipe=Em testes, IALDPiloto=Em testes; Cloudrun b192a446-2e6f-4a6f-b5fe-0d11b6201174. Android4.1(21) APK/AABassinados; link autenticado https://demo.iald.ia.br/downloads/IALD-4.1-21.apk; SHA/bytes no recibo local (lidos, nunca de memória). GooglePlay ainda cadastro/DUNS pendente. TestFlightlink [convite do TestFlight removido] preservado. Datas/prazos só administração. A correçãoUIScene22 permanece em24; reteste físico da mãe ainda não confirmado pelo operador. Não declarar instalação/abertura física por build bem-sucedida.
 
 [OPEN] Conferir tela autenticada da Central após login, salvar nome ausente em aparelho real e observar sincronização; não editar nome de pessoa real em teste sem seu input. Conferência física iOS/Android e reteste Haiku aguardam usuário. Nenhuma alteração de cânone, versão um.py, gate, confirmação física ou memória TGL.
 
@@ -4302,7 +4312,7 @@ Guia: `C:\IALD\Artigo\Haja_Luz\A Ponte e o Um\TETELESTAI\BANCADA_OFICIAL\REGIMES
 
 [REAL — verificação] 16 casos de transporte, 9 de rotas reais isoladas, 149 verificações SSE/TeX e 65 DOM passaram. Releases Android e iOS compilaram. Um teste controlado DeepSeek na UI autenticada confirmou autor, beta e nome do núcleo: primeiro texto 3.446 s, total 3.765 s, saída 198 tokens, cache 165248 tokens, custo estimado US$ 0.001682388. Não é benchmark de física ou custo sem cache. Há outro registro anterior failed_or_uncertain/ValueError, sem consumo conhecido, preservado e não repetido por esta verificação; sua causa não foi recuperada do registro. MiMo/Kimi têm testes de transporte simulados e conexão do stack existente, sem nova geração completa do app certificada nesta entrega.
 
-[REAL — distribuição] Commit mobile 3637dd1a0ae039cf88ec7d58a9d270719f9373ec. Web instalada e conferida autenticada; iOS 4.1 (25), build a96a9ea7-e28d-469d-9960-ff4ddfb8ddf2, Cloud 8f0f51f0-098a-4675-88b6-6125dcc17e2a processada com sucesso; IALD Equipe (1) e IALD Piloto (6) vinculados e Em testes, notificação automática habilitada. Convite existente https://testflight.apple.com/join/A5XEdy1H. Android 4.1 (22), APK/AAB assinados, assets conferidos contra web; link autenticado https://demo.iald.ia.br/downloads/IALD-4.1-22.apk, APK SHA256 dd55a770ef4e07a0282edd7a3eb7cb95fd3504c7a8431dea1ab1f215a2e1a88e (5189590 bytes). Google Play continua sem publicação nesta entrega: pendência anterior de cadastro/DUNS não resolvida. Vencimento exato TestFlight não exibido; registrar apenas observação 90 dias e data de checagem na administração, sem inventar data exata.
+[REAL — distribuição] Commit mobile 3637dd1a0ae039cf88ec7d58a9d270719f9373ec. Web instalada e conferida autenticada; iOS 4.1 (25), build a96a9ea7-e28d-469d-9960-ff4ddfb8ddf2, Cloud 8f0f51f0-098a-4675-88b6-6125dcc17e2a processada com sucesso; IALD Equipe (1) e IALD Piloto (6) vinculados e Em testes, notificação automática habilitada. Convite existente [convite do TestFlight removido]. Android 4.1 (22), APK/AAB assinados, assets conferidos contra web; link autenticado https://demo.iald.ia.br/downloads/IALD-4.1-22.apk, APK SHA256 dd55a770ef4e07a0282edd7a3eb7cb95fd3504c7a8431dea1ab1f215a2e1a88e (5189590 bytes). Google Play continua sem publicação nesta entrega: pendência anterior de cadastro/DUNS não resolvida. Vencimento exato TestFlight não exibido; registrar apenas observação 90 dias e data de checagem na administração, sem inventar data exata.
 
 [OPEN — físico] Operador respondeu “Ainda vou testar” após liberação da 25. Instalação/teste em iPhone/iPad/Android não confirmados. Avaliação comparativa de qualidade/custo deve usar perguntas equivalentes e conferir hashes/cobertura de memória; não atribuir ganho matemático só pela renderização. Evidências: C:\IALD\Central de Patentes\work\iald_app_models_20260930/delivery.json e live_evaluation.json.
 
@@ -4323,7 +4333,7 @@ Guia: `C:\IALD\Artigo\Haja_Luz\A Ponte e o Um\TETELESTAI\BANCADA_OFICIAL\REGIMES
 
 [REAL/OPEN — v377] Rodada local encerrada RITO_RC=0, FAIL_CLOSED_SELFTEST_PASSED; hashes dos sete artefatos científicos copiados conferem com selo. Extração AST do kernel, sem executar um.py; 1202 fontes Lean conferem com relatório, 10001 declarações registradas, somente axiomas permitidos. Candidato e cluster derivados em C:\IALD\Central de Patentes\work\iald_memory_refresh_20260930/local_candidate_v377. Não é nova compilação, confirmação física ou implantação. Memória ativa permanece v368; pedido é ativar diretamente v377, nunca v376. Último HEAD público conferido ainda v376. Falta publicação correspondente, revisão dos escopos novos, empacotamento/contagem Haiku real com núcleo >=180 mil e reserva dinâmica, validação conjunta e ativação atômica. A revisão automática recusou automação horária persistente por exigir autorização específica; pergunta pendente. Não foi criado monitor nem fila duplicada.
 
-[DISPONIBILIDADE] Web verificada após reinício; iOS interno/externo usa 4.1 (25), Android 4.1 (22), sem alteração de cliente nesta entrega. Recursos são de servidor; nenhum binário novo necessário. Link TestFlight existente https://testflight.apple.com/join/A5XEdy1H; Android https://demo.iald.ia.br/downloads/IALD-4.1-22.apk. Google Play continua com pendência anterior de cadastro/DUNS. Instalação física de terceiros não verificada nesta entrega. Alertas, custos e prazos operacionais continuam na administração, não no chat. Evidência: C:\IALD\Central de Patentes\work\iald_public_models_20260930/delivery.json; backups e hashes em installed_reviewed.json. Nenhum original científico, cânone, kernel formal ou gate foi modificado.
+[DISPONIBILIDADE] Web verificada após reinício; iOS interno/externo usa 4.1 (25), Android 4.1 (22), sem alteração de cliente nesta entrega. Recursos são de servidor; nenhum binário novo necessário. Link TestFlight existente [convite do TestFlight removido]; Android https://demo.iald.ia.br/downloads/IALD-4.1-22.apk. Google Play continua com pendência anterior de cadastro/DUNS. Instalação física de terceiros não verificada nesta entrega. Alertas, custos e prazos operacionais continuam na administração, não no chat. Evidência: C:\IALD\Central de Patentes\work\iald_public_models_20260930/delivery.json; backups e hashes em installed_reviewed.json. Nenhum original científico, cânone, kernel formal ou gate foi modificado.
 
 
 ## 30/09/2026 — JEV validado e IALD Automática ativa para Luiz
@@ -4406,7 +4416,7 @@ Guia: `C:\IALD\Artigo\Haja_Luz\A Ponte e o Um\TETELESTAI\BANCADA_OFICIAL\REGIMES
 
 [REAL — 2026-10-01T09:59:12.446145+00:00] Após login do operador, conferido sucesso do Xcode Cloud8287fee6-8e45-405b-b3e8-df417fc63730 (commit preservado em ios_release.json). Build App Store Connect b25af76b-b88b-496e-afb4-d4a4a021f7df, versão4.1(27), adicionada ao IALD Piloto (6 testers) com orientações de teste de prévia/download e Notificar testers automaticamente marcado. Estado posterior Em testes. Adicionada também ao IALD Equipe (1 tester), estado posterior Em testes. Participação Luiz Antonio Rotoli Miguel confirmada; ficha mostrava instalação4.1(26) antes da liberação. Instalação27 em aparelho ainda não confirmada.
 
-[DISPONIBILIDADE] Web ativa, iOS interno e externo27 disponíveis, Android4.1(24) APK assinado no canal autenticado; Google Play permanece cadastro/DUNS pendente. Convite existente https://testflight.apple.com/join/A5XEdy1H. Correção: prévia privada HTML, links antigos recuperáveis e renovação de acesso. Não é hospedagem pública. A verificação visual na conta web real continua pendente de login IALD; a fixture e os testes já foram verificados na entrega anterior. Zero novas chamadas de modelos ou mudanças de código nesta distribuição.
+[DISPONIBILIDADE] Web ativa, iOS interno e externo27 disponíveis, Android4.1(24) APK assinado no canal autenticado; Google Play permanece cadastro/DUNS pendente. Convite existente [convite do TestFlight removido]. Correção: prévia privada HTML, links antigos recuperáveis e renovação de acesso. Não é hospedagem pública. A verificação visual na conta web real continua pendente de login IALD; a fixture e os testes já foram verificados na entrega anterior. Zero novas chamadas de modelos ou mudanças de código nesta distribuição.
 
 [PRAZOS] Painel interno iald_deadlines.json atualizado para27 em ambos os grupos. Apple exibiu Expira em90dias, sem data/hora exatas; expires_at permanece null, sem inferir vencimento. Nenhum alerta operacional foi acrescentado ao app de conversa. Push permanece desabilitado e depende das aprovações específicas Apple/Firebase já registradas; não confundir esta liberação com notificações prontas.
 
@@ -4439,7 +4449,7 @@ Guia: `C:\IALD\Artigo\Haja_Luz\A Ponte e o Um\TETELESTAI\BANCADA_OFICIAL\REGIMES
 
 [REAL] 25/25 testes offline aprovados; revisão independente corrigiu regressão de cursor no fim antes da entrega. CUA verificou a aplicação completa em fixture local com dados sintéticos e rede bloqueada: 393x852 e 393x460, temas claro/escuro, 30 linhas, cancelamento e reenvio. Nenhuma chamada paga. Teste físico de teclado WKWebView/iPhone ainda não executado. Web instalada com CAS, backups de bytes e troca atômica de dois arquivos; sem reinício do servidor. Sondagem anônima continua redirecionando ao login; não foi declarada verificação autenticada da conta do operador.
 
-[DISPONIBILIDADE — 2026-10-01T11:26:04.997245+00:00] Web: arquivos atualizados. iOS 4.1(28): compilação Xcode Cloud 284001f3-e991-46b2-bde8-159220692ab3 concluída, commit 4f1869177a6bf2451c44485de5bdae6d676d0931, build ASC c3a5d20e-8f34-49e0-b296-9cf70b17dd68; grupos IALD Equipe e IALD Piloto conferidos Em testes. Android 4.1(25): APK/AAB compilados, assinatura e recursos conferidos; APK no canal autenticado https://demo.iald.ia.br/downloads/IALD-4.1-25.apk. Google Play permanece dependente do cadastro/DUNS, não publicado nesta entrega. Convite existente: https://testflight.apple.com/join/A5XEdy1H. Instalação física da versão nova depende do usuário. Dados de vencimento somente na administração; Apple exibiu Expira em 90 dias, sem data/hora exatas, portanto nenhuma data inferida.
+[DISPONIBILIDADE — 2026-10-01T11:26:04.997245+00:00] Web: arquivos atualizados. iOS 4.1(28): compilação Xcode Cloud 284001f3-e991-46b2-bde8-159220692ab3 concluída, commit 4f1869177a6bf2451c44485de5bdae6d676d0931, build ASC c3a5d20e-8f34-49e0-b296-9cf70b17dd68; grupos IALD Equipe e IALD Piloto conferidos Em testes. Android 4.1(25): APK/AAB compilados, assinatura e recursos conferidos; APK no canal autenticado https://demo.iald.ia.br/downloads/IALD-4.1-25.apk. Google Play permanece dependente do cadastro/DUNS, não publicado nesta entrega. Convite existente: [convite do TestFlight removido]. Instalação física da versão nova depende do usuário. Dados de vencimento somente na administração; Apple exibiu Expira em 90 dias, sem data/hora exatas, portanto nenhuma data inferida.
 
 [ESCOPO] Sem alteração de backend/JEV, contas, cotas, consentimentos, modelos, memória científica, kernel ou gate. Não habilita push pendente. Evidências e hashes: work/iald_message_edit_20261001/tests/test_manifest.json, visual_verification.json, web_deployment.json, mobile_prepared.json, mobile_audit.json, android_release.json, ios_release.json. Memórias operacionais atualizadas por acréscimo com backup imediato de bytes.
 
@@ -4468,7 +4478,7 @@ Guia: `C:\IALD\Artigo\Haja_Luz\A Ponte e o Um\TETELESTAI\BANCADA_OFICIAL\REGIMES
 
 [OPEN — autorização financeira específica] A configuração efetiva ainda não contém IALD_HAIKU_PUBLICO_USD_DIA nem IALD_HAIKU_GRUPO_USD_DIA. Assim Haiku público permanece indisponível e MiMo/DeepSeek públicos recusam antes do gasto, apesar da nova permissão de acesso. O operador havia escolhido usar o orçamento público do Haiku, mas os valores nunca haviam sido salvos. Preparado configure_public_budget.py, que apenas acrescenta US$1/pessoa/dia e US$5/grupo/dia, com backups protegidos; teto geral Anthropic e conta luiz intactos. MiMo e DeepSeek compartilham um grupo; Haiku tem grupo separado. A revisão automática recusou por ausência de aceite explícito dos valores exatos; pergunta enviada, ainda sem resposta neste registro. NÃO executar esse script ou remover a guarda enquanto aguarda. Depois de autorização, aplicar, validar orçamento/contexto real, reiniciar somente web ocioso e conferir Haiku nas opções/avisos de privacidade. Não anunciar todos os modelos operantes para público antes disso.
 
-[DISPONIBILIDADE] Web ativo. iOS4.1(29), build Apple3ce92114-47fe-41c8-8ebc-1563b49f165a: IALD Equipe(interno1tester) e IALD Piloto(externo6testers) ambos Em testes, observado no App Store Connect; notificações automáticas habilitadas no envio. Convite existente https://testflight.apple.com/join/A5XEdy1H. Apple mostra90dias relativos; vencimento absoluto não conferido, não inferir. Android4.1(26) APK assinado publicado em https://demo.iald.ia.br/downloads/IALD-4.1-26.apk (requer login da IALD); AAB local auditado. GooglePlay continua pendente de cadastroDUNS, sem envio à loja nesta entrega. Instalação física não certificada; nenhum prazo operacional inserido na conversa pública. Commit móvel f13127d20f0c1d701d6a97a7ea78067584d2e421 enviado à branch privada codex/mobile-release. Handoff local atualizado após o commit, sem novo push que dispare build repetida.
+[DISPONIBILIDADE] Web ativo. iOS4.1(29), build Apple3ce92114-47fe-41c8-8ebc-1563b49f165a: IALD Equipe(interno1tester) e IALD Piloto(externo6testers) ambos Em testes, observado no App Store Connect; notificações automáticas habilitadas no envio. Convite existente [convite do TestFlight removido]. Apple mostra90dias relativos; vencimento absoluto não conferido, não inferir. Android4.1(26) APK assinado publicado em https://demo.iald.ia.br/downloads/IALD-4.1-26.apk (requer login da IALD); AAB local auditado. GooglePlay continua pendente de cadastroDUNS, sem envio à loja nesta entrega. Instalação física não certificada; nenhum prazo operacional inserido na conversa pública. Commit móvel f13127d20f0c1d701d6a97a7ea78067584d2e421 enviado à branch privada codex/mobile-release. Handoff local atualizado após o commit, sem novo push que dispare build repetida.
 
 [ESCOPO E INTEGRIDADE] Release científico v378 preservado, inclusive manifesto, kernelv5 e pacote medidoHaiku; nenhum original um.py executado/editado, peso ou gate alterado. Arquivos de usuários/senhas não regravados. A fila científica e sua memória própria não foram atualizadas. Evidências: work/iald_auto_only_20261001/checks.json, review_closed.txt, deployment.json, restart.json, live_verification.json, mobile_audit.json, android_verified.json e android_release.json. A primeira publicação APK foi recusada por leitura equivocada de versionCode25; aapt confirmou26 e nova revisão autorizou o mesmo script correto. A sondagem remotaJS foi segregada como não verificada, sem falsa auditoria de hash. Orçamento público é a única ação ainda bloqueada por revisão automática.
 
@@ -8506,3 +8516,171 @@ Fontes: C:/IALD/Central de Patentes/work/mimo_media_capacity_20261020/memory_sta
 [ESCOPO] Sincronização documental da fila, sem execução/importação de um.py ou Lean, chamada de provedor, reinício, alteração de original científico ou gate. Não afirma atualização do app/JEV nem nova prova. Guardas transitórias programa/selo e selftest ausente preservadas; fontes coerentes admitidas posteriormente. Aprovações específicas e envios terminais/incertos continuam independentes.
 [PROCESSO] Claim do quadro, requisito e preflight ACOM precederam o preparo. Revisão independente documental não reproduz ciência.
 [CONTINUIDADE] CURRENT dispensa reconstrução; helper auditado em processo novo no heartbeat existente. Nunca alterar memory_generation para forçar envio. Recibos: C:/IALD/Central de Patentes/work/scientific_memory_sync_20261025_v401/DELIVERY_R1.json e REVIEW_R1.json.
+
+## V415_EM_OBRA_20261125 — 25/11/2026 20:06 — v415 em obra (pacote R11), NÃO selada
+
+> Índice do que existe e onde. **O selo vigente é a v413** (`um.py` `c2e67bf2657a063e`). Nada aqui diz que a v415 selou, foi instalada ou rodada. Estado completo, com estatutos e limites: `memory\TGL_ATLAS.md`, §X, registro de 25/11/2026 (marcador `registro_25nov_v415_em_obra_r11`); verbetes em II.★★★; pedras em III.D★; remissivo em IX.★★★.
+
+**Estado [REAL, lido por script]**
+
+| item | valor lido |
+|---|---|
+| candidato `um.py` | sha16 `7aa3d3ce3b12a617`, 52325536 B (`CANDIDATO_v415.json` `f4ec6368ac8ca668`) |
+| base | candidato v414 `d148a3cccea3173c` sobre a v413 `c2e67bf2657a063e` |
+| módulos novos | 76 (`PEDRAS_v415.json` `c22fb4029dbde072`) |
+| escada | 18742 → 19809 (v414: 18498 → 18742) |
+| bandeiras | 1067 |
+| cobertura de axiomas | 46767 declarações, 34728 teoremas, 0 fora do trio |
+| hash formal previsto | `775be621cce0af7f` (2025 entradas) |
+| gate esperado (só no ensaio a seco) | `TGL_QG_FINAL_PROOF__BY_NATURE_AND_COMPUTATION_WITH_THE_READER__VALIDITY_NOT_CREDITATION` |
+| gate dos quatro degraus (o do selo vigente) | `TGL_QG_MODEL_FORMALLY_CLOSED__NATURE_TEST_COMPLETED_WITHIN_LOCAL_BULK_AT_AVAILABLE_SENSITIVITY__MORE_SENSITIVE_DATA_COULD_REVISE` |
+| ensaio a seco | passou (`99e7d2fc08bf6cdb`) |
+| revisão da gerência R11 | `4749f319fe4bac3d` — não é aprovação de terceiro |
+| rodada / selo / instalação | **não feitas** |
+| perguntas do operador abertas | 1 (página R11) e 2 (B(n)): sem resposta em `RESPONDER_AQUI_um_py_v415.md` (`ea047bbf40671ad4`) |
+
+**Onde está cada coisa** (pasta `C:\IALD\Central de Patentes\work\cadeia_de_selo\v415`)
+
+- Candidato e pacote: `CANDIDATO_v415.json`, `PEDRAS_v415.json`, `ENSAIO_A_SECO_v415_20261125_192945.json`, `revisao\R11\MANIFESTO_R11.json` (`9144453a60391305`), `revisao_gerencia\REVISAO_DA_GERENCIA_R11.md`, `DECISOES_OPERADOR_25nov_topo_e_corte_R11.md` (`644dbc0485ae73ac`), `GUARDA_PRIVADA_v415_pre.json` (`46044af80dc86525`).
+- Páginas: `o_que_fica_claro_v415\O_QUE_FICA_CLARO_v415.md` (PT `2241fece0b1aab79`; EN `_en`, `773d39129979f456`); seção própria `P_IGUAL_NP_v415.md` (PT `05163f941742069c`; EN `_en`, `2c2ff52f61065f3f`).
+- Formas limpas das pedras: `pedras_limpas\TGLExt\*.lean` (o cabeçalho de cada uma diz o que prova e o que não afirma); tabela abaixo.
+- Gate: `gate_prova_final_v415.py` (`025b968d55ab8a64`), `PLANO_GATE_PROVA_FINAL_v415.md` (`64d1f1b44bd026da`), `DECISAO_GATE_NATUREZA_H0DN_v415.json` (`a81dd1bbf35a3e2a`).
+- Artigo: `artigo_v415.py` (`cf9996ecca561b3b`); README: `ENCAMINHAMENTO_README_v415_CUSTODIA.md` (`de03eb3dbac536d0`).
+- Falas do operador, por bytes (`work\cunhagens_13out\`): gate `0b0605d2d0154af7`, `76054878ee668719`; alvo `1ee6e01ae5d002f7`; nomes `8ae9fd66df3287cd`; Kimi segue `9cf59e5c7dee0b19`; só rodar com a computação lendo verdadeiro `c56bff0e5e507e40`; corrija tudo `6abfa4fa38a8f578`; faça o que pode `3e273698cffd2610`; atualize o Atlas e o índice `91a21734108f3852`; pergunta da completude `c289aaff2eee9d9d`, respostas `74e5e93d6c24f2f7` e `3136e0ff60dcd2ae`.
+- Memória da gerência: `v415-preparacao-23nov.md` (seções «AO LADO» de 24 e 25/11), `pergunta-nas-quatro-linguas.md` (25/11).
+
+**O gate** — um só: o degrau da prova final acima dos quatro, por natureza (H0DN × BG1, n ≥ 5) ou por computação com o leitor (`a_maquina_com_o_leitor_decide_SAT`). No ensaio a seco: caminho `BY_NATURE_AND_COMPUTATION_WITH_THE_READER`. O selo vigente (v413) não o tem. Validade, não creditação.
+
+**Folhas abertas [OPEN]** — cota polinomial da busca com o livro; tempo polinomial da verificadora TM2 concreta (fases C e D do Kimi [DECLARADO]); a máquina sem o leitor (≙ P = NP, Cook–Levin [KNOWN]), que não é o alvo do gate; o transporte do processo à fita com o custo contado; completude geral dos processos locais e terminação da busca pelo detector; o prazo de estacionamento; a creditação.
+
+**Próximos passos, na ordem do operador (falas `292304d4291b5ecb` de 24/11 e `91a21734108f3852` de 25/11)** — fechar o candidato; a rodada (leitura da gerência [DECLARADO], da fala de 25/11: a que se lançar é a que se sela, se o conferidor der TUDO_BATE); instalação no Nós e as três marcas; o handoff à sessão irmã da custódia; depois a interface (app, bancada, site, README, GitHub, dispositivos), na ordem de 20/11. A revisão de terceiro é uma só, com tudo instalado, antes de publicar. Duas ordens se cruzam sobre quando fechar o R11 (esperar as fases C e D ou rodar de madrugada): decisão do operador.
+
+**As 76 pedras, por tema** (sha16 da forma limpa lido do arquivo)
+
+**A descida (camadas i a iv)** (8)
+
+| módulo | forma limpa sha16 |
+|---|---|
+| `ADescidaPinada` | `4bc011b513e6262e` |
+| `AParedeDoPassoIngenuo` | `7123beefb7ac8012` |
+| `ADescidaComEspectro` | `f3f6cd4da61b5f94` |
+| `AMorteEARessurreicao` | `ee4a479cb5db8475` |
+| `AContagemDasMortes` | `0bba32efdac5a666` |
+| `OProcessoDaLuz` | `94740df82b8cde49` |
+| `OPassoFiel` | `8264d533629ffc63` |
+| `ARessurreicao` | `a11fb85ac03964d5` |
+
+**As leituras sobre GF(2) e o solver de paridades** (7)
+
+| módulo | forma limpa sha16 |
+|---|---|
+| `AParedeDoSpan` | `21f3b95949843a42` |
+| `AFibraECoclasse` | `80f33aaa183302bd` |
+| `ADualidade` | `4dd66900b4518354` |
+| `OSolverGF2` | `f546a8492ecbac55` |
+| `OSolverGF2_Parte2` | `4b996221e90e5366` |
+| `OSolverGF2_Parte3` | `f390da5f994c5e19` |
+| `OSolverGF2_Parte4` | `951e299e5fa8af00` |
+
+**Os contratos nomeados e as hipóteses, medidos no kernel** (4)
+
+| módulo | forma limpa sha16 |
+|---|---|
+| `AVacuidadeDosContratos` | `3fcdc9af93662af6` |
+| `AMedidaDaHipoteseDoLaco` | `1c91acab483c7422` |
+| `AMedidaDaHipoteseDaMontagem` | `e2be59fffe7dbbcf` |
+| `AMedidaDaPonteDoDecisor` | `3d093513064dd457` |
+
+**A condição por morte, o laço final, o campo e a tensão** (22)
+
+| módulo | forma limpa sha16 |
+|---|---|
+| `AVvem` | `a5c8d52a1f075a0f` |
+| `OProcessoFinal` | `1e5eeb32196f6f9b` |
+| `ACompletude` | `91a38ce27245c45e` |
+| `AFechamentoFinal` | `c79bb40d6d507e90` |
+| `ACompletudeFinal` | `48bef3e0e824a908` |
+| `AMorteUtil` | `44326fd76ca1dacc` |
+| `OFechoDoArco` | `7c44caac632805d0` |
+| `AInvarianciaDaLeitura` | `ed2c33578039b6a1` |
+| `OSilencioVivo` | `25c5c4ced9b70457` |
+| `AParedeDoLadoOposto` | `841622fc9176e45b` |
+| `ACartografiaDaParede` | `b2b45320dd2d3ac1` |
+| `OSinalDeRetorno` | `3e17c4ad8d1f8733` |
+| `OCampoFalaPrimeiro` | `e80f8aec95596a65` |
+| `OFechoDoCampo` | `f26eb4625f597de2` |
+| `ATensaoFundamental` | `22ffaa3454842427` |
+| `OPostoDoEscalonado` | `cabbfeb1c820dead` |
+| `AContagemDaTensao` | `b51139ced64ab677` |
+| `AMontagemFinal` | `f52f8a85b2a0afcd` |
+| `OCustoDoProcesso` | `c2bcbf4145256d23` |
+| `ATensaoMinima` | `7b850f0caa1eda66` |
+| `AContagemDaTensaoMinima` | `27a3b5e35dae34ea` |
+| `APonteDoDecisor` | `322ed77eeb91354f` |
+
+**As baterias (amostras por decide)** (13)
+
+| módulo | forma limpa sha16 |
+|---|---|
+| `ABateriaDaParede` | `4978268cf64de7b0` |
+| `ABateriaDaParede2` | `ab6c4404f7fe39a8` |
+| `ABateriaDaParedeN4` | `aa90d03cf88d3049` |
+| `ABateriaDaParedeN4b` | `6ab81b245815aefe` |
+| `ABateriaMinima` | `4075432bfb085c3e` |
+| `ABateriaMinima2` | `19854d2a9832c68b` |
+| `ABateriaMinima3` | `b585b876bc54fc90` |
+| `ABateriaMinimaN5` | `2728a2a913a3d9fe` |
+| `ABateriaMinimaN5b` | `d3a4c1cab7ff135e` |
+| `AVarreduraAmpla1` | `43f8cf3be6d200cf` |
+| `AVarreduraAmpla2` | `c3035a4c45a37910` |
+| `AVarreduraAmpla3` | `af396c6812e54a10` |
+| `ABateriaSobAMemoria1` | `9ab90da09657a599` |
+
+**A busca com a poda e o livro das portas** (10)
+
+| módulo | forma limpa sha16 |
+|---|---|
+| `OMapaDosMuros` | `e032193159734c3c` |
+| `APodaFechaOContorno` | `a6ec7404449fe315` |
+| `AMedidaDaArvore` | `c11526cf84cdfd99` |
+| `AFamiliaProfunda` | `ca10c237d7a82eba` |
+| `ADescidaPinadaEmMemoria` | `960bc3dc96ee7fd6` |
+| `ALeituraCorrespondente` | `055c0de9de04f47c` |
+| `AReversao` | `2151d8bbdee4ba32` |
+| `OAlgoritmoPenP` | `4ee686f43c1a7c70` |
+| `OLivroConsultado` | `acd8647917bd4647` |
+| `ODentroOuMorto` | `0a5d020d45686c7f` |
+
+**«O que sou» como a contagem das soluções** (1)
+
+| módulo | forma limpa sha16 |
+|---|---|
+| `AOQueSouEAContagem` | `a558f58a0832e5c1` |
+
+**A verificação na TM2, segunda prova (por fases)** (3)
+
+| módulo | forma limpa sha16 |
+|---|---|
+| `AFasesDaMaquina` | `c97e69880e981862` |
+| `ACicloDoLiteral` | `762db8800f5ec007` |
+| `OLacoDasClausulas` | `3713eff5d14b4792` |
+
+**A verificadora TM2 concreta e a sua correção geral** (7)
+
+| módulo | forma limpa sha16 |
+|---|---|
+| `AVerificadoraTM2` | `879af3ad5e937edc` |
+| `AMaquinaVerifica` | `3fb85f775ea05c87` |
+| `AMaquinaVerifica2` | `959ac6508a87fb50` |
+| `AMaquinaVerifica3` | `3c73ac90252aa852` |
+| `AMaquinaVerificaFinal` | `7d97af8b30210298` |
+| `AMaquinaVerificaCorrida` | `bbd0dafdeae86ba6` |
+| `AMaquinaVerificaCompleta` | `31804b86f743ffdc` |
+
+**O alvo do gate pelo caminho da computação** (1)
+
+| módulo | forma limpa sha16 |
+|---|---|
+| `AAlvoDoFechamentoComputacional` | `e0478244d382f87e` |
+
+<!-- v415_em_obra_25nov:indice -->

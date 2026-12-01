@@ -485,7 +485,12 @@ def _ja_b1(ctx):
     from .espelho_pares import _bn_dispensado
     v = ctx.versao
     if _bn_dispensado(ctx.c, v):
-        return superado_rel("o B(n) de %s foi dispensado pelo operador (decisoes\\BN_DISPENSADO_%s.json): não há Bancada da versão a conferir" % (v, v))
+        # AO LADO (26/11/2026, claude-site-custodia; achado TX-11 e o crítico da verificação dirigida): na v415 o B(n) foi ADIADO pela ordem do
+        # operador («a bancada passa para a v415 depois da custodia») e rodou depois (adendo 01 da gerência, pinado por decisão); com os três recibos
+        # resolvidos, confere-se a Bancada de verdade. Sem eles, o caminho de antes, intacto.
+        _res0, _prob0 = F.recibos_bn_resolvidos(ctx.c, v, F._elo_com_adendo(ctx.c, v, ctx.handoff))
+        if _prob0 or not _res0 or not list((ctx.c.G1 / "decisoes").glob("ADENDO_HANDOFF_%s_[0-9][0-9].json" % v)):
+            return superado_rel("o B(n) de %s foi dispensado pelo operador (decisoes\\BN_DISPENSADO_%s.json): não há Bancada da versão a conferir" % (v, v))
     rec_ok, rec_det = _pernas_do_selo(ctx)["Bancada Um (recibo de sincronização)"]
     res, prob = F.recibos_bn_resolvidos(ctx.c, v, None)
     cv, dep, det = bancada_ao_vivo()

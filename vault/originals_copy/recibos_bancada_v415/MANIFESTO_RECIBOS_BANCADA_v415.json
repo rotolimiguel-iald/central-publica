@@ -1,0 +1,50 @@
+{
+ "schema": "iald.custodia.recibos_bancada_ao_lado/v1",
+ "versao": "v415",
+ "quando": "2026-11-26",
+ "por": "claude-site-custodia",
+ "o_que": "os recibos do B(n) da Bancada da v415 (B21-v413-GPU3 -> B22-v415-20261126-R1), que rodou depois do C3 desta custódia; ficam AO LADO do cofre um_unificado_v415, que não se sobrescreve (a cadeia_de_selo_v415 do cofre é a de antes do B(n))",
+ "pedido": "HANDOFF_v415_ADENDO_01_BN_B22.md, item 3 (gerência c1)",
+ "espelho": {
+  "commit": "1adc5b5418172107f43841e8c10665c99ba08971",
+  "pasta": "Um (absoluto) — Grande Atrator/recibos_bancada_v415/"
+ },
+ "arquivos": [
+  {
+   "papel": "aplicação",
+   "arquivo": "RECIBO_SINCRONIZACAO_v415_20261126_131641.json",
+   "bytes": 77962,
+   "sha256": "dd69a01efae3875cfa344f39d25e0547b2007641e2f40c078a378696d6a21d99",
+   "origem": "work\\cadeia_de_selo\\v415\\bancada_B3\\RECIBO_SINCRONIZACAO_v415_20261126_131641.json"
+  },
+  {
+   "papel": "parada",
+   "arquivo": "RECIBO_PARADA_v415.json",
+   "bytes": 2912,
+   "sha256": "7c063b9ce709112687cf0a75b53ac29f4f0f88d6d80c307accb0cd6946093abe",
+   "origem": "work\\cadeia_de_selo\\v415\\bancada_B3_servico\\RECIBO_PARADA_v415.json"
+  },
+  {
+   "papel": "religamento",
+   "arquivo": "RECIBO_RELIGAMENTO_v415.json",
+   "bytes": 4058,
+   "sha256": "2639141ec7c702ac63127b01d756d74933ef14b9c0f81de8be797d304e19566c",
+   "origem": "work\\cadeia_de_selo\\v415\\bancada_B3_servico\\RECIBO_RELIGAMENTO_v415.json"
+  },
+  {
+   "papel": "pino conjunto",
+   "arquivo": "PINO_RECIBOS_B22_v415.json",
+   "bytes": 1719,
+   "sha256": "628c1966a5d957342d72ce009da694b40925d67ae986d75036dc7799d6982438",
+   "origem": "work\\cadeia_de_selo\\v415\\bn_pos_selo\\PINO_RECIBOS_B22_v415.json"
+  },
+  {
+   "papel": "adendo do handoff (gerência c1)",
+   "arquivo": "HANDOFF_v415_ADENDO_01_BN_B22.md",
+   "bytes": 4464,
+   "sha256": "79a645a7bec3ce92e41cb046701d5ddd1258de93caf827841031e4374bf78379",
+   "origem": "work\\cadeia_de_selo\\v415\\HANDOFF_v415_ADENDO_01_BN_B22.md"
+  }
+ ],
+ "le_se": "o B(n) confere identidade; não decide nada da teoria, do selo nem do gate. Validade, não creditação."
+}

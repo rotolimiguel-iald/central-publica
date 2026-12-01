@@ -164,6 +164,9 @@ def montar(cfg):
     c.pegar("selo.mundo", "selo", "sha256/um_absoluto.json")
     c.pegar("selo.result_hash", "selo", "result_hash")
     gate = c.pegar("selo.gate", "selo", "qg_closure_verdict")
+    _g4 = (c.dados.get("selo") or {}).get("qg_closure_verdict_four_degrees")
+    if _g4 and _g4 != gate:   # AO LADO (26/11/2026, claude-site-custodia; correção 1 da gerência c1): o veredito dos quatro degraus, ao lado do gate, lido do selo
+        c.pegar("selo.gate_quatro_degraus", "selo", "qg_closure_verdict_four_degrees")
     c.pegar("selo.identity", "selo", "identity")
     c.pegar("selo.selftest", "selo", "fail_closed_selftest")
     c.conferir("o pin do selo é o sha256 do um.py do Nós", c.fontes["um_py"]["sha256"] == pin, "")
@@ -200,7 +203,20 @@ def montar(cfg):
     c.conferir("a escada fecha (limpas = esperadas) e não há sorry nem axioma próprio",
                v["kernel.escada_limpa"]["valor"] == v["kernel.escada_esperada"]["valor"] and v["kernel.sorry_ausente"]["valor"] is True
                and v["kernel.axiomas_proprios_ausentes"]["valor"] is True, "")
-    c.conferir("o gate do core e o do selo são o mesmo", c.dados["core"][t3]["kernel"]["gate_verdict"] == gate, "")
+    # AO LADO (26/11/2026, claude-site-custodia; HANDOFF_v415_CUSTODIA.md): desde a v415 o gate tem o degrau da prova final (decisão do
+    # operador). Os três testes ficam no veredito dos quatro degraus; a diferença só passa com a prova final verificada no selo e no core,
+    # com a avaliação do core dando o gate do selo e o mesmo veredito dos quatro degraus. Sem registro de prova final, a regra é a de sempre.
+    gk = c.dados["core"][t3]["kernel"]["gate_verdict"]
+    fps = sorted(kk for kk in c.dados["selo"] if kk.startswith("final_proof_v"))
+    if gk != gate and fps:
+        fk = fps[-1]
+        fsel, fcor = c.dados["selo"][fk], c.dados["core"].get(fk) or {}
+        ev = fcor.get("evaluation") or {}
+        c.conferir("o gate do core é o dos quatro degraus e o do selo é o da prova final (%s verificado no selo e no core)" % fk,
+                   fsel.get("all_verified") is True and fcor.get("all_verified") is True and ev.get("final_proof") is True and ev.get("verdict") == gate
+                   and c.dados["selo"].get("qg_closure_verdict_four_degrees") == ev.get("verdict_four_degrees") == gk, "")
+    else:
+        c.conferir("o gate do core e o do selo são o mesmo", gk == gate, "")
     c.conferir("o espelho concorda com o kernel (PORTA.json: arquivos e termos)", int(porta["selo_corrente"]["kernel_arquivos_formais"]) == n_arq
                and int(porta["selo_corrente"]["kernel_teoremas_auditados"]) == n_decl, "")
     # --- o gate e as bandeiras (v403 em diante: 18 calculadas, 0 literais)
@@ -527,6 +543,8 @@ def montar(cfg):
         "a3_en_txt": A3 + "/um_absoluto_en.txt", "a3_pt_txt": A3 + "/um_absoluto_pt.txt", "a3_en_pdf": A3 + "/um_absoluto_en.pdf", "a3_pt_pdf": A3 + "/um_absoluto_pt.pdf",
         "a3_arvore": A3 + "/A_PROVA_DA_QG_TGL_arvore.md", "a3_forma": A3 + "/um_absoluto_forma_canonica.md",
     }
+    if (tb / ("TEXTO_PUBLICO_%s.md" % versao)).is_file():   # AO LADO (26/11/2026, claude-site-custodia): a página do texto público da versão (espelho.py, E04)
+        mapa["texto_publico"] = "TEXTO_PUBLICO_%s.md" % versao
     urls = {}
     for k, path in mapa.items():
         url, nb = u(path)

@@ -1,0 +1,36 @@
+{
+ "schema": "custodia_semantica/1",
+ "versao": "v416",
+ "estatuto": "DECLARADO",
+ "rascunho_por": "script custodia_g1 (sem modelo)",
+ "revisor": null,
+ "revisao": 0,
+ "blocos": {
+  "kh_n1_cobertura_v416": {
+   "verdict_deve_conter": [],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  },
+  "pedras_v416": {
+   "verdict_deve_conter": [],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  }
+ },
+ "mudados_permitidos": [],
+ "titulo_slug": "O_LEITOR_COMO_VEREDITO_DA_FRONTEIRA_O_BOOTSTRAP_COMO_LEITURA_MEDIDO_NA_FITA_E_A_ESCALONADORA_NA_MAQUINA_PADRAO",
+ "veredito_camada_sufixo": null,
+ "docstring_item": null,
+ "nao_se_afirma_extra": [
+  "(v416, kh_n1_cobertura_v416) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v416, kh_n1_cobertura_v416) número novo da natureza: nenhum entra nesta versão",
+  "(v416, pedras_v416) que a escalonadora, a poda, o produtor, o bootstrap, o retorno ou qualquer máquina de fita decidam SAT em tempo polinomial",
+  "(v416, pedras_v416) que a fronteira na língua clássica esteja refutada: a medida da família é de uma realização",
+  "(v416, pedras_v416) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v416, pedras_v416) número novo da natureza: nenhum entra nesta versão"
+ ],
+ "fontes": {
+  "titulo": "diário da linhagem (cabeçalho do bloco vNNN SELADA)",
+  "nao_se_afirma_extra": "core[<bloco>].nao_diz, verbatim"
+ }
+}

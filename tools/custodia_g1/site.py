@@ -472,7 +472,33 @@ def fora_do_esperado(difs, ctx=None):
         from .publica import ESPERADOS_PERNA3
         p3 = [re.compile(x) for x in ESPERADOS_PERNA3]
         fora = [(p, e) for p, e in fora if not any(rx.match(p) for rx in p3)]
+    # AO LADO (21/11/2026, claude-site-custodia; a Interface do Um, ordem do operador de 21/11, bytes em work\um_interface_21nov\): a edição
+    # web da interface mora em um/ no site. Um arquivo de um/ só sai da conta se for BYTE A BYTE o da edição web (UM_INTERFACE_DIST, mesmo
+    # caminho) ou, para o manifesto, o manifesto oficial da versão no espelho. Qualquer outro arquivo, ou byte diferente, segue parando (L10).
+    if fora and ctx is not None and ctx.corrente:
+        fora = [(p, e) for p, e in fora if not _da_edicao_web_da_interface(ctx, p)]
     return fora
+
+
+UM_INTERFACE_DIST = Path(r"C:\IALD\um_interface\dist-web")
+
+
+def _da_edicao_web_da_interface(ctx, p):
+    """True só se `p` (relativo à raiz do site) está em um/ e é byte a byte o da edição web da interface ou o manifesto oficial da versão."""
+    if not p.startswith("um/"):
+        return False
+    resto = p[3:]
+    local = ctx.c.SITE / p
+    if not local.is_file():
+        return False
+    if resto == "MANIFESTO_DE_CONFERENCIA_%s.json" % ctx.versao:
+        ref = ctx.c.TB / resto
+    else:
+        ref = UM_INTERFACE_DIST / resto
+    try:
+        return ref.is_file() and local.read_bytes() == ref.read_bytes()
+    except OSError:
+        return False
 
 
 def _sufixo_perna3(ctx):
@@ -537,7 +563,25 @@ def _ja_e17(ctx):
     return falta("nenhum ensaio cobre o alvo (%s)%s" % (desc, (": " + quase) if quase else ""))
 
 
+def _guarda_da_interface_web(ctx, raiz=None):
+    r"""[22/11/2026, claude-site-custodia] A guarda privada sobre a edicao web da Interface do Um (um/), antes do ensaio e antes da subida:
+    a excecao de 21/11 a L10 so compara bytes, nao varre termo. As isencoes sao so as da decisao do operador para a versao. So `executar` chama."""
+    from . import espelho, espelho_pares as EP
+    raiz = Path(raiz) if raiz else ctx.c.SITE / "um"
+    if not raiz.is_dir():
+        return
+    priv, isentos = EP.carregar_marcadores_privados(), espelho._termos_isentos(ctx)
+    ruins = []
+    for p in sorted(x for x in raiz.rglob("*") if x.is_file()):
+        n = EP.guarda_conta(p, priv, isentos)
+        if n is None or n:
+            ruins.append("%s: %s" % (p.relative_to(raiz).as_posix(), "ilegivel" if n is None else "%d ocorrencia(s)" % n))
+    if ruins:
+        raise Parar("termo-guarda na edicao web da Interface do Um (um/): PARAR; nada sobe", ruins)
+
+
 def _ap_e17(ctx):
+    _guarda_da_interface_web(ctx)
     exigir_rc0(_banc(ctx, "subir_site.py", "--manifesto", str(_manifesto(ctx)), "--dry-run", timeout=3600), "subir_site.py --dry-run")
     ens = _subidas(ctx, True)
     if not ens:
@@ -573,6 +617,7 @@ def _ja_e18(ctx):
 
 
 def _ap_e18(ctx):
+    _guarda_da_interface_web(ctx)
     r = util.rodar([str(ctx.c.PYTHON), "-X", "utf8", "tools/subir_site.py", "--manifesto", str(_manifesto(ctx))], cwd=ctx.c.BANC, timeout=7200)
     verificada, nada = "SUBIDA VERIFICADA" in r["saida"], bool(RE_NADA.search(r["saida"]))
     if r["rc"] != 0 or not (verificada or nada):

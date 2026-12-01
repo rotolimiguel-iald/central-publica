@@ -376,6 +376,27 @@ def sondar(c, v, anterior=None, fonte=None, handoff="auto"):
         if kk:
             khc, kht = kh_de(core, kk[len("kh_n1_cobertura_"):])
             kh_reg = kk
+    if khc is None and util.versao_num(v) >= 415:
+        # AO LADO (26/11/2026, claude-site-custodia; correção 2 da gerência c1 na custódia da v415): no core da v415 os registros
+        # kh_n1_cobertura_v414 e _v415 têm o `lido` vazio por construção, e as regras acima param no mais novo pelo NOME. Vale o registro
+        # mais novo do core desta versão cujo `lido` traz os números (os kh são relidos a cada rito e medem o kernel do rito), conferido
+        # contra a cobertura auditada do kernel (kernel_formalization.axiom_coverage_v392: decl, thm); se divergirem, PARA; sem registro
+        # com números, vale a cobertura auditada. Nunca None na errata. Antes da v415 nada muda.
+        ac = (core.get("kernel_formalization") or {}).get("axiom_coverage_v392") or {}
+        ac_c, ac_t = ac.get("decl"), ac.get("thm")
+        pre = "kh_n1_cobertura_v"
+        cands = sorted((k for k in core if k.startswith(pre) and k[len(pre):].isdigit() and int(k[len(pre):]) <= util.versao_num(v)
+                        and isinstance(core.get(k), dict)), key=lambda k: -int(k[len(pre):]))
+        for kk in cands:
+            c_, t_ = kh_de(core, kk[len("kh_n1_cobertura_"):])
+            if c_ is not None and t_ is not None:
+                khc, kht, kh_reg = c_, t_, kk
+                break
+        if khc is not None and ac_c is not None and (int(ac_c), int(ac_t)) != (khc, kht):
+            raise Parar("a cobertura do kernel lida em %s (%s constantes, %s teoremas) diverge da cobertura auditada axiom_coverage_v392 "
+                        "(%s, %s) — PARAR" % (kh_reg, khc, kht, ac_c, ac_t))
+        if khc is None and ac_c is not None and ac_t is not None:
+            khc, kht, kh_reg = int(ac_c), int(ac_t), "kernel_formalization.axiom_coverage_v392"
     khcB, khtB = kh_de(coreB, ant)
     kh_reg_ant = "kh_n1_cobertura_" + ant
     if khcB is None:                      # 25/10/2026: a anterior não trouxe kh próprio (a v400): o registro mais novo até ela, no core dela
@@ -383,6 +404,20 @@ def sondar(c, v, anterior=None, fonte=None, handoff="auto"):
         if kk:
             khcB, khtB = kh_de(coreB, kk[len("kh_n1_cobertura_"):])
             kh_reg_ant = kk
+    if khcB is None and util.versao_num(ant) >= 415:
+        # AO LADO (26/11/2026, claude-site-custodia; achado do crítico): a mesma regra da corrente (acima) para a anterior, quando ela for a v415
+        # ou depois: o registro mais novo do core dela cujo `lido` traz os números; sem nenhum, a cobertura auditada do kernel dela.
+        pre = "kh_n1_cobertura_v"
+        for kk in sorted((k for k in coreB if k.startswith(pre) and k[len(pre):].isdigit() and int(k[len(pre):]) <= util.versao_num(ant)
+                          and isinstance(coreB.get(k), dict)), key=lambda k: -int(k[len(pre):])):
+            c_, t_ = kh_de(coreB, kk[len("kh_n1_cobertura_"):])
+            if c_ is not None and t_ is not None:
+                khcB, khtB, kh_reg_ant = c_, t_, kk
+                break
+        if khcB is None:
+            acB = (coreB.get("kernel_formalization") or {}).get("axiom_coverage_v392") or {}
+            if acB.get("decl") is not None and acB.get("thm") is not None:
+                khcB, khtB, kh_reg_ant = int(acB["decl"]), int(acB["thm"]), "kernel_formalization.axiom_coverage_v392"
 
     rpt, ren, rptB = dict(RE_REGISTRO.findall(A.pt)), dict(RE_REGISTRO.findall(A.en)), dict(RE_REGISTRO.findall(B.pt))
     mudados = []
@@ -407,14 +442,21 @@ def sondar(c, v, anterior=None, fonte=None, handoff="auto"):
     contratos = {k: x for k, x in contratos.items() if k not in contratos_registro}
 
     h = ler_handoff_se(c, v, handoff)
-    rec, rec_prob = recibos_bn_resolvidos(c, v, _sha16s_do_elo(h))
+    rec, rec_prob = recibos_bn_resolvidos(c, v, _elo_com_adendo(c, v, h))   # AO LADO (26/11/2026): o elo do handoff + o do adendo pinado
     cs = c.CS
     F = {
         "schema": ESQUEMA_FATOS, "versao": v, "anterior": ant, "anterior_pin16": _pin16_cofre(c, ant, B),
         "fonte": fonte, "pin": pin, "pin16": pin[:16], "timestamp": selo.get("timestamp"), "bytes_um_py": A.um_py.stat().st_size,
         "selftest": selo.get("fail_closed_selftest"), "gate": selo.get("qg_closure_verdict"),
+        # AO LADO (26/11/2026, claude-site-custodia): o gate movido por decisão do operador e o veredito dos quatro degraus, para os textos e a pedra
+        "gate_quatro_degraus": selo.get("qg_closure_verdict_four_degrees"),
+        "gate_movido_por_decisao": _gate_movido_decidido({"versao": v, "gate": selo.get("qg_closure_verdict")}),
         "registros_novos": novos_reg, "registros_sumidos": sumidos, "blocos_auxiliares_novos": aux_novos,
-        "bandeiras_novas": [k for k in kf if k not in kfB],
+        # AO LADO (26/11/2026, claude-site-custodia; achado da verificação da v415): bandeira é chave booleana com prefixo ext_/gpf_/gpi_/qgf_;
+        # a v415 trouxe quatro chaves novas de escrituração no kernel_formalization (arquivo_unico_v414), que ficam ditas como auxiliares.
+        # Na v413 e antes toda chave nova era bandeira, e a conta não muda (medido: 6190 de 6190).
+        "bandeiras_novas": [k for k in kf if k not in kfB and _e_bandeira(k, kf[k])],
+        "kernel_auxiliares_novas": [k for k in kf if k not in kfB and not _e_bandeira(k, kf[k])],
         "bandeiras_do_gate": {"total": len(flags), "ligadas": sorted(k for k, x in flags.items() if x is True),
                               "apagadas": sorted(k for k, x in flags.items() if x is False)},
         "kernel": {"formais": len(fm), "declaracoes": len(ar), "fora_do_trio": fora_do_trio,
@@ -437,7 +479,7 @@ def sondar(c, v, anterior=None, fonte=None, handoff="auto"):
                    "proof_manifest_sha16": util.sha256_arquivo(A.p_pm, 16), "pt_sha16": util.sha256_arquivo(A.raiz / "um_absoluto_pt.txt", 16),
                    "en_sha16": util.sha256_arquivo(A.raiz / "um_absoluto_en.txt", 16), "um_py_sha16": pin[:16]},
     }
-    F["handoff"] = _fatos_do_handoff(h, F)
+    F["handoff"] = _fatos_do_handoff(h, F, c)
     return F
 
 
@@ -452,6 +494,35 @@ def _sha16s_do_elo(h):
         return None
     par = h.secao("O elo B(n)")
     return set(re.findall(r"\b[0-9a-f]{16}\b", par)) if par else None
+
+
+def _sha16s_do_adendo(c, v):
+    """AO LADO (26/11/2026, claude-site-custodia; HANDOFF_v415_ADENDO_01_BN_B22.md da gerência c1): o B(n) que roda DEPOIS do handoff (o
+    operador o pediu depois da custódia) chega num ADENDO ao lado, na cadeia de selo; o handoff do Nós não se toca. Vale só o adendo pinado por
+    decisão (work\\custodia_G1\\decisoes\\ADENDO_HANDOFF_vNNN_<nn>.json: versão, caminho e sha256 do adendo conferidos); dele se leem os sha16
+    da tabela «| papel | `arquivo` | `sha256` |». Sem decisão, ou com o sha256 diferente, devolve o conjunto vazio (o elo fica o do handoff)."""
+    import hashlib
+    out = set()
+    for pd in sorted((c.CEN / "work" / "custodia_G1" / "decisoes").glob("ADENDO_HANDOFF_%s_[0-9][0-9].json" % v)):
+        try:
+            d = util.ler_json(pd)
+            pa = c.CEN / d["adendo"]
+            b = pa.read_bytes()
+        except Exception:  # noqa: BLE001
+            continue
+        if d.get("versao") != v or hashlib.sha256(b).hexdigest() != d.get("adendo_sha256"):
+            continue
+        for m in re.finditer(r"^\|[^|\n]+\|\s*`[^`\n]+`\s*\|\s*`([0-9a-f]{64})`\s*\|", b.decode("utf-8", "replace"), re.M):
+            out.add(m.group(1)[:16])
+    return out
+
+
+def _elo_com_adendo(c, v, h):
+    """O elo B(n) do handoff somado ao do adendo pinado (acima); None só se nenhum dos dois existir."""
+    e, a = _sha16s_do_elo(h), _sha16s_do_adendo(c, v)
+    if e is None and not a:
+        return None
+    return (e or set()) | a
 
 
 def _pin16_cofre(c, vant, B):
@@ -483,7 +554,29 @@ def _cunhagens_conjunta(core, ant, v):
     return {"n": len(r.get("verbatim") or {}), "data": _data_das_inscricoes(r), "registro": k}
 
 
-def _fatos_do_handoff(h, F):
+def _e_bandeira(k, x):
+    """Bandeira do kernel: valor booleano e nome com prefixo de bandeira (AO LADO, 26/11/2026)."""
+    return isinstance(x, bool) and str(k).startswith(("ext_", "gpf_", "gpi_", "qgf_"))
+
+
+def _gate_movido_decidido(F):
+    r"""AO LADO (26/11/2026, claude-site-custodia; HANDOFF_v415_CUSTODIA.md): na versão em que a rodada move o gate por decisão do
+    operador (work\custodia_G1\decisoes\GATE_MOVIDO_vNNN.json, cujo gate_novo é o do selo), o handoff não diz «intocado», e isso não é
+    divergência. A autorização inteira (as falas e as quatro condições do handoff) é do gate_movido, nos passos E03 e C3. Sem a
+    decisão, segue a regra de sempre: o handoff tem de dizer «intocado»."""
+    import json as _json
+    from pathlib import Path as _P
+    p = _P(r"C:\IALD\Central de Patentes\work\custodia_G1\decisoes") / ("GATE_MOVIDO_%s.json" % F.get("versao"))
+    if not p.is_file():
+        return False
+    try:
+        d = _json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return d.get("versao") == F.get("versao") and bool(F.get("gate")) and d.get("gate_novo") == F.get("gate")
+
+
+def _fatos_do_handoff(h, F, c=None):
     """O handoff cruzado com os fatos medidos (ESPEC_CENTRAL C0 (d)): divergência PARA o passo. Ausente = dito."""
     if h is None:
         return {"presente": False}
@@ -496,7 +589,7 @@ def _fatos_do_handoff(h, F):
         pares = [("versao", q.versao, F["versao"]), ("pin16", q.pin16, F["pin16"]), ("bytes", q.bytes_um_py, F["bytes_um_py"]),
                  ("anterior_pin16", q.anterior_pin16, F["anterior_pin16"] if q.anterior == F["anterior"] else q.anterior_pin16),
                  ("escada", q.escada, F["escada"]["texto"]), ("selftest", q.selftest_passou, F["selftest"] == "FAIL_CLOSED_SELFTEST_PASSED"),
-                 ("completa", q.completa, True), ("rc0", q.rc0, True), ("gate_intocado", q.gate_intocado, True)]
+                 ("completa", q.completa, True), ("rc0", q.rc0, True), ("gate_intocado", q.gate_intocado, not _gate_movido_decidido(F))]
         if q.selo_ts:
             pares.append(("selo_ts", q.selo_ts, F["timestamp"]))
         for nome, a, b in pares:
@@ -515,7 +608,7 @@ def _fatos_do_handoff(h, F):
                 out["conjunta"] = [q.anterior, F["versao"]]
             else:
                 out["divergencias"].append("anterior: handoff diz %s, o maior cofre anterior é %s (custódia conjunta? conferir)" % (q.anterior, F["anterior"]))
-    elo = _sha16s_do_elo(h)
+    elo = _elo_com_adendo(c, F["versao"], h) if c is not None else _sha16s_do_elo(h)   # AO LADO (26/11/2026): + o adendo pinado
     medidos = {x["sha16"] for x in F["cadeia"]["recibos_bn"].values()}
     if elo is None:
         out["divergencias"].append("parágrafo «O elo B(n)» ausente no handoff: os 3 recibos não puderam ser conferidos com ele")

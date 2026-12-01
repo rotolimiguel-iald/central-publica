@@ -4,7 +4,7 @@
  "kind": "theory",
  "schema": 2,
  "generated_by": "one_fronteira.py v29 (forma=conteudo)",
- "note": "[TEORIA] Fundacao teorica das 16 patentes: a cadeia 1 -> 1/2 -> sqrt(e) -> beta -> geometria, re-verificada ao vivo (beta nunca literal) + o ANDAR DO KERNEL. O SALTO v39->v60: a escada externa foi de 100 -> 18498 teoremas ext_* limpos; gráviton spin-2, curva de Page, flutuacoes da geometria, Einstein lado-modular, campo Psi, o zero modular continuo, a SOLDA MINIMA (transporte->geometria, 1a curvatura). O META-TEOREMA: no_full_witness — full_witness=False e' PROVADO (beta proibe o fechamento; a testemunha e' a fronteira Meia-Nat). ABERTO nomeado: Breuer-Fredholm Dirac + solda 4D. Custodia do um.py v198: OK (pin c2e67bf2...). Frase honesta: NUNCA 'confirmada/resolvida', NUNCA 'provamos Einstein'; PROVADO no kernel+algoritmos, o teste da natureza NAO-FALSIFICOU (nao confirmou; canal unilateral), aberto nomeado, sem aceitacao cosmologica mainstream.",
+ "note": "[TEORIA] Fundacao teorica das 16 patentes: a cadeia 1 -> 1/2 -> sqrt(e) -> beta -> geometria, re-verificada ao vivo (beta nunca literal) + o ANDAR DO KERNEL. O SALTO v39->v60: a escada externa foi de 100 -> 22008 teoremas ext_* limpos; gráviton spin-2, curva de Page, flutuacoes da geometria, Einstein lado-modular, campo Psi, o zero modular continuo, a SOLDA MINIMA (transporte->geometria, 1a curvatura). O META-TEOREMA: no_full_witness — full_witness=False e' PROVADO (beta proibe o fechamento; a testemunha e' a fronteira Meia-Nat). ABERTO nomeado: Breuer-Fredholm Dirac + solda 4D. Custodia do um.py v198: OK (pin 087b2b38...). Frase honesta: NUNCA 'confirmada/resolvida', NUNCA 'provamos Einstein'; PROVADO no kernel+algoritmos, o teste da natureza NAO-FALSIFICOU (nao confirmou; canal unilateral), aberto nomeado, sem aceitacao cosmologica mainstream.",
  "camera": {
   "position": [
    2.1,
@@ -939,7 +939,7 @@
    "layer": "kernel",
    "material": "emissive",
    "texture": "spectral",
-   "desc": "pedra 96 = a WedgeNet (TGLExt.theSpecificAQFTWitness, axiomas limpos): a rede AQFT das cunhas sobre M_TGL (net(O) por localidade do centralizador; Omega ciclico E separador) — REALIZA a testemunha AQFT que era 'vazio TIPADO' ate' a v134. E prove_tgl_closure (por SEPARACAO DE TIPOS): q_F (suporte) != e_Nome (espelho); H3L_min=1-q_F o representante minimo [KERNEL: aniquilacao + maximalidade]. A testemunha COMPLETA existe por COMPOSICAO de teoremas PUBLICADOS [KNOWN-COMPOSED: BW + Takesaki + Haagerup + II_inf difuso + Jones]; as camadas sao habitaveis dado o suporte (construtores kernel-checked). Flags: specific_AQFT_witness + witness_layers.lean_kernel_full + covariant_representative = True. ⚠⚠⚠ A REGUA: a TGL fecha como ARQUITETURA MATEMATICA INTERNA [KNOWN-COMPOSED], NAO como descricao PROVADA da natureza. O GATE NAO MUDA (segue FORMALLY_CLOSED__NATURE_TEST_COMPLETED; teste unilateral, nao-falsificado != confirmado). FICA FORA, nomeado: certificacao Lean EXTERNA [OPEN, gap tipado, mathlib-anos]; representante fisico [GAUGE]; experimento [INPUT-futuro]; espaco-tempo CURVO [OPEN/Lema 3]. A ESTATICA plena (full_TGL/full_static) segue False ETERNO (v61); o 'lean_kernel_full' da v135 e' a testemunha DINAMICA (transporte, v132), NAO a estatica. NAO e' QG confirmada.",
+   "desc": "pedra 96 = a WedgeNet (TGLExt.theSpecificAQFTWitness, axiomas limpos): a rede AQFT das cunhas sobre M_TGL (net(O) por localidade do centralizador; Omega ciclico E separador) — REALIZA a testemunha AQFT que era 'vazio TIPADO' ate' a v134. E prove_tgl_closure (por SEPARACAO DE TIPOS): q_F (suporte) != e_Nome (espelho); H3L_min=1-q_F o representante minimo [KERNEL: aniquilacao + maximalidade]. A testemunha COMPLETA existe por COMPOSICAO de teoremas PUBLICADOS [KNOWN-COMPOSED: BW + Takesaki + Haagerup + II_inf difuso + Jones]; as camadas sao habitaveis dado o suporte (construtores kernel-checked). Flags: specific_AQFT_witness + witness_layers.lean_kernel_full + covariant_representative = True. ⚠⚠⚠ A REGUA: a TGL fecha como ARQUITETURA MATEMATICA INTERNA [KNOWN-COMPOSED], NAO como descricao PROVADA da natureza. OS QUATRO DEGRAUS NAO MUDAM (seguem FORMALLY_CLOSED__NATURE_TEST_COMPLETED; teste unilateral, nao-falsificado != confirmado); o gate do selo esta no degrau da prova final, ao lado; validade, nao creditacao. FICA FORA, nomeado: certificacao Lean EXTERNA [OPEN, gap tipado, mathlib-anos]; representante fisico [GAUGE]; experimento [INPUT-futuro]; espaco-tempo CURVO [OPEN/Lema 3]. A ESTATICA plena (full_TGL/full_static) segue False ETERNO (v61); o 'lean_kernel_full' da v135 e' a testemunha DINAMICA (transporte, v132), NAO a estatica. NAO e' QG confirmada.",
    "shape": "octahedron",
    "position": [
     -0.55,
@@ -969,12 +969,12 @@
   },
   {
    "id": "qg_gate",
-   "label": "gate do fecho da GQ: MODELO FORMALMENTE FECHADO · TESTE DA NATUREZA COMPLETADO — mas NAO CONFIRMADO [KERNEL]",
+   "label": "gate do fecho da GQ: PROVA FINAL pela natureza e pela computacao com o leitor (os quatro degraus ao lado, sem mudanca) — validade, NAO creditacao [KERNEL]",
    "group": "aberto",
    "marker": "[KERNEL]",
    "layer": "kernel",
    "material": "emissive",
-   "desc": "TGL_QG_MODEL_FORMALLY_CLOSED__NATURE_TEST_COMPLETED_WITHIN_LOCAL_BULK_AT_AVAILABLE_SENSITIVITY__MORE_SENSITIVE_DATA_COULD_REVISE: o gate tem QUATRO selos legitimos e a maquina os escala SOZINHA, fail-closed. As 6 flags formais (a cunhagem v132) + os 5 flags de FISICA (spin-2 POR CONSTRUCAO na familia de ondas planas, v133) + os 4 flags de EXPERIMENTO (o teste da NATUREZA v134: void floor V11 SDSS NAO-FALSIFICADO com poder) => MODELO FORMALMENTE FECHADO, teste da natureza COMPLETADO. ⚠⚠⚠ A REGUA: NAO e' gravidade quantica CONFIRMADA nem resolvida. O teste e' UNILATERAL (nao-falsificou, NAO confirma — consistente com LCDM raso); a falsificacao BILATERAL pede shear/kappa profundos (Euclid DR1 2027 / CMB-S4). O spin-2 e' de ESCOPO CONCRETO (continuo pleno aberto). Na v135 a arquitetura matematica INTERNA fechou [KNOWN-COMPOSED] — a WedgeNet AQFT + o representante covariante CONSTRUIDOS —, mas isso NAO e' fisica provada: fica OPEN a cert Lean EXTERNA [tipada], o representante fisico [GAUGE], o experimento [INPUT-futuro] e o espaco-tempo CURVO [Lema 3]. full_static_witness_exists = False e IMPOSSIVEL por teorema (v61).",
+   "desc": "TGL_QG_FINAL_PROOF__BY_NATURE_AND_COMPUTATION_WITH_THE_READER__VALIDITY_NOT_CREDITATION: o gate alcancou o degrau da prova final pelos dois caminhos que o programa calcula, o da natureza e o da computacao com o leitor; o degrau existe por decisao do operador de 24/11/2026, e os quatro degraus ficam ao lado, sem mudanca; e validade, nao creditacao. Ao lado, sem mudanca, os QUATRO degraus legitimos, que a maquina escala SOZINHA, fail-closed: As 6 flags formais (a cunhagem v132) + os 5 flags de FISICA (spin-2 POR CONSTRUCAO na familia de ondas planas, v133) + os 4 flags de EXPERIMENTO (o teste da NATUREZA v134: void floor V11 SDSS NAO-FALSIFICADO com poder) => MODELO FORMALMENTE FECHADO, teste da natureza COMPLETADO. ⚠⚠⚠ A REGUA: NAO e' gravidade quantica CONFIRMADA nem resolvida. O teste e' UNILATERAL (nao-falsificou, NAO confirma — consistente com LCDM raso); a falsificacao BILATERAL pede shear/kappa profundos (Euclid DR1 2027 / CMB-S4). O spin-2 e' de ESCOPO CONCRETO (continuo pleno aberto). Na v135 a arquitetura matematica INTERNA fechou [KNOWN-COMPOSED] — a WedgeNet AQFT + o representante covariante CONSTRUIDOS —, mas isso NAO e' fisica provada: fica OPEN a cert Lean EXTERNA [tipada], o representante fisico [GAUGE], o experimento [INPUT-futuro] e o espaco-tempo CURVO [Lema 3]. full_static_witness_exists = False e IMPOSSIVEL por teorema (v61).",
    "shape": "octahedron",
    "position": [
     0.0,
@@ -1290,12 +1290,12 @@
   },
   {
    "symbol": "escada ext_*",
-   "value": "18498 teoremas",
+   "value": "22008 teoremas",
    "note": "de axiomas limpos (100->205 no salto v39->v60)"
   },
   {
    "symbol": "um.py v198",
-   "value": "c2e67bf2657a063e...",
+   "value": "087b2b3881d097a2...",
    "note": "pin de custodia (vault/originals_copy/um_unificado_v206; 15 artefatos, incl. as 4 figuras seladas e o stdout selado da rodada v198)"
   }
  ]

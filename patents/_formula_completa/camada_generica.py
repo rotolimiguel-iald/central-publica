@@ -49,11 +49,20 @@ def _checks_ok(ch):
                or (isinstance(x, (list, tuple)) and len(x) == 2 and isinstance(x[0], str) and x[1] is True) for x in ch)
 
 
-def _bloco_ok(b):
+def _bloco_ok(b, gate_movido=False, gate_identico=False):
+    """AO LADO (26/11/2026, claude-site-custodia; o C8 da v415 parou aqui): a mesma regra de bloco_ok da pedra genérica (custodia_generica.py,
+    S3), que já recebeu esta exceção com a revisão da gerência c1. Na versão em que a rodada moveu o gate por decisão do operador (FATOS
+    gate_movido_por_decisao, pinado no cofre; a autorização inteira é do gate_movido no C3), os registros novos não dizem GATE_UNMOVED; o resto
+    da regra (all_verified, does_not_gate_core, sem CONFIRMED, checks ok, sem violação p18) segue inteiro. Sem a decisão, a regra é a de
+    sempre. A linha anterior, intacta:
+        return bool(b.get("all_verified") is True and b.get("does_not_gate_core") is True and ("GATE_UNMOVED" in vd or "GATE_UNTOUCHED" in vd)
+                    and not RX_CONF.search(vd) and _checks_ok(b.get("checks")) and not b.get("guarda_p18_violacoes"))"""
     if not isinstance(b, dict):
         return False
     vd = str(b.get("verdict") or "")
-    return bool(b.get("all_verified") is True and b.get("does_not_gate_core") is True and ("GATE_UNMOVED" in vd or "GATE_UNTOUCHED" in vd)
+    # AO LADO (01/12/2026, claude-site-custodia, custódia v416; palavra do operador por bytes em decisoes\BLOCO_OK_GATE_MEDIDO_v416.json; de acordo no mérito da gerência c1): o sufixo GATE_UNMOVED/GATE_UNTOUCHED no nome do veredito deixa de ser exigido quando o gate MEDIDO do selo é idêntico ao do cofre anterior (gate_identico; a comparação do S9). O resto da regra segue inteiro.
+    return bool(b.get("all_verified") is True and b.get("does_not_gate_core") is True
+                and ("GATE_UNMOVED" in vd or "GATE_UNTOUCHED" in vd or gate_movido or gate_identico)
                 and not RX_CONF.search(vd) and _checks_ok(b.get("checks")) and not b.get("guarda_p18_violacoes"))
 
 
@@ -112,7 +121,14 @@ def conferir_custodia_generica(core, selo, v, oc):
     # sem `verdict` no core (a v412 traz `guarda_frases_v412`, o mapa das guardas de frase; emenda da gerência c1 em fatos.py)
     aux = set(k for k in (F.get("blocos_auxiliares_novos") or []) if isinstance(core.get(k), dict) and "verdict" not in core[k])
     novos = [k for k in novos if k not in aux]
-    maus = [k for k in novos if not _bloco_ok(core.get(k))]
+    # AO LADO (01/12/2026, custódia v416): o gate medido do cofre desta versão contra o do cofre anterior (os dois CUSTODY_MANIFEST); ilegível = não idêntico
+    try:
+        _man_a = _ler_json(oc / ("um_unificado_" + str(F.get("anterior"))) / "CUSTODY_MANIFEST.json")
+        _gid = bool(man.get("gate") and man.get("gate") == _man_a.get("gate") and str(selo.get("qg_closure_verdict")) == str(man.get("gate"))
+                    and _man_a.get("gate_quatro_degraus") in (None, selo.get("qg_closure_verdict_four_degrees")))
+    except (OSError, ValueError, KeyError):
+        _gid = False
+    maus = [k for k in novos if not _bloco_ok(core.get(k), F.get("gate_movido_por_decisao") is True, _gid)]   # AO LADO (26/11/2026): pelos FATOS pinados
     ep = core.get("estatuto_da_prova_v391") or {}
     p1 = ep.get("prova_1_kernel") or {}
     cu = core.get("cunhagens_" + v) or core.get(((F.get("cunhagens") or {}).get("registro")) or "") or {}
@@ -123,7 +139,9 @@ def conferir_custodia_generica(core, selo, v, oc):
         vd = str((core.get(k) or {}).get("verdict") or "")
         s15 = s15 and all(t in vd for t in (regra.get("verdict_deve_conter") or [])) and not any(t in vd for t in (regra.get("verdict_nao_deve_conter") or []))
     ch = {
-        "registros_%s_verificados_sem_gate" % v: bool(novos) and novos == sorted(F["registros_novos"]) and not maus,
+        # AO LADO (26/11/2026, achado CP-05; redação (c) ratificada pela gerência c1): com o gate movido nos FATOS, a chave não diz «sem_gate»
+        (("registros_%s_verificados" if F.get("gate_movido_por_decisao") is True else "registros_%s_verificados_sem_gate") % v):
+            bool(novos) and novos == sorted(F["registros_novos"]) and not maus,
         "negacoes_congeladas_presentes": neg_ok,
         "cunhagens_par_igual": (not cu) or (len(kn.get("bandeiras") or []) == 2 and kn["bandeiras"][0] == kn["bandeiras"][1] > 0
                                             and len(kn.get("declaracoes_no_trio") or []) == 2 and kn["declaracoes_no_trio"][0] == kn["declaracoes_no_trio"][1] > 0),

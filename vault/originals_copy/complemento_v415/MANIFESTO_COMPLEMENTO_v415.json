@@ -1,0 +1,66 @@
+{
+ "schema": "iald.custodia.complemento_ao_lado/v1",
+ "versao": "v415",
+ "quando": "2026-11-26",
+ "por": "claude-site-custodia",
+ "o_que": "o que a v415 tem no Nós e o cofre um_unificado_v415 não guardou: a sonda do caminho da computação do gate (o termo, a máquina nua e os dois controles, com as capturas) e a segunda testemunha ACOM do selo; AO LADO do cofre, que não se sobrescreve",
+ "achado": "V415-P08 da verificação independente (work\\custodia_v415_26nov\\VERIFICACAO_INDEPENDENTE_v415\\)",
+ "selo_acom_conferido_contra": "MANIFESTO_DE_CONFERENCIA_v415.json (sidecar_acom.sha256) do espelho",
+ "arquivos": [
+  {
+   "arquivo": "tgl_v415_final_probe_bare_0.lean",
+   "bytes": 313,
+   "sha256": "cfca866559bd1648611cce137c01822a6ca24dc2d21f21c29c2eeec4d937e8af",
+   "origem": "Nós\\tgl_v415_final_probe_bare_0.lean"
+  },
+  {
+   "arquivo": "tgl_v415_final_probe_bare_0_capture.txt",
+   "bytes": 798,
+   "sha256": "180f6e3c15b3b92436866cea52a58e09705424fa6fbec2dfb865e6186b18d0ac",
+   "origem": "Nós\\tgl_v415_final_probe_bare_0_capture.txt"
+  },
+  {
+   "arquivo": "tgl_v415_final_probe_control_negative.lean",
+   "bytes": 297,
+   "sha256": "4e93f2602f79667570e8f59ac7f3078fd7acd48d5667c1666850d379a9f709e1",
+   "origem": "Nós\\tgl_v415_final_probe_control_negative.lean"
+  },
+  {
+   "arquivo": "tgl_v415_final_probe_control_negative_capture.txt",
+   "bytes": 746,
+   "sha256": "6d81252746780d045759fa4b8967655e00e0e194c250feba4e90517ee4d86c4a",
+   "origem": "Nós\\tgl_v415_final_probe_control_negative_capture.txt"
+  },
+  {
+   "arquivo": "tgl_v415_final_probe_control_positive.lean",
+   "bytes": 312,
+   "sha256": "e63780a38b21350a0af48d698aaf08d25f9a16e5202370eaf639ce17aa406b1c",
+   "origem": "Nós\\tgl_v415_final_probe_control_positive.lean"
+  },
+  {
+   "arquivo": "tgl_v415_final_probe_control_positive_capture.txt",
+   "bytes": 453,
+   "sha256": "b053418ddf990141b1db2a10205281014705d09240ca07c53b0d50fe6d9a5453",
+   "origem": "Nós\\tgl_v415_final_probe_control_positive_capture.txt"
+  },
+  {
+   "arquivo": "tgl_v415_final_probe_term_0.lean",
+   "bytes": 308,
+   "sha256": "b8e9036ee8c2b6da77816492be7d6890b7494c66d4c8858b46fcce0f0a6e7161",
+   "origem": "Nós\\tgl_v415_final_probe_term_0.lean"
+  },
+  {
+   "arquivo": "tgl_v415_final_probe_term_0_capture.txt",
+   "bytes": 457,
+   "sha256": "644db02948919a9d3973c6aa72fb59565dcc76c2e1ac8dd2efb18e76e9981ab1",
+   "origem": "Nós\\tgl_v415_final_probe_term_0_capture.txt"
+  },
+  {
+   "arquivo": "um_absoluto_selo_acom.json",
+   "bytes": 15162,
+   "sha256": "419a6d0bf1a950b45e84f288c53ce14f6d85f4eebeb43248f467aaf2eca9cf6d",
+   "origem": "Nós\\um_absoluto_selo_acom.json"
+  }
+ ],
+ "le_se": "registro de prova da rodada; não decide nada do gate. Validade, não creditação."
+}

@@ -1,0 +1,83 @@
+{
+ "schema": "custodia_semantica/1",
+ "versao": "v415",
+ "estatuto": "DECLARADO",
+ "rascunho_por": "script custodia_g1 (sem modelo)",
+ "revisor": null,
+ "revisao": 0,
+ "blocos": {
+  "arquivo_unico_v414": {
+   "verdict_deve_conter": [
+    "GATE_UNMOVED"
+   ],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  },
+  "custo_leitura_v414": {
+   "verdict_deve_conter": [
+    "GATE_UNMOVED"
+   ],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  },
+  "final_proof_v415": {
+   "verdict_deve_conter": [
+    "VALIDITY_NOT_CREDITATION"
+   ],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  },
+  "kh_n1_cobertura_v414": {
+   "verdict_deve_conter": [
+    "GATE_UNMOVED"
+   ],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  },
+  "kh_n1_cobertura_v415": {
+   "verdict_deve_conter": [],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  },
+  "pedras_v414": {
+   "verdict_deve_conter": [
+    "H3_NOT_DERIVED",
+    "GATE_UNMOVED"
+   ],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  },
+  "pedras_v415": {
+   "verdict_deve_conter": [],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  }
+ },
+ "mudados_permitidos": [],
+ "titulo_slug": "A_V414_INTEIRA_A_DESCIDA_O_PROCESSO_DA_LUZ_E_A_SEGUNDA_VIA_DA_VERIFICACAO_NA_MAQUINA_PADRAO",
+ "veredito_camada_sufixo": null,
+ "docstring_item": null,
+ "nao_se_afirma_extra": [
+  "(v415, arquivo_unico_v414) que um terceiro consiga adquirir todo o dado externo",
+  "(v415, arquivo_unico_v414) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v415, arquivo_unico_v414) número novo da natureza: nenhum entra nesta versão",
+  "(v415, custo_leitura_v414) que um dispositivo físico realize a leitura num único ato",
+  "(v415, custo_leitura_v414) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v415, custo_leitura_v414) número novo da natureza: nenhum entra nesta versão",
+  "(v415, kh_n1_cobertura_v414) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v415, kh_n1_cobertura_v414) número novo da natureza: nenhum entra nesta versão",
+  "(v415, kh_n1_cobertura_v415) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v415, kh_n1_cobertura_v415) número novo da natureza: nenhum entra nesta versão",
+  "(v415, pedras_v414) que a queda gere a geometria",
+  "(v415, pedras_v414) que o peso da fase derive β",
+  "(v415, pedras_v414) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v415, pedras_v414) número novo da natureza: nenhum entra nesta versão",
+  "(v415, pedras_v415) que algum processo, ou a máquina de Turing sem o leitor, decida SAT em tempo polinomial",
+  "(v415, pedras_v415) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v415, pedras_v415) número novo da natureza: nenhum entra nesta versão"
+ ],
+ "fontes": {
+  "titulo": "diário da linhagem (cabeçalho do bloco vNNN SELADA)",
+  "nao_se_afirma_extra": "core[<bloco>].nao_diz, verbatim"
+ }
+}

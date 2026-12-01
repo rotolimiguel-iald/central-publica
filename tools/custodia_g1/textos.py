@@ -15,6 +15,11 @@ from dataclasses import dataclass, field
 from . import util
 from .util import Parar
 from . import h0dn   # AO LADO (12/11/2026, claude-site-custodia; de acordo da gerencia c1): o teste H0DN x BG1 aberto
+from . import gate_movido   # AO LADO (26/11/2026, claude-site-custodia): a frase do gate pelos fatos (o gate movido por decisão do operador)
+
+# AO LADO (26/11/2026, claude-site-custodia; correção 2 da gerência c1 e achado do crítico): valor não lido nunca vira texto. Qualquer «None»
+# em posição de valor, ou marcador {{…}} sem preencher, num texto da custódia é violação do portão (E04 e E10 param).
+_RX_NAO_LIDO = re.compile(r"(?:->|→|=|:|/|\(|`)\s*None\b|\bNone\s*(?:->|→|/|\)|`|constants?\b|theorems?\b|entries\b|declarations?\b|files?\b|terms?\b)|\{\{|\}\}")
 
 # --------------------------------------------------------------------------- marcadores que o handoff PODE trazer
 MARCADORES_OPCIONAIS = ("TITULO_EN", "ENTROU_EN", "KERNEL_LEITURA_EN", "ABERTOS_EN", "ARCO_EN", "ARCO_PT", "COMMIT")
@@ -285,6 +290,8 @@ def construir(ctx):
                   "new registries (names provisional; the operator names them): %s" % regs]
         if cun:
             partes.append("`cunhagens_%s`: %d inscriptions%s by sha256" % (v, cun["n"], (" of " + cun["data"][:5]) if cun.get("data") else ""))
+        if F["kh"]["constantes"] is None or kt is None:   # AO LADO (26/11/2026): a guarda antes do molde, não só na errata
+            raise Parar("a cobertura do kernel da versão corrente não foi lida (kh ausente nos fatos) — PARAR, não escrever None no texto")
         partes.append("kh_n1 %d constants / %d theorems" % (F["kh"]["constantes"], kt))
         if clausula_ver_en:
             partes.append(clausula_ver_en)
@@ -296,6 +303,10 @@ def construir(ctx):
     khp = F.get("kh_registro_anterior") or ("kh_n1_cobertura_" + ant)   # 25/10/2026 (revisão v401): o registro que VALE para a anterior
     if F["kh"].get("constantes_anterior") is None or F["kh"].get("teoremas_anterior") is None:
         raise Parar("a cobertura do kernel da anterior não foi lida (kh anterior ausente nos fatos) — PARAR, não escrever None na errata")
+    # AO LADO (26/11/2026, claude-site-custodia; correção 2 da gerência c1): a guarda acima olhava só a anterior; a da versão corrente
+    # deixou passar «-> None» na errata da v415. Valor não lido PARA, nunca vira texto.
+    if F["kh"].get("constantes") is None or kt is None or F["kernel"].get("formais") is None or F["kernel"].get("formais_anterior") is None:
+        raise Parar("a cobertura do kernel da versão corrente não foi lida (kh ou árvore formal ausente nos fatos) — PARAR, não escrever None na errata")
     erratas_kh = (core.get("kh_n1_cobertura_" + v) or {}).get("erratas") or []
     carga = "" if not erratas_kh else (" `%s` now charges floors where its errata says so; the exact equalities live in `kh_n1_cobertura_%s`." % (khp, v))
     itens.append("> 1. *kh_n1 coverage*: %s -> %s constants, %s -> %s theorems; the formal tree of the Nós %d -> %d entries.%s"
@@ -372,6 +383,10 @@ def construir(ctx):
     # --- portão ---
     for rot, it in (("TXT", T.txt_en), ("ERR", T.err_en), ("NOTA", T.nota_en), ("ARCO_EN", T.arco_en), ("ARCO_PT", T.arco_pt), ("LEDGER", T.bloco_ledger)):
         T.violacoes += portao(it.texto, T.conhecidos, rotulo=rot)
+    for rot, it in (("TXT", T.txt_en), ("ERR", T.err_en), ("NOTA", T.nota_en), ("ARCO_EN", T.arco_en), ("ARCO_PT", T.arco_pt), ("LEDGER", T.bloco_ledger),
+                    ("COMMIT", T.commit_espelho)):   # AO LADO (26/11/2026): valor não lido ou marcador sem preencher
+        for m in _RX_NAO_LIDO.finditer(it.texto):
+            T.violacoes.append("%s: valor não lido ou marcador sem preencher: «%s»" % (rot, it.texto[max(0, m.start() - 40):m.end() + 20].replace("\n", " ")))
     for ident, bloco in T.paragrafos:                 # o parágrafo do handoff é citado verbatim: só confere hash/CONFIRMED
         T.violacoes += portao(bloco, T.conhecidos, rotulo="handoff:" + ident)
     if ab:   # AO LADO (12/11/2026, claude-site-custodia; de acordo da gerencia c1): F67, numeros, cabeca e sigma contra o registro do H0DN em todo texto desta perna
@@ -414,8 +429,8 @@ def _arco_molde(lang, v, tit_en, tit_pt, mods, nb, teor, termos, F, cun, clausul
             t += " %d inscriptions%s by sha256." % (cun["n"], (" of " + cun["data"][:5]) if cun.get("data") else "")
         if clausula_ver:
             t += " " + clausula_ver[0].upper() + clausula_ver[1:] + "."
-        t += (" Certified by the sha256 the program reads of itself (%s). Kernel %d files / %d terms. Proved is not a judgement of nature; the gate did not move"
-              % (F["pin16"], F["kernel"]["formais"], termos))
+        t += (" Certified by the sha256 the program reads of itself (%s). Kernel %d files / %d terms. Proved is not a judgement of nature; %s"
+              % (F["pin16"], F["kernel"]["formais"], termos, gate_movido.frase(F, "en")))   # AO LADO (26/11/2026): a frase do gate pelos fatos
         return t
     t = "A custódia da %s (rodada completa): " % v
     t += tit_pt.capitalize() + " — "
@@ -428,8 +443,8 @@ def _arco_molde(lang, v, tit_en, tit_pt, mods, nb, teor, termos, F, cun, clausul
         t += " %d inscrições%s por sha256." % (cun["n"], (" de " + cun["data"][:5]) if cun.get("data") else "")
     if clausula_ver:
         t += " " + clausula_ver[0].upper() + clausula_ver[1:] + "."
-    t += (" Certificada pelo sha256 que o programa lê de si (%s). Kernel %d arquivos / %d termos. PROVADA ≠ CONFIRMADA; o gate não se moveu"
-          % (F["pin16"], F["kernel"]["formais"], termos))
+    t += (" Certificada pelo sha256 que o programa lê de si (%s). Kernel %d arquivos / %d termos. PROVADA ≠ CONFIRMADA; %s"
+          % (F["pin16"], F["kernel"]["formais"], termos, gate_movido.frase(F, "pt")))   # AO LADO (26/11/2026): a frase do gate pelos fatos
     return t
 
 
@@ -445,27 +460,49 @@ def _bloco_ledger(ctx, F, T, dep, core, novos_mec, bd):
     g = F["bandeiras_do_gate"]
     pars = "\n\n".join(b for _, b in T.paragrafos)
     nota = T.nota_en.texto.strip("*")
+    # AO LADO (26/11/2026, claude-site-custodia; achado do crítico da v415): «The gate is identical to vK» era molde fixo; com o gate movido por
+    # decisão do operador, a frase diz os dois vereditos, lidos do selo pelos fatos. Sem a decisão, a frase de sempre.
+    if gate_movido.movido_nos_fatos(F):
+        # AO LADO (26/11/2026, achado TX-01; redação da gerência c1): era «The gate moved, by the operator’s decision, through the degree of the final
+        # proof (`X`); the verdict of the four degrees stays beside it, unchanged (`Y`), identical to the gate of vK; …»
+        fg = ("The gate reached the degree of the final proof (`%s`) by the two paths the program computes, nature and computation with the reader; the "
+              "degree exists by the operator's decision of 24/11/2026, and the verdict of the four degrees stays beside it, unchanged (`%s`), identical to the "
+              "gate of %s; it is validity, not creditation; the flags %d lit / %d off." % (F["gate"], F["gate_quatro_degraus"], ant, len(g["ligadas"]), len(g["apagadas"])))
+    else:
+        fg = "The gate is **identical** to %s; the flags %d lit / %d off." % (ant, len(g["ligadas"]), len(g["apagadas"]))
+    # AO LADO (26/11/2026, achado TX-04; ratificado pela gerência c1): as notas ao lado do parágrafo do status do handoff (o bloco NOTA, verbatim, não
+    # se mexe) entram também no LEDGER, com o mesmo texto das do ESTADO, lido das decisões pinadas (texto e sha256 conferidos).
+    _notas_lado = []
+    for pn in [ctx.c.G1 / "decisoes" / ("NOTA_AO_LADO_ESTADO_%s.json" % v)] + sorted((ctx.c.G1 / "decisoes").glob("NOTA_AO_LADO_ESTADO_%s_[0-9][0-9].json" % v)):
+        if not pn.is_file():
+            continue
+        dn = util.ler_json(pn)
+        tn = dn.get("texto") or ""
+        if dn.get("versao") != v or not tn or util.sha256_bytes(tn.encode("utf-8")) != dn.get("texto_sha256"):
+            raise Parar("a nota ao lado não confere (versão, texto ou sha256)", [str(pn)])
+        _notas_lado.append(tn)          # AO LADO (26/11/2026, TQ-01): era «nota += "\n\n" + tn», que colava a prosa seguinte na nota
     return ("\n### The custody — %s (COMPLETE round)\n\nPrepared by the session %s of the Central on %s%s (handoff %s of the management c1). The repository head is now "
             "`um.py` %s `%s` (%s bytes; **%s**; **COMPLETE round**; `FAIL_CLOSED_SELFTEST_PASSED`; sealed %s; `um_version` = %s in the seal).\n\n- **%s** `%s` "
-            "(rite **%s**, COMPLETE round): %s.\n\n%s%s Kernel **%d formal files / %d audited terms**, all in the trio. The gate is **identical** to %s; the flags %d lit / %d off. "
-            "The %s copy is kept outside the repository by sha16. The Zenodo deposit holds %s (%s); a new Zenodo version is the operator’s act. The gate did not move by this custody.\n\n%s\n\n%s\n"
+            "(rite **%s**, COMPLETE round): %s.\n\n%s%s Kernel **%d formal files / %d audited terms**, all in the trio. %s "
+            "The %s copy is kept outside the repository by sha16. The Zenodo deposit holds %s (%s); a new Zenodo version is the operator’s act. The gate did not move by this custody.%s\n\n%s\n\n%s\n"
             % (v, ctx.sessao, ctx.data, ordem_txt, v, v, F["pin16"], util.fmt_milhar(F["bytes_um_py"]), F["escada"]["texto"],
                F["timestamp"], v, v, F["pin16"], bd.ladder_no_corpo or F["escada"]["texto"], T.txt_en.texto.rstrip("."), verd, nota, F["kernel"]["formais"], F["kernel"]["declaracoes"],
-               ant, len(g["ligadas"]), len(g["apagadas"]), ant, dep["versao"], dep["doi"], T.err_en.texto, pars))
+               fg, ant, dep["versao"], dep["doi"], ("\n\n" + "\n\n".join(_notas_lado)) if _notas_lado else "", T.err_en.texto, pars))
 
 
 def _commit_espelho(ctx, F, mods, nb, grupos, marcador, bd, caminho_h0dn=False):
     v, ant = ctx.versao, F["anterior"]
     tit = util.ascii_sem_acento(bd.titulo_pt).lower()
     assunto = "custodia(%s): %s - selo, modulo%s %s, escada %s, fontes pinadas da %s, PORTAS, README" % (v, tit, "" if len(mods) == 1 else "s", " e ".join(mods) if mods else "nenhum", F["escada"]["texto"], v)
-    corpo = ["um.py %s %s (rodada COMPLETA, autoteste fail-closed; gate identico ao da %s)." % (v, F["pin16"], ant),
+    corpo = [("um.py %s %s (rodada COMPLETA, autoteste fail-closed; " + gate_movido.frase(F, "pt", ascii_=True).replace("%", "%%") + "; os quatro degraus iguais aos da %s)."
+              if gate_movido.movido_nos_fatos(F) else "um.py %s %s (rodada COMPLETA, autoteste fail-closed; gate identico ao da %s).") % (v, F["pin16"], ant),   # AO LADO (26/11/2026, TX-01): a frase pelos fatos
              "Kernel %d formais / %d declaracoes, todas no trio; %d bandeiras novas (%s)." % (F["kernel"]["formais"], F["kernel"]["declaracoes"], nb, util.ascii_sem_acento(grupos).replace("`", "") or "-"),
              "Backup da %s fora do repositorio (um_%s_%s)." % (ant, ant, F["anterior_pin16"]),
              "ESTADO_ATUAL, LEDGER e CITATION (selo corrente) ao lado; o resto sai dos geradores."]
     if marcador:
         corpo.append("")
         corpo.append(util.ascii_sem_acento(marcador))
-    corpo += ["", "PROVADA = validade; a creditacao segue recusada; o gate nao se moveu."]
+    corpo += ["", "PROVADA = validade; a creditacao segue recusada; %s." % gate_movido.frase(F, "pt", ascii_=True)]   # AO LADO (26/11/2026): pelos fatos
     if caminho_h0dn:   # AO LADO (13/11/2026, claude-site-custodia; D195 da gerencia c1): o caminho para as sete ressalvas, ultima linha do corpo (UTF-8, exata)
         corpo += ["", h0dn.caminho_ressalvas("en")]
     if ctx.coautor:

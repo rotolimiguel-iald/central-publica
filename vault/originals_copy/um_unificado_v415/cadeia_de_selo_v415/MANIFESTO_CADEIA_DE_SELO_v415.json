@@ -1,0 +1,45 @@
+{
+ "regra": "cópia de bytes dos arquivos de primeiro nível e das subpastas de registro; FORA: ensaios a seco, simulações, bases, tentativas, estados superados (pastas antes_* e arquivos .bak_), rascunhos, árvores simuladas e o falso Nós de teste, cópias do kernel (o kernel vai inteiro em tgl_kernel_v415) e todo arquivo > 5 MB — ficam em work\\cadeia_de_selo, fora do git",
+ "pastas": {
+  "v415": {
+   "arquivos_no_cofre": 482,
+   "subpastas_fora": {
+    "bancada_B3_ensaio_20261126_124037": {
+     "arquivos": 177,
+     "bytes": 35105863
+    },
+    "base_v413": {
+     "arquivos": 5,
+     "bytes": 76509134
+    },
+    "copias_de_teste_e_caminhos_longos": {
+     "arquivos": 19,
+     "bytes": 854263
+    },
+    "estados_superados_bak": {
+     "arquivos": 195,
+     "bytes": 3256281
+    },
+    "kernel": {
+     "arquivos": 2148,
+     "bytes": 522693806
+    }
+   },
+   "arquivos_grandes_fora": []
+  },
+  "v415_selo": "AUSENTE em work\\cadeia_de_selo"
+ },
+ "fora_da_faixa_declarado": {
+  "declaracao": "C:\\IALD\\Central de Patentes\\work\\custodia_G1\\decisoes\\CADEIA_DE_SELO_FORA_DA_FAIXA_v415.json",
+  "sha16": "51d967211a6a86fb",
+  "por": "claude-site-custodia (a custódia), 26/11/2026, depois do aviso da gerência c1 de que a cadeia parou às 12:45",
+  "exame": [
+   "Motivo, nas palavras da gerência c1 (mensagem de 26/11/2026): «a cadeia da v415 guarda registro, não sobra de bateria».",
+   "As pastas temporárias da bateria do lançador (testes_v415.py cria pastas com tempfile.mkdtemp e não as apaga; 2.537 pastas, 528.496 arquivos, 91,7 MB) saíram da cadeia pela gerência, por rename, para work\\sobras_v415\\testes_lancador\\ (MANIFESTO_SOBRAS_testes_lancador_v415.json, sha16 f5ef6abe752aee6f). Ficaram na cadeia os 21 arquivos do primeiro nível de testes_lancador_v415 (a bateria, as saídas, o log, os consoles), que são registro.",
+   "A cópia parcial da cadeia que o C3 de 11:41 deixou no cofre (11.750 arquivos, com os testes) foi movida pela custódia para work\\sobras_v415\\cofre_parcial_C3_1141\\ (com manifesto), e a pasta parcial do cofre renomeada para um_unificado_v415.PARCIAL_20261126_114100; nada foi apagado.",
+   "A pasta kernel da cadeia (2.148 arquivos, com a árvore só-fontes do B(n) que o esboço relê) fica fora da cópia pela regra do C3 (o kernel vai inteiro em tgl_kernel_v415); o ensaio real da Bancada de hoje e o que a regra chama de ensaio, base, simulação ou estado superado também.",
+   "Os ensaios pequenos que entram (ensaio_gate, ensaio_arvore, ensaio_handoff, ensaio_instalador, oficina_compilada) são resultados citados na memória: registro, pela gerência.",
+   "Por pasta (contagem do C3, desta lista exata): (primeiro nivel) 151, pedras_limpas 78, o_que_fica_claro_v415 67, bancada 42, ensaio_gate 40, testes_lancador_v415 18, revisao 15, revisao_gerencia 13, bn_pos_selo 12, ensaio_arvore 11, oficina_compilada 11, fontes_congeladas 9, sondas 5, ensaio_handoff 4, bateria_pos_selo 3, ensaio_instalador 1, pergunta_completude_25nov 1, vinculo 1"
+  ]
+ }
+}

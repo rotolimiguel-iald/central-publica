@@ -24,7 +24,10 @@ DESTINO_SELADOS = {"um_absoluto_pt.tex": "fontes_tex", "um_absoluto_en.tex": "fo
                    "fig_piso_vazios.pdf": "figuras", "fig_cadeia_inscricao.pdf": "figuras", "fig_escada_qg.pdf": "figuras",
                    "tgl_kernel_proof_manifest.json": "Lean"}
 DECLARADOS = ("um_absoluto_selo.json", "um_absoluto_pt.txt", "um_absoluto_en.txt", "A_PROVA_DA_QG_TGL_arvore.md", "DESENHO_DO_FECHAMENTO_QG.md",
-              "MEMORIA_DA_LINHAGEM.md", "O_FECHAMENTO_ESTRUTURA.md", "NOTA_DE_CUSTODIA.md")
+              "MEMORIA_DA_LINHAGEM.md", "O_FECHAMENTO_ESTRUTURA.md", "NOTA_DE_CUSTODIA.md",
+              # 21/11/2026 (claude-site-custodia; a Interface do Um, ordem do operador): a segunda testemunha ACOM do selo, gerada pelo
+              # próprio um.py depois do selo (selo_acom_sidecar_v399); não está no mapa do selo, entra como DECLARADO (passa pela guarda)
+              "um_absoluto_selo_acom.json")
 PULADAS = ("v360", "v382")
 PRIMEIRO_STDOUT, PRIMEIRO_DIFF, PRIMEIRO_BN, PRIMEIRA_FONTE = 383, 392, 394, 392
 CACHE_PASTAS = (("d1_camb", "v3"), ("diamante_rede",), ("auditoria",), ("bancada_30set",), ("bancada_01out",))
@@ -213,7 +216,7 @@ def montar_pares(ctx, ler_fontes=True):
             P.add(a_, c.ESP / ("diferencas_" + vv) / a_.name, "DIFF")
     # 8) recibos B(n) de v394..N: calculados dos arquivos; N é obrigatório e conferido com o handoff
     h = ctx.handoff
-    elo = F._sha16s_do_elo(h)
+    elo = F._elo_com_adendo(c, v, h)          # AO LADO (26/11/2026, claude-site-custodia): o elo do handoff + o do adendo pinado (fatos._sha16s_do_adendo)
     for vv in _intervalo(PRIMEIRO_BN, n):
         res, prob = F.recibos_bn_resolvidos(c, vv, elo if vv == v else None)
         if vv != v and not (c.ESP / ("recibos_bancada_" + vv)).is_dir():

@@ -14,6 +14,7 @@ from pathlib import Path
 from . import espelho_pares as EP
 from . import nos, recibos, textos, util
 from . import h0dn   # AO LADO (12/11/2026, claude-site-custodia; de acordo da gerencia c1): o teste H0DN x BG1 aberto
+from . import gate_movido   # AO LADO (25/11/2026, claude-site-custodia): o gate que a rodada move, só com a decisão do operador
 from .motor import Passo, aplicado, bloqueado, falta, superado, superado_rel, indeterminado, na, operador
 from .util import Parar, FalhaLeitura, Divergencia
 
@@ -300,8 +301,9 @@ def _gates_do_selo(ctx):
     if not (rc.get("switch_on") is False and rc.get("reused") == 0):
         raise Parar("NÃO é rodada COMPLETA", [str(rc)])
     gate, gate_esp = str(selo.get("qg_closure_verdict")), str(selo_esp.get("qg_closure_verdict"))
-    if gate != gate_esp:
-        raise Parar("O GATE MUDOU em relação ao espelho — PARAR E AVISAR O OPERADOR (o gate não se move por custódia)", [gate_esp, gate])
+    if gate != gate_esp and not gate_movido.autorizado(c, v, gate_esp, gate):   # 25/11: só a mudança exata que o operador decidiu
+        raise Parar("O GATE MUDOU em relação ao espelho — PARAR E AVISAR O OPERADOR (o gate não se move por custódia; "
+                    "a rodada só o move com a decisão em decisoes\\GATE_MOVIDO_%s.json)" % v, [gate_esp, gate])
     confirmados = [k for k, x in selo.items() if isinstance(x, str) and re.search(r"(?<![A-Za-z])(?<!NOT_)(?<!NEVER_)CONFIRMED", x) and k.endswith("_verdict")]
     if confirmados:      # L09(b): o relatório só imprimia; agora BLOQUEIA (nenhum veredito do selo diz CONFIRMED)
         raise Parar("campos do selo com a palavra CONFIRMED (ler um a um antes de publicar)", confirmados)
@@ -325,7 +327,8 @@ def _gates_do_selo(ctx):
     flags = {k: x for k, x in kf.items() if k.startswith(("gpf_", "gpi_", "qgf_"))}
     flags_esp = {k: x for k, x in kf_esp.items() if k.startswith(("gpf_", "gpi_", "qgf_"))}
     return {"pin16": selo["sha256"]["um.py"][:16], "pin": selo["sha256"]["um.py"], "bytes_um_py": (c.NOS / "um.py").stat().st_size, "timestamp": selo.get("timestamp"),
-            "result_hash": selo.get("result_hash"), "gate": gate, "gate_identico_ao_espelho": True, "rodada": rc, "teoremas_limpos": teor,
+            "result_hash": selo.get("result_hash"), "gate": gate, "gate_identico_ao_espelho": gate == gate_esp, "gate_anterior": gate_esp,
+            "gate_movido_por_decisao_do_operador": gate != gate_esp, "rodada": rc, "teoremas_limpos": teor,
             "campos_com_CONFIRMED_a_ler": confirmados,
             "bandeiras": {"total": len(flags), "ligadas": sorted(k for k, x in flags.items() if x is True), "apagadas": sorted(k for k, x in flags.items() if x is False),
                           "mudaram_desde_o_espelho": sorted(k for k in set(flags) | set(flags_esp) if flags.get(k) != flags_esp.get(k))},
@@ -532,6 +535,44 @@ def bloco_gerar_estado(ctx, T, fonte_py):
     for k, val in (("@V@", ctx.versao), ("@N@", str(ctx.n)), ("@DATA@", ctx.data), ("@SESSAO@", ctx.sessao), ("@TXT@", repr(T.txt_en.texto)),
                    ("@NOTA@", repr(T.nota_en.texto)), ("@ERR@", repr(T.err_en.texto))):
         s = s.replace(k, val)
+    # AO LADO (26/11/2026, claude-site-custodia; pedido da gerência c1 na custódia da v415): uma nota AO LADO do parágrafo do status do handoff
+    # (que é verbatim e não se mexe), com o texto da gerência, verbatim, lido de decisoes\NOTA_AO_LADO_ESTADO_vNNN.json (texto e sha256 conferidos).
+    # Entra logo abaixo do parágrafo, fora da lista da errata (cujo cabeçalho diz «none typed»). Sem o arquivo, nada muda.
+    pn = ctx.c.G1 / "decisoes" / ("NOTA_AO_LADO_ESTADO_%s.json" % ctx.versao)
+    if pn.is_file():
+        dn = util.ler_json(pn)
+        tn = dn.get("texto") or ""
+        if dn.get("versao") != ctx.versao or not tn or util.sha256_bytes(tn.encode("utf-8")) != dn.get("texto_sha256"):
+            raise Parar("a nota ao lado do ESTADO não confere (versão, texto ou sha256)", [str(pn)])
+        linha_nota = "    L.append(%s)\n" % repr(T.nota_en.texto)
+        if s.count(linha_nota) != 1:
+            raise Parar("a linha do parágrafo do status não está uma vez no bloco do ESTADO", [str(pn)])
+        s = s.replace(linha_nota, linha_nota + '    L.append("")\n    L.append(%s)\n' % repr(tn), 1)
+        # AO LADO (26/11/2026, claude-site-custodia; HANDOFF_v415_ADENDO_01_BN_B22.md da gerência c1, item 2): notas SEGUINTES ao lado do mesmo
+        # parágrafo, cada uma logo abaixo da anterior, lidas de decisoes\NOTA_AO_LADO_ESTADO_vNNN_<nn>.json em ordem (texto e sha256 conferidos,
+        # como a primeira). Sem esses arquivos, nada muda.
+        anterior = '    L.append(%s)\n' % repr(tn)
+        for pn2 in sorted((ctx.c.G1 / "decisoes").glob("NOTA_AO_LADO_ESTADO_%s_[0-9][0-9].json" % ctx.versao)):
+            dn2 = util.ler_json(pn2)
+            tn2 = dn2.get("texto") or ""
+            if dn2.get("versao") != ctx.versao or not tn2 or util.sha256_bytes(tn2.encode("utf-8")) != dn2.get("texto_sha256"):
+                raise Parar("a nota ao lado do ESTADO não confere (versão, texto ou sha256)", [str(pn2)])
+            if s.count(anterior) != 1:
+                raise Parar("a nota anterior não está uma vez no bloco do ESTADO", [str(pn2)])
+            s = s.replace(anterior, anterior + '    L.append("")\n    L.append(%s)\n' % repr(tn2), 1)
+            anterior = '    L.append(%s)\n' % repr(tn2)
+    # AO LADO (26/11/2026, claude-site-custodia; a mesma regra): uma nota ao lado de um item da errata, com o texto da gerência, verbatim, lida de
+    # decisoes\NOTA_AO_LADO_ERRATA_vNNN.json; entra logo abaixo da lista da errata, fora dela. Sem o arquivo, nada muda.
+    pe = ctx.c.G1 / "decisoes" / ("NOTA_AO_LADO_ERRATA_%s.json" % ctx.versao)
+    if pe.is_file():
+        de = util.ler_json(pe)
+        te = de.get("texto") or ""
+        if de.get("versao") != ctx.versao or not te or util.sha256_bytes(te.encode("utf-8")) != de.get("texto_sha256"):
+            raise Parar("a nota ao lado da errata do ESTADO não confere (versão, texto ou sha256)", [str(pe)])
+        linha_err = "    L.append(%s)\n" % repr(T.err_en.texto)
+        if s.count(linha_err) != 1:
+            raise Parar("a linha da errata não está uma vez no bloco do ESTADO", [str(pe)])
+        s = s.replace(linha_err, linha_err + '    L.append("")\n    L.append(%s)\n' % repr(te), 1)
     for ident, bloco in T.paragrafos:
         if repr(bloco) in fonte_py:
             continue
@@ -541,9 +582,79 @@ def bloco_gerar_estado(ctx, T, fonte_py):
     return s
 
 
+# AO LADO (26/11/2026, claude-site-custodia; HANDOFF_v415_CUSTODIA.md, «Para a sessão de custódia», item 5): os blocos
+# TEXTO_PUBLICO_README_*_vN do handoff são o texto público da versão; na v415 são 26 blocos e 72 KB, mais que o teto do README.
+# «O lugar é da custódia»: vão VERBATIM, na ordem do handoff, para TEXTO_PUBLICO_vN.md na raiz do espelho. A página é escrita no
+# E04, antes do git add -A do E06, para entrar nas portas e no mesmo commit; o README aponta para ela (readme_pinado.b_mudou).
+# Nunca sobrescreve: se a página existe com outros bytes, PARA.
+_RE_TEXTO_PUBLICO = re.compile(r"<!-- INICIO_(TEXTO_PUBLICO_README_[A-Z0-9_]+?)_(v\d{3,}) -->\n(.*?)\n<!-- FIM_\1_\2 -->", re.S)
+
+
+def pagina_texto_publico(ctx):
+    """(nome, bytes) da página do texto público da versão, montada dos blocos do handoff; None se o handoff não os traz."""
+    v, h = ctx.versao, ctx.handoff
+    if h is None:
+        return None
+    blocos = [(m.group(1), m.group(3).strip("\n")) for m in _RE_TEXTO_PUBLICO.finditer(h.texto) if m.group(2) == v]
+    if not blocos:
+        return None
+    grupos, internas = [], []
+    for k, corpo in blocos:
+        sub = re.match(r"TEXTO_PUBLICO_README_(?:PT|EN)_V(\d{3,})_", k)
+        vi = ("v" + sub.group(1)) if sub else None
+        if vi and vi not in internas:
+            internas.append(vi)
+        rot = (vi, "PT" if k.startswith("TEXTO_PUBLICO_README_PT_") else "EN")
+        if not grupos or grupos[-1][0] != rot:
+            grupos.append((rot, []))
+        grupos[-1][1].append(corpo)
+    ref = "`HANDOFF_%s_CUSTODIA.md` (sha16 `%s`)" % (v, h.sha16_arquivo)
+    den = ", ".join(internas)
+    en = ("*Verbatim from the blocks `TEXTO_PUBLICO_README_*_%s` of %s, in the order of the handoff: the page of %s in Portuguese and in English%s. "
+          "`um.py` %s: sha16 `%s`. Validity in the kernel is not creditation.*" % (
+              v, ref, v, (" and, after it, the page of %s, which %s contains whole and which was not published on its own" % (den, v)) if internas else "",
+              v, ctx.pin16))
+    pt = ("*PT — Verbatim dos blocos `TEXTO_PUBLICO_README_*_%s` do %s, na ordem do handoff: a página da %s em português e em inglês%s. "
+          "`um.py` %s: sha16 `%s`. Validade no kernel não é creditação.*" % (
+              v, ref, v, (" e, depois, a da %s, que a %s contém inteira e que não foi publicada à parte" % (den, v)) if internas else "",
+              v, ctx.pin16))
+    partes = ["# The public text of %s · O texto público da %s" % (v, v), en, pt]
+    for (vi, lingua), corpos in grupos:
+        if vi:
+            rot = ("%s, inside %s · in English" % (vi, v)) if lingua == "EN" else ("%s, dentro da %s · em português" % (vi, v))
+        else:
+            rot = ("%s · in English" % v) if lingua == "EN" else ("%s · em português" % v)
+        partes += ["---", "**%s**" % rot] + corpos
+    return "TEXTO_PUBLICO_%s.md" % v, ("\n\n".join(partes) + "\n").encode("utf-8")
+
+
+def _gravar_pagina_texto_publico(ctx):
+    pg = pagina_texto_publico(ctx)
+    if pg is None:
+        return None
+    c = ctx.c
+    nome, dados = pg
+    alvo = c.TB / nome
+    if alvo.is_file():
+        if util.ler_bytes(alvo) != dados:
+            raise Parar("%s já existe no espelho com outros bytes: a custódia não sobrescreve (errata ao lado é da gerência)" % nome, [str(alvo)])
+        return "ja_aplicado"
+    tmp = c.G1 / ("_tmp_" + nome)
+    util.escrever_atomico(tmp, dados, backup=False)
+    n_priv = EP.guarda_conta(tmp, EP.carregar_marcadores_privados(), _termos_isentos(ctx))
+    if n_priv:
+        raise Parar("a guarda privada acusou %d ocorrência(s) na página %s (nada foi ao espelho; o temporário fica para a conferência)" % (n_priv, nome), [str(tmp)])
+    util.escrever_atomico(alvo, dados, backup=False)
+    tmp.unlink()
+    return "gravado %s (%d B, sha16 %s)" % (nome, len(dados), util.sha256_bytes(dados)[:16])
+
+
 def _marcas_e04(ctx):
     c, v, n = ctx.c, ctx.versao, ctx.n
     m = {}
+    pg = pagina_texto_publico(ctx)   # AO LADO (26/11/2026, claude-site-custodia): a página do texto público, quando o handoff a traz
+    if pg is not None:
+        m["TEXTO_PUBLICO"] = (c.TB / pg[0]).is_file() and util.ler_bytes(c.TB / pg[0]) == pg[1]
     gea = util.ler_texto(c.TB / "tools" / "gerar_estado_atual.py")
     m["gerar_estado_atual"] = ("custódia %s (" % v) in gea
     m["LEDGER"] = ("### The custody — %s (COMPLETE round)" % v) in ctx.ler(c.TB / "LEDGER.md")
@@ -636,6 +747,9 @@ def _ap_e04(ctx):
     oe, op = "'art.c.cl.arc%d': '%s'" % (k, a["en"]), "'art.c.cl.arc%d': '%s'" % (k, a["pt"])
     saidas["i18n.js"] = util.patch_bytes(i18, [(oe, oe + ", 'art.c.cl.arc%d': '%s'" % (n, T.arco_en.texto)), (op, op + ", 'art.c.cl.arc%d': '%s'" % (n, T.arco_pt.texto))],
                                          "'art.c.cl.arc%d'" % n, ts=ts, rot="i18n")
+    tp_ = _gravar_pagina_texto_publico(ctx)   # AO LADO (26/11/2026, claude-site-custodia): o texto público da versão (HANDOFF, item 5)
+    if tp_ is not None:
+        saidas["TEXTO_PUBLICO"] = tp_
     saidas["molde_usado"] = T.molde_usado
     return {k_: (v_["estado"] if isinstance(v_, dict) else v_) for k_, v_ in saidas.items()}
 
@@ -869,6 +983,16 @@ def _conf_e08(ctx):
     f += rotulo_do_teste_no_readme(ctx)
     if len(ctx.ler(ctx.c.TB / "README.md").encode("utf-8")) > 40960:
         f.append("README passou do teto de 40.960 bytes (L01)")
+    # AO LADO (26/11/2026, claude-site-custodia; achado do crítico da v415): o recuo do teto do README (readme_pinado.renderizar_no_teto) tirava o
+    # resumo do artigo selado só com um aviso, e o E08 passava. O resumo e a dedicatória são pedido da gerência (encaminhamento de 25/11): se o
+    # teto os tirou, PARA; onde cortar é decisão da gerência ou do operador (L01).
+    try:
+        _tex = ctx.lido(ctx.c.TB / "PINO_README.json").get("tex") or {}
+    except Exception:  # noqa: BLE001
+        _tex = {}
+    for _aviso in _tex.get("avisos") or []:
+        if str(_aviso).startswith("teto:"):
+            f.append("o teto do README tirou um bloco do artigo selado (%s) — decisão da gerência ou do operador (L01)" % _aviso[:160])
     f += _verificar_readme_pinado(ctx)   # [AO LADO, 03/11/2026] o pino do README: editado fora do gerador, pino ou PRIMORDIAL defasados PARAM a custódia
     # AO LADO (13/11/2026, claude-site-custodia; a vitrine, parte 2; a trava 2 da gerência c1): a frase do elo fechado só em superfície do espelho que traz as
     # duas linhas e o caminho para as sete ressalvas
@@ -1036,6 +1160,104 @@ def _ap_e12(ctx):
     raise Divergencia("pos_push.py não convergiu em 6 tentativas (rc %s)" % ult["rc"], ult["saida"].strip().splitlines()[-6:])
 
 
+# =================================================================== E12B — o manifesto de conferência da Interface do Um
+def _manifesto_conferencia_p(ctx):
+    return ctx.c.TB / ("MANIFESTO_DE_CONFERENCIA_%s.json" % ctx.versao)
+
+
+def _ja_e12b(ctx):
+    r"""[21/11/2026, claude-site-custodia; a Interface do Um, ordem do operador de 21/11 (bytes em work\um_interface_21nov\)] O manifesto
+    de conferência da versão (onde baixar cada artefato e o sha256 de cada um, lido do selo) está no espelho, com TODOS os pinos do selo e o
+    sha256 do selo do Nós, commitado e em origin/main. Produtor: custodia_g1.manifesto_conferencia (não confundir com conferencia.py, o C15).
+    O DOI entra depois do depósito no Zenodo (o rito do Zenodo regera o manifesto com --doi)."""
+    if _historica(ctx):
+        return superado_rel("o manifesto se gera só para a versão corrente; %s é histórica" % ctx.versao)
+    c = ctx.c
+    p = _manifesto_conferencia_p(ctx)
+    if not p.is_file():
+        return falta("sem %s no espelho" % p.name)
+    try:
+        m = util.ler_json(p)
+    except (OSError, ValueError) as e:
+        return Marca_leitura("manifesto de conferência ilegível: %r" % (e,))
+    if m.get("versao") != ctx.versao:
+        return falta("o manifesto diz %s" % m.get("versao"))
+    mapa = ctx.selo_nos["sha256"]
+    pins = {a.get("arquivo"): a.get("sha256") for a in m.get("artefatos") or []}
+    pins["um.py"] = (m.get("um_py") or {}).get("sha256")
+    pins["um_absoluto.json"] = (m.get("core") or {}).get("sha256")
+    dif = [n for n, h in mapa.items() if pins.get(n) != h]
+    if dif:
+        return falta("o manifesto não traz o pino do selo de: %s" % ", ".join(dif[:4]))
+    if (m.get("selo") or {}).get("sha256") != util.sha256_arquivo(c.NOS / "um_absoluto_selo.json"):
+        return falta("o sha256 do selo no manifesto não é o do selo do Nós")
+    if not util.git(c.TB, "ls-files", p.name).strip() or util.git(c.TB, "status", "--porcelain", "--", p.name).strip():
+        return falta("o manifesto não está commitado no espelho")
+    if not util.git_ancestral(c.TB, "HEAD", "origin/main"):
+        return falta("o commit do manifesto ainda não está em origin/main")
+    return aplicado("%s com os %d pinos do selo%s; base %s" % (p.name, len(mapa), " e o DOI %s" % m["doi"] if m.get("doi") else "",
+                                                               str(m.get("commit_the_boundary"))[:8]))
+
+
+def Marca_leitura(det):
+    m = indeterminado(det)
+    m.leitura = True
+    return m
+
+
+def _ap_e12b(ctx):
+    from . import manifesto_conferencia as MC
+    c, v = ctx.c, ctx.versao
+    if not ctx.coautor:
+        raise Parar("sem --coautor: a G1 não inventa o trailer de coautoria do commit do manifesto")
+    MC.TB = c.TB
+    doi = None
+    p_ant = _manifesto_conferencia_p(ctx)
+    if p_ant.is_file():                      # um manifesto da mesma versão com DOI (do rito do Zenodo) mantém o DOI
+        try:
+            doi = util.ler_json(p_ant).get("doi")
+        except (OSError, ValueError):
+            doi = None
+    if not doi:
+        # AO LADO (26/11/2026, claude-site-custodia; achado da gerência c1 na v415): o depósito pode vir ANTES do push (a v415). O DOI sai do
+        # CITATION.cff do espelho (L16: a mesma fonte de todos os geradores, nada digitado), e só quando o depósito citado é desta versão e do
+        # mesmo pino do selo; senão a âncora segue sendo o selo, como antes.
+        try:
+            dep = textos.deposito_zenodo(c)
+        except Parar:
+            dep = None
+        if dep and dep.get("versao") == v and dep.get("pin16") == ctx.pin16:
+            doi = dep["doi"]
+    m = MC.montar(v, doi)
+    p = MC.gravar(v, m)
+    r8 = _ap_e08(ctx)
+    f = _conf_e08(ctx)
+    if f:
+        raise Parar("E08 não conferiu depois do manifesto", f)
+    r9 = _ap_e09(ctx)
+    pre = _pre_e10(ctx)
+    if pre:
+        raise Parar("pré-condição do commit do manifesto falhou", pre)
+    texto = ("conferencia(%s): o manifesto de conferencia da Interface do Um (%s)\n\n"
+             "Gerado por script (tools/custodia_g1/manifesto_conferencia.py): onde baixar cada artefato da %s e o sha256 de cada um, lido do\n"
+             "selo (%d artefatos pinados, cada um conferido contra o pino antes de entrar), mais o selo, o nucleo e a segunda testemunha ACOM.\n"
+             "As URLs apontam para o commit %s (imutavel) e para o main. %s Conferir prova que os bytes publicados sao os selados;\n"
+             "nao e rodar o um.py e nao move o gate. Portas regeradas por script; E09 ok.\n\nCo-Authored-By: %s\n") % (
+        v, p.name, v, len(m["artefatos"]), m["commit_the_boundary"][:8],
+        ("A ancora e o registro publico do Zenodo (%s)." % m["doi"]) if m.get("doi") else "O DOI entra depois do deposito no Zenodo.",
+        ctx.coautor)
+    viol = textos.portao(texto, {ctx.pin16, ctx.pin_completo} - {None}, rotulo="commit")
+    if viol:
+        raise Parar("o portão de texto reprovou a mensagem do commit do manifesto", viol)
+    ctx.W.mkdir(parents=True, exist_ok=True)
+    msg = ctx.W / ("commit_espelho_conferencia_%s.txt" % v)
+    util.escrever_atomico(msg, texto.encode("utf-8"), backup=True)
+    exigir_rc0(util.rodar(["git", "-C", str(c.TB), "commit", "-q", "-F", str(msg)]), "git commit (manifesto)")
+    exigir_rc0(util.rodar(["git", "-C", str(c.TB), "push", "origin", "main"], timeout=900), "git push origin main (manifesto)")
+    return {"manifesto": p.name, "artefatos": len(m["artefatos"]), "doi": m.get("doi"), "e08": str(r8)[:80], "e09": str(r9)[:80],
+            "commit": util.git(c.TB, "log", "-1", "--format=%h %s")[:100]}
+
+
 # =================================================================== a lista de passos
 def passos_fase_a(ctx):
     return [
@@ -1059,4 +1281,6 @@ def passos_fase_b(ctx):
         Passo("E10", 1, "commit do espelho", _ja_e10, aplicar=_ap_e10, pre=_pre_e10, externo=True, fase="B", escreve=".git do espelho (commit local)"),
         Passo("E11", 1, "push do espelho", _ja_e11, aplicar=_ap_e11, conferir=_conf_e11, externo=True, fase="B", rede=True, escreve="GitHub (origin/main)"),
         Passo("E12", 1, "pós-push: o raw serve o que o selo descreve", _ja_e12, aplicar=_ap_e12, fase="B", rede=True, usa_quadro=True, escreve="(só leitura de rede)"),
+        Passo("E12B", 1, "manifesto de conferência da Interface do Um (commit e push)", _ja_e12b, aplicar=_ap_e12b, externo=True, fase="B", rede=True,
+              escreve="TB\\MANIFESTO_DE_CONFERENCIA_vNNN.json e portas; commit e push no GitHub"),
     ]

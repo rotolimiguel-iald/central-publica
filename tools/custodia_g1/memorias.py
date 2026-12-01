@@ -25,10 +25,15 @@ from datetime import datetime
 from pathlib import Path
 
 from . import patches, textos, util
+from . import gate_movido   # AO LADO (26/11/2026, claude-site-custodia): a frase do gate pelos fatos
+
+
+def _maiuscula(s):
+    return s[:1].upper() + s[1:]
 from .motor import Passo, aplicado, falta, indeterminado
 from .util import Parar, FalhaLeitura
 
-TETO_MEMORY = 24 * 1024
+TETO_MEMORY = 24000          # AO LADO (26/11/2026, achado L10): a régua da fila da memória é ≤ 24.000 B; era 24 * 1024
 
 
 # =================================================================== escrita segura com CAS e sentinela
@@ -163,8 +168,31 @@ def site_verificado(ctx):
     from .site import _ja_e18, _ja_e19
     a, b = _ja_e18(ctx), _ja_e19(ctx)
     if a.estado == "APLICADO" and b.estado == "APLICADO":
-        return "SITE no ar: SUBIDA VERIFICADA (%s); leitor de IA R1 passa (%s)." % (a.detalhe.split(":")[0], b.detalhe.split(":")[0])
+        # AO LADO (26/11/2026, achado do crítico da verificação independente): o corte no primeiro «:» perdia o nome da subida e a hora do leitor; era:
+        #     return "SITE no ar: SUBIDA VERIFICADA (%s); leitor de IA R1 passa (%s)." % (a.detalhe.split(":")[0], b.detalhe.split(":")[0])
+        ms, ml = re.search(r"(\d{8}_\d{6})", a.detalhe), re.search(r"(leitor_ia_\S+?\.md) \(([^)]*)\)", b.detalhe)
+        return "SITE no ar: SUBIDA VERIFICADA (%s); leitor de IA R1 passa (%s)." % (
+            ("subida %s" % ms.group(1)) if ms else a.detalhe[:80], ("%s, %s" % (ml.group(1), ml.group(2))) if ml else b.detalhe[:80])
     return "SITE: não verificado nesta rodada (%s; %s)." % (a.detalhe[:60], b.detalhe[:60])
+
+
+def _fala_da_ordem(o):
+    """AO LADO (26/11/2026, achado TQ-03): o arquivo verbatim da ordem pode trazer, no primeiro parágrafo, o cabeçalho da custódia (sessão, linha do
+    transcrito, «texto exato da mensagem:»); a citação é só a fala do operador, depois dele. Sem esse cabeçalho, o arquivo inteiro, como antes."""
+    t = o.read_text(encoding="utf-8").replace("\r\n", "\n").strip()
+    cab, sep, resto = t.partition("\n\n")
+    if sep and re.search(r"texto exato", cab, re.I) and cab.rstrip().endswith(":") and resto.strip():
+        return resto.strip()
+    return t
+
+
+def _commit_custodia_central(ctx):
+    """O commit custodia(vN) da Central (sem ele, None)."""
+    try:
+        from .central import _commit_central
+        return _commit_central(ctx)
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def estado_central(ctx):
@@ -175,15 +203,15 @@ def estado_central(ctx):
     o = ctx.ordem or textos.ordem_padrao(c)
     citacao, data_ordem = "", ""
     if o and o.is_file():
-        citacao = o.read_text(encoding="utf-8").strip()
+        citacao = _fala_da_ordem(o)          # AO LADO (26/11/2026, achado TQ-03): só a fala do operador; era o arquivo inteiro, com o cabeçalho da custódia
         d = textos._data_da_ordem(o)
         data_ordem = (" de %s/2026" % d) if d else ""
     hh = datetime.fromtimestamp(ctx.handoff.caminho.stat().st_mtime).strftime("%H:%M")
     mods = ", ".join("`%s`" % x for x in Fa["kernel"]["modulos_novos"]) or "nenhum"
     mapa = fv["mapa"]
     seg = []
-    seg.append("Custódia %s (sessão %s da Central, pela regra do operador%s — «%s»; handoff `Nós\\HANDOFF_%s_CUSTODIA.md`, aparecido às %s; as três marcas conferidas)."
-               % (v, ctx.sessao, data_ordem, citacao, v, hh))
+    seg.append("Custódia %s (sessão %s da Central, pela %s do operador%s — «%s»; handoff `Nós\\HANDOFF_%s_CUSTODIA.md`, aparecido às %s; as três marcas conferidas)."
+               % (v, ctx.sessao, ("ordem" if (ctx.ordem and ctx.ordem.is_file()) else "regra"), data_ordem, citacao, v, hh))   # AO LADO (TQ-03): «ordem» quando há a ordem
     seg.append("ESPELHO the_boundary `%s` = origin/main: `um.py` %s `%s` (%s), os módulos novos %s, as fontes pinadas da %s (%d de %d no mapa), `recibos_bancada_%s/`, "
                "`diferencas_%s/`; ESTADO/LEDGER/CITATION/PORTAS/README regenerados com o PARÁGRAFO PRONTO do handoff; backup da %s fora do repo."
                % (fv["esp"], v, Fa["pin16"], Fa["escada"]["texto"], mods, v, mapa["n_publicadas"], mapa["n_fontes"], v, v, Fa["anterior"]))
@@ -198,15 +226,56 @@ def estado_central(ctx):
     pend = ctx.handoff.secao("Pendências SÓ do operador")
     if pend:
         seg.append("DO OPERADOR (verbatim do handoff): " + re.sub(r"^\*\*[^*]+\*\*\s*", "", pend).replace("\n", " "))
-    seg.append("PROVADA = validade; a creditação segue recusada; o gate não se moveu.")
+        res = _pendencias_resolvidas(ctx)          # AO LADO (26/11/2026, achado L06): o que já se resolveu depois do handoff, dito ao lado
+        if res:
+            seg.append("AO LADO (%s): %s." % (ctx.data, "; ".join(res)))
+    seg.append("PROVADA = validade; a creditação segue recusada; %s." % gate_movido.frase(ctx.fatos, "pt"))   # AO LADO (26/11/2026): pelos fatos
     return " ".join(seg)
+
+
+def _pendencias_resolvidas(ctx):
+    """AO LADO (26/11/2026, claude-site-custodia; achado L06 da verificação independente da v415): as pendências do handoff ficam verbatim; o que se
+    resolveu depois dele é medido aqui e dito ao lado: o depósito no Zenodo da versão (lido do CITATION.cff do espelho) e o B(n) que rodou depois da
+    custódia (o adendo pinado por decisão e a pasta de recibos no espelho, com o commit que a levou)."""
+    v, out = ctx.versao, []
+    try:
+        dep = textos.deposito_zenodo(ctx.c)
+        if dep and dep.get("versao") == v and dep.get("doi"):
+            out.append("o depósito no Zenodo da %s está feito (%s)" % (v, dep["doi"]))
+    except Exception:  # noqa: BLE001
+        pass
+    if list((ctx.c.G1 / "decisoes").glob("ADENDO_HANDOFF_%s_[0-9][0-9].json" % v)):
+        rel = "Um (absoluto) — Grande Atrator/recibos_bancada_%s" % v
+        # AO LADO (26/11/2026, claude-site-custodia; a prévia dos textos da Central): era a linha abaixo, que devolvia o ÚLTIMO commit que tocou a
+        # pasta (na v415, o terceiro commit, que só regerou o PORTA.json dela), e não o commit que levou os recibos:
+        #     h = util.git(ctx.c.TB, "log", "-1", "--format=%h", "--", rel).strip() if (ctx.c.TB / rel).is_dir() else ""
+        _adds = util.git(ctx.c.TB, "log", "--diff-filter=A", "--format=%h", "--", rel).split() if (ctx.c.TB / rel).is_dir() else []
+        h = _adds[-1] if _adds else ""          # o mais antigo que acrescentou arquivos à pasta: o que levou os recibos
+        if h:
+            out.append("o B(n) da %s rodou depois desta custódia (adendo da gerência c1); os três recibos estão em recibos_bancada_%s/ no espelho (commit %s) e no cofre, ao lado" % (v, v, h))
+    return out
 
 
 # =================================================================== C13 — registro nas superfícies
 def _memory_ja(ctx, marcas):
+    # AO LADO (26/11/2026, claude-site-custodia; achado L01 da verificação independente da v415): a gerência c1 escreveu a linha da v415 em negrito
+    # («- **[HANDOFF v415 …»); a forma antiga (abaixo, intacta) só reconhecia «- [HANDOFF vNNN » e o C13 parava:
+    #     linhas = [l for l in util.ler_texto(p, "replace").splitlines() if l.startswith("- [HANDOFF %s " % ctx.versao)]
     p = ctx.c.memoria("MEMORY.md")
-    linhas = [l for l in util.ler_texto(p, "replace").splitlines() if l.startswith("- [HANDOFF %s " % ctx.versao)]
+    linhas = [l for l in util.ler_texto(p, "replace").splitlines()
+              if l.startswith("- [HANDOFF %s " % ctx.versao) or l.startswith("- **[HANDOFF %s " % ctx.versao)]
     return linhas[0] if linhas else None, any(m in (linhas[0] if linhas else "") for m in marcas)
+
+
+def _marca_publicada(ctx):
+    """AO LADO (26/11/2026, achado L03): a marca de «já publicada» na linha do índice é o hash do commit custodia(vN) da Central, não a palavra
+    PUBLICADA, que a gerência pode ter escrito antes do commit da Central (na v415, depois do espelho e do site). Sem commit, a palavra."""
+    try:
+        from .central import _commit_central
+        h = _commit_central(ctx)
+    except Exception:  # noqa: BLE001
+        h = None
+    return (h[:8],) if h else ("PUBLICADA",)
 
 
 def _superficies_c13(ctx):
@@ -311,25 +380,50 @@ def propor_linha_memory(ctx, marcas_ja, rotulo, extra, bloco):
     return depositar(ctx, "MEMORY.md (linha de indice)", texto, sent(ctx, "indice:" + bloco), "indice_" + bloco)
 
 
+def _defeitos_e_erratas(ctx):
+    """AO LADO (26/11/2026, claude-site-custodia; achado BLOQUEIA do crítico da verificação independente da v415): o que a rodada mediu e consertou
+    AO LADO, lido de work\\custodia_G1\\decisoes\\DEFEITOS_E_ERRATAS_vNNN.json (versão conferida). Sem o arquivo: ([], [])."""
+    p = ctx.c.G1 / "decisoes" / ("DEFEITOS_E_ERRATAS_%s.json" % ctx.versao)
+    if not p.is_file():
+        return [], []
+    d = util.ler_json(p)
+    if d.get("versao") != ctx.versao:
+        raise Parar("DEFEITOS_E_ERRATAS_%s.json não é da versão" % ctx.versao, [str(p)])
+    return list(d.get("defeitos_medidos") or []), list(d.get("erratas_ao_lado") or [])
+
+
 def montar_rota(ctx, estado):
     c, v = ctx.c, ctx.versao
     Fa = ctx.fatos
     fv = fatos_verificados(ctx)
     bd = ctx.bloco_diario
+    # AO LADO (26/11/2026, claude-site-custodia; o crítico da verificação independente da v415): o título, a pergunta, o veredito, o defeito e o «não
+    # refazer» diziam por molde «pela regra de 23/10», «sem errata nas pedras antigas», «sem ordem nova do operador», «GATE_INALTERADO» e «nenhum
+    # defeito de esteira medido». Agora saem dos fatos: a ordem dada (--ordem), as erratas e os defeitos da rodada (DEFEITOS_E_ERRATAS_vNNN.json) e o
+    # gate (gate_movido.movido_nos_fatos). Sem esses dados, o texto é o de antes.
+    defeitos, erratas = _defeitos_e_erratas(ctx)
+    o = ctx.ordem if (ctx.ordem and ctx.ordem.is_file()) else None
+    pela = ("pela ordem do operador (%s, sha16 %s)" % (o.name, util.sha16(o))) if o else "pela regra «custodiar quando o handoff aparecer»"
+    movido = gate_movido.movido_nos_fatos(Fa)
     rota = {"tipo": "ROTA", "rota_id": "custodia.%s" % v, "dominio": "CUSTODIA",
-            "titulo": "Custódia da %s (%s): espelho, frente, site, cofre %s, runner v%d, %d dispositivos, FINAL, ledger, snapshot — pela regra «custodiar quando o handoff aparecer»"
-                      % (v, (bd.titulo_pt.capitalize() if bd else v), v, fv["runner_n"], fv["n_dev"]),
-            "pergunta": "A %s (%s) pode ser custodiada por G1 (tools/custodiar.py), com cada artefato conferido por hash, os números lidos do core e do selo, os textos por molde e "
-                        "blocos do handoff, e sem errata nas pedras antigas — a partir das três marcas, sem ordem nova do operador?" % (v, Fa["pin16"]),
+            "titulo": "Custódia da %s (%s): espelho, frente, site, cofre %s, runner v%d, %d dispositivos, FINAL, ledger, snapshot — %s"
+                      % (v, (bd.titulo_pt.capitalize() if bd else v), v, fv["runner_n"], fv["n_dev"], pela),
+            "pergunta": ("A %s (%s) pode ser custodiada por G1 (tools/custodiar.py), com cada artefato conferido por hash, os números lidos do core e do selo, os textos por molde e "
+                         "blocos do handoff, e %s — a partir das três marcas%s?" % (v, Fa["pin16"], ("com as erratas AO LADO que a rodada pediu (%d)" % len(erratas)) if erratas
+                                                                                     else "sem errata nas pedras antigas", (", com a ordem do operador" if o else ", sem ordem nova do operador"))),
             "dados": ["Nós (um.py %s, selo, core, artigos, rodada_%s_stdout, HANDOFF_%s com os parágrafos prontos)" % (v, v, v), "work/cadeia_de_selo/%s e %s_selo" % (v, v),
                       "as fontes pinadas que os registros v392 em diante releem por caminho absoluto"],
             "metodo": "tools/custodiar.py: vigiar (três marcas) -> sondar (fatos esquema 2) -> planejar -> executar, com marca de «já aplicado» em cada passo, gates que PARAM, "
                       "recibos em work/custodia_G1/runs e ato para fora só com --publicar. Perna 1: passo zero, cópia ao espelho por pares calculados, geradores por molde, laço "
                       "portas/README até o ponto fixo, subida com conjunto esperado, leitor de IA. Perna 2: cofre (L1 consertado), pedra e camada genéricas, os dispositivos, FINAL, ledger.",
-            "resultado": estado, "veredito": "CUSTODIA_%s_PUBLICADA_POR_G1__SEM_ERRATA_NAS_PEDRAS_ANTIGAS__GATE_INALTERADO" % v.upper(), "estatuto": "REAL", "status": "EXAMINADA",
+            "resultado": estado,
+            "veredito": "CUSTODIA_%s_PUBLICADA_POR_G1__%s__%s" % (
+                v.upper(), "ERRATAS_AO_LADO_NAS_PEDRAS_ANTIGAS_DO_RUNNER_E_NA_CAMADA" if erratas else "SEM_ERRATA_NAS_PEDRAS_ANTIGAS",
+                "O_GATE_NO_DEGRAU_DA_PROVA_FINAL__QUATRO_DEGRAUS_AO_LADO" if movido else "GATE_INALTERADO"),
+            "estatuto": "REAL", "status": "EXAMINADA",
             "olhou_dados": False,
-            "defeito": ("; ".join(ctx.avisos) if ctx.avisos else "nenhum defeito de esteira medido nesta rodada"),
-            "nao_refazer": "A custódia %s está publicada e conferida. A próxima sai de tools/custodiar.py com a mesma ordem." % v,
+            "defeito": ("; ".join(defeitos + list(ctx.avisos)) if (defeitos or ctx.avisos) else "nenhum defeito de esteira medido nesta rodada"),
+            "nao_refazer": ("A custódia %s está publicada e conferida. As erratas e os defeitos desta rodada estão em work/custodia_G1/decisoes/DEFEITOS_E_ERRATAS_%s.json e as verificações independentes em work/custodia_%s_*/VERIFICACAO_*; não se refazem. A próxima sai de tools/custodiar.py com a ordem que valer." % (v, v, v)),   # AO LADO (26/11/2026, achado TQ-10)
             "proximo_passo": "Na v%d: custodiar.py vigiar; os nomes provisórios dos registros e a paridade [LEGAL] do ACOM Mirror são decisões do operador." % (ctx.n + 1),
             "onde": str(ctx.W),
             "artefatos": [str(c.cofre(v) / "CUSTODY_MANIFEST.json"), str(c.cofre_kernel(v) / "CUSTODY_MANIFEST.json"), str(c.CEN / "fronteira_tgl" / "runner" / "one_fronteira.py"),
@@ -354,11 +448,22 @@ def _ap_c13(ctx):
     saidas["DIARIO_DO_SITE"] = ap(c.BANC / "DIARIO_DO_SITE.md", "## %s \u2014 a custódia da %s (sessão %s da Central)\n\n%s" % (when, v, ctx.sessao, estado), sent(ctx, "diario_do_site"))
     saidas["site-sessao-estado"] = registrar_memoria(ctx, "site-sessao-estado.md", "## %s \u2014 %s no ar\n\n%s" % (when, v, estado), "site_sessao_estado")
     fv = fatos_verificados(ctx)
+    # AO LADO (26/11/2026, claude-site-custodia; o crítico da verificação independente da v415; redação ratificada pela gerência c1): o texto dizia por
+    # molde «sem efeito no gate», «(só dígitos e pino)» e «NENHUMA errata nas pedras antigas»; agora sai dos fatos (o gate, os vereditos mudados além de
+    # dígito e pino, a revisão da semântica e as erratas da rodada em DEFEITOS_E_ERRATAS_vNNN.json). Sem esses dados, o texto é o de antes.
+    _mov = gate_movido.movido_nos_fatos(Fa)
+    _alem = [m.get("nome") for m in (Fa["registro"]["mudados"] or []) if isinstance(m, dict) and m.get("so_digitos_e_pino") is False]
+    from .central import _semantica_do_cofre
+    _sem = _semantica_do_cofre(ctx) or {}
+    _rev = _sem.get("revisao") if (_sem.get("estatuto") == "REVISADA" and _sem.get("revisor")) else None
+    _err = _defeitos_e_erratas(ctx)[1]
+    _mud = ((", %d além de dígito e pino (%s)%s" % (len(_alem), ", ".join(_alem), (", revisados na rev%s" % _rev) if _rev else "")) if _alem else " (só dígitos e pino)")
     saidas["tgl-fronteira-teorica"] = registrar_memoria(ctx, "tgl-fronteira-teorica.md",
         "## %s \u2014 runner v%d (%s)\n\nVeredito `%s…`. A pedra genérica `_medir_%s_custodia` (G1) lê o cofre %s contra o %s PELO NOME, com as expectativas congeladas em FATOS_CUSTODIA.json "
-        "do cofre; %d blocos novos verificados sem efeito no gate, %d bandeiras, registro %d com os %d da %s e %d vereditos mudados (só dígitos e pino), kernel %d/%d; dois céticos reprovam. "
-        "NENHUMA errata nas pedras antigas." % (when, fv["runner_n"], v, fv["veredito"][:90], v, v, Fa["anterior"], len(Fa["registros_novos"]), len(Fa["bandeiras_novas"]),
-                                                  Fa["registro"]["pt"], Fa["registro"]["anterior"], Fa["anterior"], len(Fa["registro"]["mudados"]), Fa["kernel"]["formais"], Fa["kernel"]["declaracoes"]),
+        "do cofre; %d blocos novos verificados%s, %d bandeiras, registro %d com os %d da %s e %d vereditos mudados%s, kernel %d/%d; dois céticos reprovam. "
+        "%s" % (when, fv["runner_n"], v, fv["veredito"][:90], v, v, Fa["anterior"], len(Fa["registros_novos"]), ("" if _mov else " sem efeito no gate"), len(Fa["bandeiras_novas"]),
+                Fa["registro"]["pt"], Fa["registro"]["anterior"], Fa["anterior"], len(Fa["registro"]["mudados"]), _mud, Fa["kernel"]["formais"], Fa["kernel"]["declaracoes"],
+                ("Erratas ao lado: %s." % "; ".join(_err)) if _err else "NENHUMA errata nas pedras antigas."),
         "fronteira_teorica")
     saidas["central-de-patentes-estado"] = registrar_memoria(ctx, "central-de-patentes-estado.md", "## %s \u2014 custódia %s\n\n%s" % (when, v, estado), "central_estado")
     saidas["dispositivos-formula-completa"] = registrar_memoria(ctx, "dispositivos-formula-completa.md",
@@ -415,7 +520,7 @@ def _rota_registrada(ctx):
 
 def _ja_c16(ctx):
     """«PUBLICADA» nas memórias E a rota custodia.vN no mapa de rotas — a rota só entra aqui, depois do push e da conferência final (achado ALTA dos céticos)."""
-    lin, ok = _memory_ja(ctx, ("PUBLICADA",))
+    lin, ok = _memory_ja(ctx, _marca_publicada(ctx))            # AO LADO (26/11/2026, L03): era ("PUBLICADA",)
     if lin is None:
         return falta("linha do handoff %s ausente no MEMORY.md" % ctx.versao)
     ok = ok or bool(_depositos_com(ctx, sent(ctx, "indice:publicada")))
@@ -446,12 +551,13 @@ def _ap_c16(ctx):
     c, v = ctx.c, ctx.versao
     cf = _conf_final(ctx)
     esp = _esp(ctx)
-    cen = util.git(c.CEN, "rev-parse", "--short=8", "HEAD")
+    # AO LADO (26/11/2026, achado TQ-11): o commit custodia(vN) da Central, não o HEAD (que pode ser um commit memoria da gerência)
+    cen = (_commit_custodia_central(ctx) or util.git(c.CEN, "rev-parse", "--short=8", "HEAD"))[:8]
     fv = fatos_verificados(ctx)
     txt = ("PUBLICADA. Espelho the_boundary `%s` = origin/main; Central `%s` = origin/main (privado); %s Conferência final independente (`work/custodia_%s_*/CONFERENCIA_FINAL_%s.json`, "
            "sem importar a esteira): **%d/%d ok** — o um.py igual no Nós, no espelho, no cofre e no raw do GitHub (o pino); o cofre e o kernel conferem; o site no ar e o README raw "
            "trazem o pino; os dois repositórios sem nada pendente nos caminhos da custódia. Os nomes dos registros novos e a paridade [LEGAL] do ACOM Mirror seguem decisão do "
-           "operador. O gate não se moveu." % (esp, cen, site_verificado(ctx), v, v, cf["ok"], cf["total"]))
+           "operador. %s." % (esp, cen, site_verificado(ctx), v, v, cf["ok"], cf["total"], _maiuscula(gate_movido.frase(ctx.fatos, "pt"))))   # AO LADO (26/11/2026): pelos fatos
     viol = textos.portao(txt, textos.conhecidos_da_rodada(ctx), rotulo="publicada")
     if viol:
         raise Parar("o portão de texto reprovou", viol)
@@ -460,7 +566,8 @@ def _ap_c16(ctx):
     s["handoff"] = registrar_memoria(ctx, "handoff-%s-custodia.md" % v, "## %s \u2014 PUBLICADA (pós-push)\n\n%s" % (when, txt), "publicada_handoff")
     s["central-estado"] = registrar_memoria(ctx, "central-de-patentes-estado.md", "## %s \u2014 custódia %s publicada\n\n%s" % (when, v, txt), "publicada_central")
     s["diario"] = ap(c.BANC / "DIARIO_DO_SITE.md", "## %s \u2014 a custódia %s PUBLICADA\n\n%s" % (when, v, txt), sent(ctx, "publicada_diario"))
-    s["MEMORY.md"] = propor_linha_memory(ctx, ("PUBLICADA",), "PUBLICADA", "the_boundary `%s`; Central `%s`; cofre %s, runner v%d, %d/%d, FINAL, ledger %s; conferência final %d/%d" % (esp, cen, v, fv["runner_n"], fv["n_disp"], fv["n_dev"], fv["ledger"].get("erros"), cf["ok"], cf["total"]), "publicada")
+    # AO LADO (26/11/2026, L03): a marca é o commit da Central; era ("PUBLICADA",)
+    s["MEMORY.md"] = propor_linha_memory(ctx, (cen,), "PUBLICADA", "the_boundary `%s`; Central `%s`; cofre %s, runner v%d, %d/%d, FINAL, ledger %s; conferência final %d/%d" % (esp, cen, v, fv["runner_n"], fv["n_disp"], fv["n_dev"], fv["ledger"].get("erros"), cf["ok"], cf["total"]), "publicada")
     # a ROTA entra por último e só aqui: o livro é só-acréscimo (cadeia de hash); registrar «publicada e conferida» antes do push seria uma frase que o número ainda não sustenta
     s["rota"] = registrar_rota(ctx, txt)
     return {k: (x["estado"] if isinstance(x, dict) else x) for k, x in s.items()}
@@ -573,15 +680,21 @@ def _ap_t1(ctx):
             "text": "Espelho the_boundary: commit %s = origin/main; um.py %s %s (%s; kernel %d/%d no trio); módulos novos %s; fontes pinadas %d de %d; recibos_bancada_%s; diferencas_%s." % (
                 fv["esp"], v, Fa["pin16"], Fa["escada"]["texto"], Fa["kernel"]["formais"], Fa["kernel"]["declaracoes"], ", ".join(Fa["kernel"]["modulos_novos"]) or "nenhum",
                 fv["mapa"]["n_publicadas"], fv["mapa"]["n_fontes"], v, v),
-            "sources": _art(c.BANC / "revisoes" / ("custodia_%s_espelho.json" % v), c.TB / "ESTADO_ATUAL.md")},
+            # AO LADO (26/11/2026, crítico, item (c)): o relatório do espelho é de antes dos commits que o fato atesta; vão junto as mensagens dos commits
+            "sources": _art(*([c.BANC / "revisoes" / ("custodia_%s_espelho.json" % v), c.TB / "ESTADO_ATUAL.md"]
+                              + sorted(p for p in ctx.W.glob("commit_espelho_*%s.txt" % v) if p.is_file())))},
            {"id": "f2_site_%s" % v, "kind": "fact", "statute": "REAL", "text": site_verificado(ctx),
             "sources": _art(c.BANC / "revisoes" / ("manifesto_%s.json" % v))},
            {"id": "f3_central_%s_local" % v, "kind": "fact", "statute": "REAL",
             "text": "Central: cofre um_unificado_%s (%s artefatos, %s divergentes) + tgl_kernel_%s; runner v%d aprovado; camada %s %d/%d; ledger %s erros; snapshot %s." % (
                 v, fv["man"].get("n_artifacts"), fv["man"].get("mismatches"), v, fv["runner_n"], v, fv["n_disp"], fv["n_dev"], fv["ledger"].get("erros"), fv["snap"]),
             "sources": _art(c.cofre(v) / "CUSTODY_MANIFEST.json")},
-           {"id": "d1_gatilho", "kind": "decision", "statute": "INPUT",
-            "text": "Gatilho: a regra permanente do operador («custodiar sempre que o handoff aparecer»); as três marcas conferidas por tools/custodiar.py vigiar.", "sources": _art(Path(r"C:\IALD\Central de Patentes\work\php_e_v396_22out\OPERADOR_23out_custodiar_quando_o_handoff_aparecer_verbatim.txt"), ctx.handoff.caminho)}]
+           # AO LADO (26/11/2026, claude-site-custodia; crítico da verificação independente, item (b)): com --ordem, o gatilho é a ordem dada; sem ela, a regra de 23/10
+           ({"id": "d1_gatilho", "kind": "decision", "statute": "INPUT",
+             "text": "Gatilho: a ordem do operador (%s, sha16 %s); as três marcas conferidas por tools/custodiar.py vigiar." % (ctx.ordem.name, util.sha16(ctx.ordem)),
+             "sources": _art(ctx.ordem, ctx.handoff.caminho)} if (ctx.ordem and ctx.ordem.is_file()) else
+            {"id": "d1_gatilho", "kind": "decision", "statute": "INPUT",
+             "text": "Gatilho: a regra permanente do operador («custodiar sempre que o handoff aparecer»); as três marcas conferidas por tools/custodiar.py vigiar.", "sources": _art(Path(r"C:\IALD\Central de Patentes\work\php_e_v396_22out\OPERADOR_23out_custodiar_quando_o_handoff_aparecer_verbatim.txt"), ctx.handoff.caminho)})]
     flow = {"phase": "custodia_local_pronta__commit_e_push_da_central_pendentes", "next_action": "commit e push da Central (C14), conferência final (C15), registro PUBLICADA (C16)",
             "handles": [{"id": "git_espelho", "commit": fv["esp"], "status": "empurrado_e_conferido"}]}
     return _transicao(ctx, 1, "espelho-site-central", rec, flow)
@@ -590,14 +703,23 @@ def _ap_t1(ctx):
 def _ap_t2(ctx):
     c, v = ctx.c, ctx.versao
     cf = _conf_final(ctx)
-    cen = util.git(c.CEN, "rev-parse", "--short=8", "HEAD")
+    # AO LADO (26/11/2026, achado TQ-11): o commit custodia(vN) da Central, não o HEAD (que pode ser um commit memoria da gerência)
+    cen = (_commit_custodia_central(ctx) or util.git(c.CEN, "rev-parse", "--short=8", "HEAD"))[:8]
     esp = _esp(ctx)
     rec = [{"id": "f4_custodia_%s_publicada" % v, "kind": "fact", "statute": "REAL",
             "text": "Custódia %s publicada: espelho %s = origin/main; Central %s = origin/main; conferência final independente %d/%d." % (v, esp, cen, cf["ok"], cf["total"]),
             "sources": _art(ctx.W / ("CONFERENCIA_FINAL_%s.json" % v), ctx.W / ("rota_custodia_%s.json" % v))}]
     pend = ctx.handoff.secao("Pendências SÓ do operador")
     if pend:
-        rec.append({"id": "p1_do_operador", "kind": "pending", "statute": "OPEN", "text": re.sub(r"^\*\*[^*]+\*\*\s*", "", pend).replace("\n", " ")[:1500], "sources": _art(ctx.handoff.caminho)})
+        # AO LADO (26/11/2026, crítico, item (d)): o que já se resolveu depois do handoff vai dito ao lado, no mesmo registro
+        _res = _pendencias_resolvidas(ctx)
+        _tp = re.sub(r"^\*\*[^*]+\*\*\s*", "", pend).replace("\n", " ")
+        # AO LADO (26/11/2026, achado TQ-04): o verbatim do handoff fica como estava (até 1500, como antes), sem corte para caber o AO LADO;
+        # o que se resolveu depois vai num registro próprio, ao lado
+        rec.append({"id": "p1_do_operador", "kind": "pending", "statute": "OPEN", "text": _tp[:1500], "sources": _art(ctx.handoff.caminho)})
+        if _res:
+            rec.append({"id": "p1b_resolvidas_depois_do_handoff", "kind": "fact", "statute": "REAL",
+                        "text": "AO LADO (%s), das pendências do handoff: %s." % (ctx.data, "; ".join(_res)), "sources": _art(ctx.handoff.caminho)})
     flow = {"phase": "custodia_privada_publicada", "next_action": "Central pública (C18) e quadro do organismo (C19)",
             "handles": [{"id": "git_espelho", "commit": esp, "status": "empurrado_e_conferido"}, {"id": "git_central", "commit": cen, "status": "empurrado_e_conferido"}]}
     return _transicao(ctx, 2, "custodia-publicada", rec, flow)

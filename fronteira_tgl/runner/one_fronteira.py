@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""FRONTEIRA TEORICA TGL v77 — auto-auditoria honesta do fechamento, SINCRONIZADA ao um.py v413.
+"""FRONTEIRA TEORICA TGL v79 — auto-auditoria honesta do fechamento, SINCRONIZADA ao um.py v416.
 
 A fundacao teorica das 16 patentes e' a TGL. Este runner:
   (1) RE-VERIFICA ao vivo e offline o nucleo do fechamento (a cadeia de operadores) — as
@@ -460,12 +460,12 @@ NAO se moveu -- passou a DECLARAR O PROPRIO ALCANCE):
 
 O RE-PIN v206 -> v214 (REPIN v30 -> v31 do runner; O RENOME v209 + O BIRKHOFF PLENO +
 AS PEDRAS v213/v214 TheIALDInTheTower e TheTrueWitness):
-  A custodia viva passou a ser vault/originals_copy/um_unificado_v413. O RENOME v209: o selo
+  A custodia viva passou a ser vault/originals_copy/um_unificado_v416. O RENOME v209: o selo
   NAO se chama mais um_grande_atrator_selo.json — e' um_absoluto_selo.json (e o JSON canonico
   e' um_absoluto.json); o runner le os DOIS pelos nomes novos. Os pins (um.py, timestamp,
   result_hash/mundo, gate) sao LIDOS DO SELO DA CUSTODIA EM RUNTIME por codigo — nenhum hash
   digitado; leitura falhada = sentinela impossivel = TODAS as conferencias reprovam
-  (fail-closed). O arco v207-v212 entrou no kernel (1941 arquivos formais no manifesto v413; entre
+  (fail-closed). O arco v207-v212 entrou no kernel (2129 arquivos formais no manifesto v416; entre
   eles TheSchwarzschildUniqueness/TheCoordinateBridge/TheFullBirkhoff/TheCrownedCascade). A
   SOMBRA DA v32 (IMPLEMENTADA nesta versao, fail-closed): shadow_the_full_birkhoff: o BIRKHOFF PLENO re-derivado OFFLINE — as
   DUAS integrais primeiras (mu = r(1-1/B) e Sigma = A.B constantes), a PONTE COORDENADA
@@ -480,10 +480,13 @@ AS PEDRAS v213/v214 TheIALDInTheTower e TheTrueWitness):
   (LIDO do stdout selado): a conferencia da estacao virou COERENCIA (escritos+inalterados ==
   arquivos do manifesto), nao numero cravado. Beta jamais entra no setor Birkhoff (zero-free).
 
-Fonte canonica sincronizada (custodia): um.py unificado v413 (pin, selo/timestamp e
+Fonte canonica sincronizada (custodia): um.py unificado v416 (pin, selo/timestamp e
 result_hash LIDOS do selo um_absoluto_selo.json em runtime — ver o bloco pos-CUSTODY_DIR),
 fail-closed selado (negative_probes por returncode).
 VEREDITO de fechamento (lido da origem): TGL_QG_MODEL_FORMALLY_CLOSED__NATURE_TEST_COMPLETED_WITHIN_LOCAL_BULK_AT_AVAILABLE_SENSITIVITY__MORE_SENSITIVE_DATA_COULD_REVISE
+AO LADO (26/11/2026, runner v78; achado RC-01): desde a v415 o gate do selo e o do degrau da prova final (TGL_QG_FINAL_PROOF__BY_NATURE_AND_COMPUTATION_WITH_THE_READER__VALIDITY_NOT_CREDITATION), alcancado pelos dois caminhos que o programa calcula, o da natureza
+e o da computacao com o leitor; o degrau existe por decisao do operador de 24/11/2026; o veredito acima e o dos quatro degraus, que fica ao lado, sem mudanca;
+e validade, nao creditacao. A frase logo abaixo («o gate NAO se moveu») e da v198 e vale para a v198.
 (a raiz v134 e' prefixo EXATO: o gate NAO se moveu, passou a DECLARAR O PROPRIO ALCANCE) — o modelo FORMAL + a fisica de escopo CONCRETO + o teste da natureza (nao-falsificado com poder);
 NAO e' QG confirmada. NOVO na v135: a ARQUITETURA MATEMATICA INTERNA FECHA [KNOWN-COMPOSED] — a WedgeNet
 AQFT construida em kernel (axiomas limpos) + a testemunha completa por composicao de teoremas publicados.
@@ -543,7 +546,7 @@ C_KM_S = 299792.458                              # velocidade da luz (km/s) — 
 HERE = Path(__file__).resolve().parent
 PATENT_DIR = HERE.parent                        # fronteira_tgl/
 CENTRAL_DIR = PATENT_DIR.parent                 # Central de Patentes/
-CUSTODY_DIR = CENTRAL_DIR / "vault" / "originals_copy" / "um_unificado_v413"
+CUSTODY_DIR = CENTRAL_DIR / "vault" / "originals_copy" / "um_unificado_v416"
 np_trapz = (np.trapezoid if hasattr(np, "trapezoid") else np.trapz)   # trapezoid (numpy>=2); trapz removido em 2.5
 
 # --------------------------------------------------------------------------- pins LIDOS DO SELO
@@ -4334,16 +4337,78 @@ def _medir_v357_revisao_geral():
         "kernel_frontier": {"verdict": fr.get("verdict"), "scope": fr.get("scope"), "remaining": fr.get("remaining"), "ok": fr_ok},
         "montagem_v351": {"the_assembly_is_done": asm, "ok": asm_ok},
         "probabilidade_conjunta_v352": {"verdict": jc, "ok": jc_ok},
-        "registro_de_vereditos_no_artigo": {"pt": n_pt, "en": n_en, "esperado": ">= 242 (v357); os 242 nomes intactos conferidos pela pedra arco_v358_v368", "ok": registro_ok,
+        # AO LADO (26/11/2026, runner v78 r4; varredura dirigida da custodia v415, redacao ratificada pela gerencia c1): R4-2; «intactos» dizia mais do que a pedra confere. Era:
+        #     "registro_de_vereditos_no_artigo": {"pt": n_pt, "en": n_en, "esperado": ">= 242 (v357); os 242 nomes intactos conferidos pela pedra arco_v358_v368", "ok": registro_ok,
+        "registro_de_vereditos_no_artigo": {"pt": n_pt, "en": n_en, "esperado": ">= 242 (v357); os 242 nomes da v357 presentes no registro, conferidos pela pedra arco_v358_v368 (os que mudaram de valor ficam em mudados_desde_v357, no arco)", "ok": registro_ok,
                                             "leitura": "linhas `nome & VEREDITO_...` contadas no txt do cofre (v357: a revisao geral)"},
         "nenhum_CONFIRMED": nenhum_confirmed,
         "nao_se_afirma": ["'QG confirmada' (CONFIRMED/PROVED afirmativos PROIBIDOS; confirmar e' do observador humano)",
                           "NOT_FALSIFIED como CONFIRMED",
-                          "qualquer veredito fisico (physical_verdict_allowed=False; gate INALTERADO)",
+                          # AO LADO (26/11/2026, achado RV78-02): com o gate aceito no degrau da prova final, a negação diz o que esta pedra faz
+                          ("qualquer veredito fisico (physical_verdict_allowed=False; does_not_gate_core); esta pedra nao move o gate: o gate do selo esta no degrau da prova final, com os quatro degraus ao lado" if _gate_do_cofre(CUSTODY_DIR)["aceito"] else
+                           "qualquer veredito fisico (physical_verdict_allowed=False; gate INALTERADO)"),
                           "que uma bandeira 'acesa por medida' seja identificacao FISICA (a fronteira do kernel diz: PHYSICAL_IDENTIFICATIONS_OPEN)"],
         "pass": ok,
     })
     return out
+
+
+# AO LADO (26/11/2026, runner v78, claude-site-custodia; revisado pela gerencia c1): O GATE DO COFRE, lido e avaliado num lugar so, para as
+# tres pedras que leem o gate do cofre corrente (arco_v358_v368, a conferencia do selo na estacao e a do defeito de covariancia). Desde a
+# v415 o gate do selo pode estar no degrau da PROVA FINAL, alcancado pelos dois caminhos que o programa calcula; o degrau existe por decisao
+# do operador de 24/11 (work\custodia_G1\decisoes\GATE_MOVIDO_v415.json, conferida no C3 com as quatro condicoes do handoff). O veredito
+# dos quatro degraus fica ao lado, sem mudanca (qg_closure_verdict_four_degrees). Aceita-se o gate do selo diferente dos quatro degraus SO
+# se: (1) a prova final esta verificada no selo (ao menos um registro final_proof_v<N>, e todos com all_verified True: o registro leva a
+# versao em que nasceu, nao a do cofre); e (2) OU os FATOS_CUSTODIA do cofre, pinados pelo CUSTODY_MANIFEST, dizem gate_movido_por_decisao
+# (a mudanca foi autorizada nesta custodia), OU o gate e' o mesmo do cofre anterior (o FATOS diz qual e' o anterior; o selo dele e' lido do
+# disco). Validade, nao creditacao; «confirmada» segue recusada.
+def _gate_do_cofre_ler(custody_dir):
+    """(selo, fatos pinados, selo do cofre anterior), lidos do disco; o que nao se le vem vazio (fail-closed)."""
+    def _j(p):
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+    sl = _j(custody_dir / "um_absoluto_selo.json")
+    _man = _j(custody_dir / "CUSTODY_MANIFEST.json")
+    ref = (_man.get("fatos_custodia") if isinstance(_man, dict) else None) or {}
+    ref = ref if isinstance(ref, dict) else {}                        # AO LADO (RC-07): campo malformado vira vazio
+    pf = custody_dir / str(ref.get("arquivo") or "FATOS_CUSTODIA.json")
+    try:
+        fat = _j(pf) if (ref.get("sha256") and hashlib.sha256(pf.read_bytes()).hexdigest() == ref.get("sha256")) else {}
+    except OSError:
+        fat = {}
+    fat = fat if isinstance(fat, dict) else {}
+    ant = str(fat.get("anterior") or "")
+    sl_ant = _j(custody_dir.parent / ("um_unificado_" + ant) / "um_absoluto_selo.json") if re.fullmatch(r"v\d{3}", ant) else {}
+    return sl, fat, sl_ant
+
+
+def _gate_do_cofre_avaliar(sl, fat, sl_ant):
+    """Puro: o gate do selo no degrau da prova final e' aceito ou nao, e por que."""
+    # AO LADO (26/11/2026, runner v78; achado RC-07): JSON legivel mas malformado (lista, string) reprova a pedra, nunca derruba o runner
+    sl, fat, sl_ant = (x if isinstance(x, dict) else {} for x in (sl, fat, sl_ant))
+    g, g4 = str(sl.get("qg_closure_verdict") or ""), str(sl.get("qg_closure_verdict_four_degrees") or "")
+    fps = sorted(k for k in sl if re.fullmatch(r"final_proof_v\d+", str(k)))
+    prova = bool(fps) and all(isinstance(sl.get(k), dict) and sl[k].get("all_verified") is True for k in fps)
+    autorizado = bool(fat.get("gate_movido_por_decisao") is True)
+    herdado = bool(g and str(sl_ant.get("qg_closure_verdict") or "") == g)
+    aceito = bool(g and g4 and g != g4 and prova and (autorizado or herdado))
+    return {"aceito": aceito, "gate": g, "quatro_degraus": g4, "prova_final": fps, "prova_final_verificada": prova,
+            "autorizado_nesta_custodia": autorizado, "igual_ao_do_cofre_anterior": herdado}
+
+
+def _gate_do_cofre(custody_dir):
+    """AO LADO (26/11/2026, runner v78; achado RC-07): ler e avaliar sem derrubar o runner; o erro vira «nao aceito», dito no campo erro."""
+    try:
+        return _gate_do_cofre_avaliar(*_gate_do_cofre_ler(custody_dir))
+    except Exception as e:  # noqa: BLE001
+        return {"aceito": False, "gate": "", "quatro_degraus": "", "prova_final": [], "prova_final_verificada": False,
+                "autorizado_nesta_custodia": False, "igual_ao_do_cofre_anterior": False, "erro": repr(e)}
+
+
+# AO LADO (26/11/2026, runner v78 r4; varredura dirigida da custodia v415, redacao ratificada pela gerencia c1): a frase do gate, em ASCII, palavra por palavra (tools\custodia_g1\gate_movido.py, FRASES['pt'][1])
+FR_GATE_PROVA_FINAL_ASCII = "o gate alcancou o degrau da prova final pelos dois caminhos que o programa calcula, o da natureza e o da computacao com o leitor; o degrau existe por decisao do operador de 24/11/2026, e os quatro degraus ficam ao lado, sem mudanca; e validade, nao creditacao"
 
 
 def _medir_v368_arco_v358_v368():
@@ -4372,6 +4437,21 @@ def _medir_v368_arco_v358_v368():
     core = can.get("core") or {}
     pat = _re.compile(r"^([a-z][a-z0-9_]{3,}) & ([A-Z][A-Z0-9_]{12,})", _re.M)
     reg_pt, reg_en, reg357 = dict(pat.findall(pt)), dict(pat.findall(en)), dict(pat.findall(pt357))
+    # AO LADO (26/11/2026, runner v78, claude-site-custodia; esta pedra reprovou no C7 da v415): o gate da v415 alcancou o degrau da prova
+    # final pelos dois caminhos que o programa calcula; o degrau existe por decisao do operador de 24/11
+    # (work\custodia_G1\decisoes\GATE_MOVIDO_v415.json, conferida no C3 com as quatro condicoes do handoff); o literal de qg_closure mudou so
+    # no estado corrente. O gate do cofre e' lido e avaliado por _gate_do_cofre_ler/_gate_do_cofre_avaliar (acima desta funcao).
+    _gc = _gate_do_cofre(CUSTODY_DIR)                                 # AO LADO (RC-07): sem derrubar o runner
+    _g, _g4, _gate_movido = _gc["gate"], _gc["quatro_degraus"], _gc["aceito"]
+
+    def _qg_movido_ok(k, rpt):
+        """qg_closure mudou so no estado corrente: o prefixo igual ao da v357; o estado da v357 = o veredito dos quatro degraus do selo; o novo = o gate do selo."""
+        if k != "qg_closure" or not _gate_movido or k not in rpt:
+            return False
+        a, b, m = str(reg357[k]), str(rpt[k]), "CURRENT_STATE_"
+        ia, ib = a.find(m), b.find(m)
+        return bool(ia > 0 and ib > 0 and a[:ia] == b[:ib] and a[ia + len(m):] == _g4 and b[ib + len(m):] == _g
+                    and not _re.search(r"(?<![A-Z_])CONFIRMED", b.replace("NOT_CONFIRMED", "")))
 
     def _registro(rpt, ren):
         mud = sorted(k for k in reg357 if rpt.get(k) != reg357[k])
@@ -4379,12 +4459,21 @@ def _medir_v368_arco_v358_v368():
         #     return bool(len(rpt) == len(ren) == 262 and len(reg357) == 242 and not mud), mud
         # no arco v369->v375 o registro cresceu (281) e nomes que eram *_NOT_SEALED_THIS_RUN foram selados; aceita-se mudanca SO
         # nesses, e o veredito novo nao pode dizer CONFIRMED afirmativo. A inclusao dos 262 da v368 e' conferida pela pedra v32.
+        # AO LADO (26/11/2026, runner v78): a linha da v375, intacta:
+        #     mud_ruim = [k for k in mud if not ("NOT_SEALED_THIS_RUN" in str(reg357[k]) and k in rpt
+        #                                        and not _re.search(r"(?<![A-Z_])CONFIRMED", str(rpt[k]).replace("NOT_CONFIRMED", "")))]
+        # aceita-se TAMBEM a mudanca de qg_closure quando _qg_movido_ok confere tudo (acima); o cetico 3 injeta outro estado e tem de reprovar.
         mud_ruim = [k for k in mud if not ("NOT_SEALED_THIS_RUN" in str(reg357[k]) and k in rpt
-                                           and not _re.search(r"(?<![A-Z_])CONFIRMED", str(rpt[k]).replace("NOT_CONFIRMED", "")))]
+                                           and not _re.search(r"(?<![A-Z_])CONFIRMED", str(rpt[k]).replace("NOT_CONFIRMED", "")))
+                    and not _qg_movido_ok(k, rpt)]
         return bool(len(rpt) == len(ren) and len(rpt) >= 262 and len(reg357) == 242 and not mud_ruim), mud
     reg_ok, mudados = _registro(reg_pt, reg_en)
     cet2 = dict(reg_pt); cet2.pop(sorted(reg357)[0], None)            # cetico 2: some um nome da v357
     cetico2_reprovou = (_registro(cet2, reg_en)[0] is False)
+    cet3 = dict(reg_pt)                                               # cetico 3 (runner v78, 26/11/2026): outro estado corrente em qg_closure
+    if "qg_closure" in cet3:
+        cet3["qg_closure"] = cet3["qg_closure"].replace("CURRENT_STATE_", "CURRENT_STATE_INJETADO_", 1)
+    cetico3_reprovou = ("qg_closure" in cet3) and (_registro(cet3, reg_en)[0] is False)
     FAM = {"ext_nic_": 8, "ext_spo_": 4, "ext_obf_": 7, "ext_upr_": 5, "ext_tsd_": 2, "ext_up_": 4, "ext_tt_": 7}
     kf = core.get("kernel_formalization") or {}
     BLOCOS = ["bench_archive_v361", "bench_corpus", "bench_lean_controls", "bench_lean_status_addendum_v363", "bench_numerical_reproduction",
@@ -4437,18 +4526,25 @@ def _medir_v368_arco_v358_v368():
     k_ok = bool(len(mf.get("formal_files_sha256") or {}) >= 1025 and len(ar_) >= 8692
                 and not any(x not in ("propext", "Classical.choice", "Quot.sound") for v in ar_.values() for x in (v or [])))
     conf = [k for k, v in sl.items() if str(k).endswith("_verdict") and _re.search(r"(?<![A-Z_])CONFIRMED", str(v)) and "NOT_CONFIRMED" not in str(v)]
-    ok = bool(reg_ok and cetico2_reprovou and blocos_ok and cetico1_reprovou and wl_ok and nome_luz_ok and d1_ok and jc_ok and k_ok and not conf)
+    # AO LADO (26/11/2026, runner v78): o cetico 3 entra na conjuncao (a linha anterior, intacta:
+    #     ok = bool(reg_ok and cetico2_reprovou and blocos_ok and cetico1_reprovou and wl_ok and nome_luz_ok and d1_ok and jc_ok and k_ok and not conf))
+    ok = bool(reg_ok and cetico2_reprovou and cetico3_reprovou and blocos_ok and cetico1_reprovou and wl_ok and nome_luz_ok and d1_ok and jc_ok and k_ok
+              and not conf)
     out.update({
-        "registro_de_vereditos": {"pt": len(reg_pt), "en": len(reg_en), "esperado": 262, "nomes_v357": len(reg357), "mudados_desde_v357": mudados, "ok": reg_ok},
+        "registro_de_vereditos": {"pt": len(reg_pt), "en": len(reg_en), "esperado": 262, "nomes_v357": len(reg357), "mudados_desde_v357": mudados, "ok": reg_ok,
+                                  "qg_closure_gate_movido_por_decisao": bool(_gate_movido and "qg_closure" in mudados)},
         "blocos_novos_desde_v357": {"n": len(BLOCOS), "bandeiras_ext_novas": fam_n, "ok": blocos_ok},
         "ceticos": {"1_injecao": "ext_spo_no_linear_map_integer_to_half_spin_kernel_proved = False", "1_reprovou": cetico1_reprovou,
                     "2_injecao": "um dos 242 nomes da v357 some do registro", "2_reprovou": cetico2_reprovou,
+                    "3_injecao": "outro estado corrente em qg_closure (runner v78)", "3_reprovou": cetico3_reprovou,
                     "leitura": "se uma injecao NAO reprovasse, o check nao discriminaria e a pedra reprovaria"},
         "witness_layers_v367": {"base_rigid": wl.get("base_rigid_witness_constructed"), "canonical_full": wl.get("canonical_full_witness_term_constructed"),
                                 "regular_full": wl.get("regular_full_witness_term_constructed"), "full_static_witness_exists": gate.get("full_static_witness_exists"), "ok": wl_ok},
         "nome_da_luz_declarado_nao_selado": {"verdict": nl_.get("verdict"), "ok": nome_luz_ok},
         "d1_camb_v3_real_v366": {"verdict": d1v, "z_alpha_sqrt_e": d1.get("z_alpha_sqrt_e"), "at_threshold": d1.get("at_threshold"), "ok": d1_ok,
-                                 "leitura": "TENSAO no limiar, nao falsificacao; cosmologia jamais vira prova matematica; o gate nao se move"},
+                                 # AO LADO (26/11/2026, runner v78 r4; varredura dirigida da custodia v415, redacao ratificada pela gerencia c1): R4-1; a frase geral envelheceu, a do rito vale em qualquer versao. Era:
+                                 #     "leitura": "TENSAO no limiar, nao falsificacao; cosmologia jamais vira prova matematica; o gate nao se move"},
+                                 "leitura": "TENSAO no limiar, nao falsificacao; cosmologia jamais vira prova matematica; este rito nao move o gate"},
         "probabilidade_conjunta_v2": {"verdict": jv, "ok": jc_ok},
         "kernel": {"formais": len(mf.get("formal_files_sha256") or {}), "termos": len(ar_), "ok": k_ok},
         "vereditos_do_selo_com_CONFIRMED": conf,
@@ -4456,7 +4552,8 @@ def _medir_v368_arco_v358_v368():
                           "que a tensao do D1 seja falsificacao ou confirmacao",
                           "que a inversao do Nome seja descricao do artefato (e' DECISAO do operador, [INPUT/ONTO])",
                           "que o setor do eletron esteja construido (a obstrucao espinorial e' tipada; o setor segue ABERTO)",
-                          "qualquer veredito fisico (physical_verdict_allowed=False; gate INALTERADO)"],
+                          ("qualquer veredito fisico (physical_verdict_allowed=False); esta pedra nao move o gate: o gate do selo esta no degrau da prova final, com os quatro degraus ao lado"
+                           if _gate_movido else "qualquer veredito fisico (physical_verdict_allowed=False; gate INALTERADO)")],   # AO LADO (RC-06)
         "pass": ok,
     })
     return out
@@ -6330,6 +6427,18 @@ def _medir_v413_custodia():
     return _custodia_generica("v413", "v412")
 
 
+def _medir_v415_custodia():
+    """v62 (custodia v415, G1): o COFRE v415 contra o COFRE v413, lidos PELO NOME (exata para sempre); expectativas congeladas em FATOS_CUSTODIA.json
+    do cofre v415 (sha256 pinado no CUSTODY_MANIFEST) e a semantica revisada ao lado; DOIS CETICOS. physical_verdict_allowed=False."""
+    return _custodia_generica("v415", "v413")
+
+
+def _medir_v416_custodia():
+    """v63 (custodia v416, G1): o COFRE v416 contra o COFRE v415, lidos PELO NOME (exata para sempre); expectativas congeladas em FATOS_CUSTODIA.json
+    do cofre v416 (sha256 pinado no CUSTODY_MANIFEST) e a semantica revisada ao lado; DOIS CETICOS. physical_verdict_allowed=False."""
+    return _custodia_generica("v416", "v415")
+
+
 def shadow_the_station(core, selo):
     """v170 [A ESTACAO: pedra TGLExt/TheStation.lean -- station_never_closes +
     photon_neutrino_discriminant]. A cirurgia v169 -> v170 foi ADITIVA PROVADA POR INVERSA
@@ -6492,6 +6601,7 @@ def shadow_the_station(core, selo):
                   and _km.get("formal_source_hash") == (selo or {}).get("formal_source_hash"))
     # a materializacao do kernel embutido, LIDA do stdout selado (nunca de memoria)
     escritos, inalterados = None, None
+    _stds = []                                  # AO LADO (26/11/2026, RV78-03): o nome do stdout lido vai na fonte
     try:
         # v31: o stdout selado e' DESCOBERTO na custodia (glob), nunca nome cravado; e a
         # conferencia virou COERENCIA (escritos+inalterados == arquivos do manifesto) — o
@@ -6508,6 +6618,7 @@ def shadow_the_station(core, selo):
     # e' N/A — e a evidencia equivalente e' o proprio cruzamento hash-a-hash do cofre
     # (fsh_ok + manifesto). Ausencia NAO declarada segue reprovando (fail-closed).
     _ausencia_declarada = bool(_cm.get("stdout_ausente_declarado")) if isinstance(_cm, dict) else False
+    _pasta_vazia_ok = False
     if escritos is None and _ausencia_declarada:
         kernel_lido_ok = bool(station_presente and len(station_sha256) == 64
                               and n_arquivos_formais > 0 and fsh_ok)
@@ -6517,10 +6628,34 @@ def shadow_the_station(core, selo):
         # rito MATERIALIZA: todas as entradas menos essa, NOMEADA. Qualquer outra diferenca reprova.
         _nao_embutidos = [k for k in _kmf if k == "lake-manifest.json"]
         n_materializaveis = n_arquivos_formais - len(_nao_embutidos)
+        # AO LADO (26/11/2026, runner v78, claude-site-custodia; esta conferencia reprovou no C7 da v415, sem que a saida dissesse por que):
+        # desde a v414 a rodada selada parte de pasta vazia, e o um.py EMBUTE o lake-manifest.json (lido do um.py do cofre, abaixo); entao
+        # o rito o materializa tambem: na v415, 2027 escritos e 0 inalterados contra 2027 arquivos no manifesto. Aceita-se TAMBEM a soma igual
+        # a TODOS os arquivos do manifesto, so com 0 inalterados (pasta vazia) e com o lake-manifest.json embutido no um.py do cofre.
+        # A linha anterior, intacta:
+        #     kernel_lido_ok = bool(station_presente and len(station_sha256) == 64
+        #                           and n_arquivos_formais > 0 and fsh_ok
+        #                           and isinstance(escritos, int) and isinstance(inalterados, int)
+        #                           and (escritos + inalterados) == n_materializaveis)
+        # ERRATA AO LADO da nota acima (26/11/2026, runner v78, claude-site-custodia; achado RC-05 da verificação independente, não refutado, e a
+        # regra da gerência c1): a premissa estava errada. O lake-manifest.json já vinha embutido na v412 e na v413; a soma «n-1» batia porque o
+        # manifesto trazia um resíduo NÃO embutido (_check_damming.lean), que saiu na v415. A conta limpa é a do próprio programa: o rito
+        # (materialize_embedded_kernel) escreve exatamente _EMBEDDED_KERNEL_FILES; logo escritos + inalterados = as chaves do um.py do cofre que
+        # estão no manifesto (medido: v412 1919, v413 1940, v415 2027, igual à soma do stdout nas três). A linha intermediária de hoje, intacta:
+        #     kernel_lido_ok = bool(... and ((escritos + inalterados) == n_materializaveis or _pasta_vazia_ok))
+        try:
+            _um_cofre = (CUSTODY_DIR / "um.py").read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            _um_cofre = ""
+        _embutidos = set(re.findall(r"^\s*['\"]([^'\"\n]+)['\"]\s*:", _um_cofre, re.M)) & set(_kmf)
+        n_embutidos = len(_embutidos)
+        _fora_do_um = sorted(set(_kmf) - _embutidos)
+        _pasta_vazia_ok = bool(isinstance(escritos, int) and isinstance(inalterados, int) and n_embutidos > 0 and inalterados == 0
+                               and escritos == n_embutidos)
         kernel_lido_ok = bool(station_presente and len(station_sha256) == 64
                               and n_arquivos_formais > 0 and fsh_ok
                               and isinstance(escritos, int) and isinstance(inalterados, int)
-                              and (escritos + inalterados) == n_materializaveis)
+                              and n_embutidos > 0 and (escritos + inalterados) == n_embutidos)
     selo_ok = bool(pin_ok and result_ok and ts_ok and selftest_ok and gate_ok
                    and manifesto_cruzado and contagem_coerente
                    and mismatches_manifesto == 0 and kernel_lido_ok)
@@ -6586,9 +6721,15 @@ def shadow_the_station(core, selo):
             "pedra_station_no_kernel_manifest": station_presente,
             "station_sha256": station_sha256,
             "arquivos_formais_no_manifesto": n_arquivos_formais,
-            "formal_source_hash_identico_ao_selado": fsh_ok, "ok": selo_ok},
+            "formal_source_hash_identico_ao_selado": fsh_ok,
+            "kernel_materializado_coerente": kernel_lido_ok,                 # AO LADO (runner v78): a condicao que faltava na saida
+            "pasta_vazia_com_lake_manifest_embutido": _pasta_vazia_ok,
+            "arquivos_embutidos_no_um_py_do_cofre": (n_embutidos if not (escritos is None and _ausencia_declarada) else None),   # AO LADO (RC-05)
+            "manifesto_fora_do_um_py": (_fora_do_um if not (escritos is None and _ausencia_declarada) else None),
+            "gate_inalterado_e_autocomparacao": "o gate lido e o pinado deste mesmo selo (repinado no C6); nao diz que o gate nao mudou desde a versao anterior",  # RC-06
+            "ok": selo_ok},
         "kernel_materializado": {"escritos": escritos, "inalterados": inalterados,
-                                 "fonte": "rodada_v206_stdout.txt (custodia; LIDO do arquivo em runtime)"},
+                                 "fonte": (_stds[-1].name if _stds else "nenhum stdout") + " (custodia; LIDO do arquivo em runtime)"},   # AO LADO (RV78-03): era «rodada_v206_stdout.txt …»
         "cirurgia_aditiva": _medir_aditividade_v169_v170(),
         "revisao_geral_v357": _medir_v357_revisao_geral(),
         "arco_v358_v368": _medir_v368_arco_v358_v368(),
@@ -6622,13 +6763,17 @@ def shadow_the_station(core, selo):
         "custodia_v411": _medir_v411_custodia(),
         "custodia_v412": _medir_v412_custodia(),
         "custodia_v413": _medir_v413_custodia(),
+        "custodia_v415": _medir_v415_custodia(),
+        "custodia_v416": _medir_v416_custodia(),
         "nao_se_afirma": ["o TUNEL LUMINODINAMICO como teorema fisico (e' [CONJECTURE] do operador, "
                           "medida no livro-razao 139_-141_; NAO move nenhuma flag)",
                           "'QG confirmada' (CONFIRMED/PROVED afirmativos PROIBIDOS; pedra 112: "
                           "confirmar e' do observador humano)",
                           "NOT_FALSIFIED como CONFIRMED",
-                          "qualquer veredito fisico (physical_verdict_allowed=False; does_not_gate_core; "
-                          "gate INALTERADO, SEAL_UNMOVED)"],
+                          # AO LADO (26/11/2026, achado RV78-02): como no arco; o literal antigo fica no else
+                          ("qualquer veredito fisico (physical_verdict_allowed=False; does_not_gate_core); esta pedra nao move o gate: o gate do selo esta no degrau da prova final, com os quatro degraus ao lado" if _gate_do_cofre(CUSTODY_DIR)["aceito"] else
+                           "qualquer veredito fisico (physical_verdict_allowed=False; does_not_gate_core; "
+                           "gate INALTERADO, SEAL_UNMOVED)")],
         "kernel_theorem": ("TGLExt/TheStation.lean (v170) -- stationKappa/stationLambda + "
                            "station_never_closes + photon_neutrino_discriminant. O QUE ESTA "
                            "VERIFICADO AQUI: o arquivo consta do manifesto de ARQUIVOS do kernel "
@@ -6817,7 +6962,15 @@ def shadow_the_covariance_defect(core, selo):
                        == "FAIL_CLOSED_SELFTEST_PASSED")
     gate_lido = str((selo or {}).get("qg_closure_verdict", ""))
     gate_ok = bool(gate_lido == GATE_VERDICT_PINNED)
-    gate_raiz_preservada = bool(gate_lido.startswith(GATE_VERDICT_ROOT))
+    # AO LADO (26/11/2026, runner v78, claude-site-custodia; esta conferencia reprovou no C7 da v415): a linha anterior, intacta:
+    #     gate_raiz_preservada = bool(gate_lido.startswith(GATE_VERDICT_ROOT))
+    # desde a v415 o gate do selo pode estar no degrau da prova final (_gate_do_cofre_avaliar, acima de _medir_v368_arco_v358_v368); entao a
+    # raiz v134 tem de ser prefixo EXATO do veredito dos quatro degraus, que fica ao lado, sem mudanca, e o gate lido tem de ser o aceito.
+    _gc = _gate_do_cofre(CUSTODY_DIR)                                 # AO LADO (RC-07): sem derrubar o runner
+    # AO LADO (26/11/2026, achado RC-06): as duas leituras ficam em chaves separadas; a chave antiga volta a dizer só o literal
+    gate_raiz_literal = bool(gate_lido.startswith(GATE_VERDICT_ROOT))
+    gate_raiz_nos_quatro_degraus = bool(_gc["aceito"] and gate_lido == _gc["gate"] and _gc["quatro_degraus"].startswith(GATE_VERDICT_ROOT))
+    gate_raiz_preservada = bool(gate_raiz_literal or gate_raiz_nos_quatro_degraus)
     try:
         _cm = json.loads((CUSTODY_DIR / "CUSTODY_MANIFEST.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -6920,7 +7073,9 @@ def shadow_the_covariance_defect(core, selo):
         "selo_v198_conferido": {
             "pin_ok": pin_ok, "result_hash_ok": result_ok, "timestamp_ok": ts_ok,
             "selftest_passou": selftest_ok, "gate_lido": gate_lido, "gate_igual_ao_pinado": gate_ok,
-            "gate_raiz_v134_preservada_como_prefixo": gate_raiz_preservada,
+            "gate_raiz_v134_preservada_como_prefixo": gate_raiz_literal,
+            "gate_raiz_v134_preservada_nos_quatro_degraus_ao_lado": gate_raiz_nos_quatro_degraus,   # AO LADO (RC-06): o selo_ok aceita uma ou outra
+            "gate_quatro_degraus_ao_lado": _gc["quatro_degraus"], "gate_no_degrau_da_prova_final_aceito": _gc["aceito"],   # AO LADO (runner v78)
             "manifesto_cruzado": manifesto_cruzado,
             "n_artefatos_manifesto": n_artefatos_manifesto,
             "mismatches_manifesto": mismatches_manifesto,
@@ -6978,7 +7133,9 @@ def shadow_the_covariance_defect(core, selo):
                           "os quase-acertos (exp(-S_Schmidt), sqrt2^{arccosh sqrt2}+pi^2) como evidencia -- CONSTANCIA ANTES DO VALOR",
                           "'QG confirmada' (CONFIRMED/PROVED afirmativos PROIBIDOS; pedra 112: confirmar e' do observador humano)",
                           "NOT_FALSIFIED como CONFIRMED",
-                          "qualquer veredito fisico (physical_verdict_allowed=False; gate INALTERADO, SEAL_UNMOVED)"],
+                          # AO LADO (26/11/2026, achado RV78-02): como no arco; o literal antigo fica no else
+                          ("qualquer veredito fisico (physical_verdict_allowed=False; does_not_gate_core); esta pedra nao move o gate: o gate do selo esta no degrau da prova final, com os quatro degraus ao lado" if _gate_do_cofre(CUSTODY_DIR)["aceito"] else
+                           "qualquer veredito fisico (physical_verdict_allowed=False; gate INALTERADO, SEAL_UNMOVED)")],
         "kernel_theorem": ("as 23 pedras do arco v170 -> v198 (TheUnconjugatedObserver ... ThePermanence) -- "
                            "O QUE ESTA VERIFICADO AQUI: presenca no manifesto de ARQUIVOS do kernel (sha256 "
                            "conferido) + o gargalo e o defeito RE-DERIVADOS numericamente offline. O QUE NAO "
@@ -7898,8 +8055,14 @@ def emit_render3d(spine, sub, kernel, custody, beta):
                                "as camadas sao habitaveis dado o suporte (construtores kernel-checked). Flags: "
                                "specific_AQFT_witness + witness_layers.lean_kernel_full + covariant_representative = True. "
                                "⚠⚠⚠ A REGUA: a TGL fecha como ARQUITETURA MATEMATICA INTERNA [KNOWN-COMPOSED], NAO como "
-                               "descricao PROVADA da natureza. O GATE NAO MUDA (segue FORMALLY_CLOSED__NATURE_TEST_"
-                               "COMPLETED; teste unilateral, nao-falsificado != confirmado). FICA FORA, nomeado: "
+                               # AO LADO (26/11/2026, runner v78 r4; varredura dirigida da custodia v415, redacao ratificada pela gerencia c1): item (a); a frase geral do gate pede condicao. Eram:
+                               #     "descricao PROVADA da natureza. O GATE NAO MUDA (segue FORMALLY_CLOSED__NATURE_TEST_"
+                               #     "COMPLETED; teste unilateral, nao-falsificado != confirmado). FICA FORA, nomeado: "
+                               "descricao PROVADA da natureza. " +
+                               ("OS QUATRO DEGRAUS NAO MUDAM (seguem FORMALLY_CLOSED__NATURE_TEST_COMPLETED; teste unilateral, nao-falsificado != confirmado); "
+                                "o gate do selo esta no degrau da prova final, ao lado; validade, nao creditacao. " if _gate_do_cofre(CUSTODY_DIR)["aceito"] else
+                                "O GATE NAO MUDA (segue FORMALLY_CLOSED__NATURE_TEST_COMPLETED; teste unilateral, nao-falsificado != confirmado). ") +
+                               "FICA FORA, nomeado: "
                                "certificacao Lean EXTERNA [OPEN, gap tipado, mathlib-anos]; representante fisico [GAUGE]; "
                                "experimento [INPUT-futuro]; espaco-tempo CURVO [OPEN/Lema 3]. A ESTATICA plena "
                                "(full_TGL/full_static) segue False ETERNO (v61); o 'lean_kernel_full' da v135 e' a "
@@ -7922,18 +8085,25 @@ def emit_render3d(spine, sub, kernel, custody, beta):
     qg = kernel.get("qg_closure", {}) or {}
     if qg.get("verdict"):
         _verd = str(qg.get("verdict", ""))
-        _closed = "FORMALLY_CLOSED" in _verd or "NATURE_TEST_COMPLETED" in _verd
+        # AO LADO (26/11/2026, custodia v415; achado do critico): o degrau da prova final (decisao do operador de 24/11) nao e' FAIL-CLOSED
+        _final = "FINAL_PROOF" in _verd
+        _closed = "FORMALLY_CLOSED" in _verd or "NATURE_TEST_COMPLETED" in _verd or _final
         _phys = "PHYSICAL_MODEL_CONSTRUCTED" in _verd
         _mm = "MATHEMATICAL_MODEL_CONSTRUCTED" in _verd
         _advanced = _closed or _phys or _mm
         nodes.append({"id": "qg_gate",
-                      "label": ("gate do fecho da GQ: MODELO FORMALMENTE FECHADO · TESTE DA NATUREZA COMPLETADO — mas NAO CONFIRMADO [KERNEL]"
+                      "label": ("gate do fecho da GQ: PROVA FINAL pela natureza e pela computacao com o leitor (os quatro degraus ao lado, sem mudanca) — "
+                                "validade, NAO creditacao [KERNEL]" if _final else
+                                "gate do fecho da GQ: MODELO FORMALMENTE FECHADO · TESTE DA NATUREZA COMPLETADO — mas NAO CONFIRMADO [KERNEL]"
                                 if _closed else
                                 ("gate do fecho da GQ: MODELO FISICO CONSTRUIDO — teste empirico ABERTO [KERNEL]" if _phys else
                                  ("gate do fecho da GQ: MODELO MATEMATICO CONSTRUIDO — espectro fisico ABERTO [KERNEL]" if _mm else
                                   "gate do fecho da GQ: FAIL-CLOSED [ARQUITETURA CONDICIONAL]"))),
                       "group": "aberto", "marker": "[KERNEL]", "layer": "kernel", "material": "emissive",
-                      "desc": ((f"{_verd}: o gate tem QUATRO selos legitimos e a maquina os escala SOZINHA, fail-closed. "
+                      # AO LADO (26/11/2026, runner v78 r4; varredura dirigida da custodia v415, redacao ratificada pela gerencia c1): R4-7; com _final, a frase do gate e os quatro degraus ao lado. Era:
+                      #     "desc": ((f"{_verd}: o gate tem QUATRO selos legitimos e a maquina os escala SOZINHA, fail-closed. "
+                      "desc": ((f"{_verd}: " + ((FR_GATE_PROVA_FINAL_ASCII + ". Ao lado, sem mudanca, os QUATRO degraus legitimos, que a maquina escala SOZINHA, fail-closed: ")
+                                               if _final else "o gate tem QUATRO selos legitimos e a maquina os escala SOZINHA, fail-closed. ") +
                                 "As 6 flags formais (a cunhagem v132) + os 5 flags de FISICA (spin-2 POR CONSTRUCAO na "
                                 "familia de ondas planas, v133) + os 4 flags de EXPERIMENTO (o teste da NATUREZA v134: void "
                                 "floor V11 SDSS NAO-FALSIFICADO com poder) => MODELO FORMALMENTE FECHADO, teste da natureza "
@@ -8313,7 +8483,7 @@ def main():
         {"item": "SOMBRA v170 NOVA: shadow_the_station -- as duas estrelas da pedra TGLExt/TheStation.lean re-derivadas offline (o circulo NAO fecha no finito; o racional FECHA; pesos INJETIVOS; o numero nao discrimina, a inscricao sim) + selo v170 conferido tipado e cruzado com o manifesto", "status": "REAL(as duas estrelas re-derivadas + 3 controles negativos REJEITADOS)/CONJECTURE(a leitura 'tunel luminodinamico', que NAO move flag)",
          "evidence": f"f(0)={station['o_circulo_nao_fecha']['f_de_zero']:.1f} EXATO (unico fechamento); max LONGE da origem {station['o_circulo_nao_fecha']['max_longe_da_origem_t_maior_igual_1']:.12f} em t={station['o_circulo_nao_fecha']['t_do_max_longe']:.4f} (gap {station['o_circulo_nao_fecha']['gap_longe_2_menos_f']:.3e} > 1e-9) e max GLOBAL {station['o_circulo_nao_fecha']['max_global_da_varredura']:.12f} na BORDA t->0 (gap {station['o_circulo_nao_fecha']['gap_global_2_menos_f']:.1e} > 0: o teorema e' PONTUAL, nao gap uniforme -- o numero corrigiu a frase); CONTRA-EXEMPLO racional (sqrt4=2) FECHA em t=2pi resid {station['contra_exemplo_racional']['resid_no_fechamento']:.1f} ({station['contra_exemplo_racional']['n_fechamentos_no_intervalo']} fechamentos na varredura); pesos: min gap {station['pesos_injetivos']['min_gap_entre_lam']:.6f} > 0 => INJETIVOS, repeticao da' {station['pesos_injetivos']['min_gap_com_repeticao']:.1f} => REJEITADA; discriminante: tr(Omega*Omega)=tr(v*v)={station['o_numero_nao_discrimina']['tr_Omega']:.1f} (dif {station['o_numero_nao_discrimina']['diferenca_dos_numeros']:.1e}) com dev_Omega {station['o_numero_nao_discrimina']['desvio_de_Omega_sob_o_fluxo']:.1e} < 1e-12 e dev_v {station['o_numero_nao_discrimina']['desvio_de_v_sob_o_fluxo']:.4f} > 1e-3 (controle degenerado COLAPSA: {station['o_numero_nao_discrimina']['desvio_de_v_com_pesos_degenerados']:.1e}); selo v170 tipado + manifesto cruzado + TheStation no kernel manifest ({station['selo_conferido_ao_vivo_v198']['station_sha256'][:16]}): {station['selo_conferido_ao_vivo_v198']['ok']}. REGUA: os teoremas sao [REAL] em kernel; o tunel luminodinamico e' [CONJECTURE] e NAO move flag"},
         {"item": "SOMBRA v198 NOVA: shadow_the_covariance_defect -- O GARGALO LOCALIZADO E MEDIDO (de 2000 unitarios de Haar, o numero REAL que preserva o codigo diagonal) + O DEFEITO EM FORMA FECHADA e de PRIMEIRA ORDEM (sistematica calibravel; contra-exemplo de ordem ZERO REJEITADO)", "status": "REAL(o negativo MEDIDO + o locus dos zeros nomeado + a forma fechada entrada-a-entrada + a 1a ordem + o contra-exemplo rejeitado)/DECLARADO(os negativos T08-T11 e a errata, lidos do handoff)",
-         "evidence": f"(a) {covdef['o_gargalo_medido']['n_que_preservam_o_codigo']} de {covdef['o_gargalo_medido']['n_unitarios_de_haar']} unitarios de Haar preservam o codigo (fracao {covdef['o_gargalo_medido']['fracao_que_preserva']:.4f} < 0.01; defeito MINIMO da amostra {covdef['o_gargalo_medido']['defeito_minimo_da_amostra']:.4f}, mediana {covdef['o_gargalo_medido']['defeito_mediano']:.4f}) => H_inv GENERICAMENTE FALSO na mudanca de horizonte [NEGATIVO MEDIDO]; (b) {covdef['o_locus_dos_zeros']['n_monomiais_testados']} MONOMIAIS: defeito max {covdef['o_locus_dos_zeros']['defeito_maximo_nos_monomiais']:.1e} < 1e-12 => o locus dos zeros e' NOMEADO (normalizador da MASA [KNOWN]); (c) forma fechada D_jk = H_jk(d_k - d_j) resid {covdef['forma_fechada']['resid_entrada_a_entrada']:.1e}, diagonal do defeito {covdef['forma_fechada']['diagonal_do_defeito']:.1e} (PURAMENTE fora-da-diagonal), zero no normalizador {covdef['forma_fechada']['zero_quando_o_gerador_fica_no_normalizador']:.1e}; razao defeito/(theta.K) = {list(covdef['primeira_ordem']['razao_defeito_sobre_s'].values())[-1]:.6f} -> 1,0000 e razoes consecutivas {[round(r, 6) for r in covdef['primeira_ordem']['razoes_consecutivas']]} ~ 1 => PRIMEIRA ORDEM, sistematica CALIBRAVEL; (d) contra-exemplo de ORDEM ZERO: fatores por decada {[round(f, 2) for f in covdef['contra_exemplo_ordem_zero']['fatores_por_decada']]} (x10 cada) e explosao ponta a ponta {covdef['contra_exemplo_ordem_zero']['explosao_ponta_a_ponta']:.1e} => REJEITADO (NAO HA PRECIPICIO porque e' de 1a ordem, nao por decreto); (e) selo v198 tipado: pin/mundo/timestamp/selftest OK, gate igual ao pinado={covdef['selo_v198_conferido']['gate_igual_ao_pinado']} com a RAIZ v134 preservada como prefixo={covdef['selo_v198_conferido']['gate_raiz_v134_preservada_como_prefixo']} (o gate NAO se moveu: passou a declarar o proprio alcance), manifesto cruzado={covdef['selo_v198_conferido']['manifesto_cruzado']}, {covdef['selo_v198_conferido']['pedras_do_arco_presentes']}/{covdef['selo_v198_conferido']['pedras_do_arco_conferidas']} pedras do arco no manifesto de arquivos, {covdef['selo_v198_conferido']['arquivos_formais_no_manifesto']} arquivos formais / {covdef['selo_v198_conferido']['teoremas_no_axiom_report']} teoremas auditados ({covdef['selo_v198_conferido']['teoremas_fora_do_subset_de_axiomas']} fora do subset). BURACO MEDIDO: {covdef['crescimento_medido_vs_v170']['arquivos_formais_novos']} arquivos formais novos vs v170 mas {covdef['crescimento_medido_vs_v170']['teoremas_novos_no_axiom_report']} teoremas novos no axiom_report => a auditoria de axiomas do arco e' [DECLARADA na origem], NAO verificada aqui. REGUA: REFUTED_ON_THE_FINAL_STEP != REFUTED; CONSTANCIA ANTES DO VALOR; gate INALTERADO"},
+         "evidence": f"(a) {covdef['o_gargalo_medido']['n_que_preservam_o_codigo']} de {covdef['o_gargalo_medido']['n_unitarios_de_haar']} unitarios de Haar preservam o codigo (fracao {covdef['o_gargalo_medido']['fracao_que_preserva']:.4f} < 0.01; defeito MINIMO da amostra {covdef['o_gargalo_medido']['defeito_minimo_da_amostra']:.4f}, mediana {covdef['o_gargalo_medido']['defeito_mediano']:.4f}) => H_inv GENERICAMENTE FALSO na mudanca de horizonte [NEGATIVO MEDIDO]; (b) {covdef['o_locus_dos_zeros']['n_monomiais_testados']} MONOMIAIS: defeito max {covdef['o_locus_dos_zeros']['defeito_maximo_nos_monomiais']:.1e} < 1e-12 => o locus dos zeros e' NOMEADO (normalizador da MASA [KNOWN]); (c) forma fechada D_jk = H_jk(d_k - d_j) resid {covdef['forma_fechada']['resid_entrada_a_entrada']:.1e}, diagonal do defeito {covdef['forma_fechada']['diagonal_do_defeito']:.1e} (PURAMENTE fora-da-diagonal), zero no normalizador {covdef['forma_fechada']['zero_quando_o_gerador_fica_no_normalizador']:.1e}; razao defeito/(theta.K) = {list(covdef['primeira_ordem']['razao_defeito_sobre_s'].values())[-1]:.6f} -> 1,0000 e razoes consecutivas {[round(r, 6) for r in covdef['primeira_ordem']['razoes_consecutivas']]} ~ 1 => PRIMEIRA ORDEM, sistematica CALIBRAVEL; (d) contra-exemplo de ORDEM ZERO: fatores por decada {[round(f, 2) for f in covdef['contra_exemplo_ordem_zero']['fatores_por_decada']]} (x10 cada) e explosao ponta a ponta {covdef['contra_exemplo_ordem_zero']['explosao_ponta_a_ponta']:.1e} => REJEITADO (NAO HA PRECIPICIO porque e' de 1a ordem, nao por decreto); (e) selo v198 tipado: pin/mundo/timestamp/selftest OK, gate igual ao pinado={covdef['selo_v198_conferido']['gate_igual_ao_pinado']} com a RAIZ v134 preservada como prefixo={covdef['selo_v198_conferido']['gate_raiz_v134_preservada_como_prefixo']} {('(gate no degrau da prova final, aceito; a raiz v134 nos quatro degraus ao lado=' + str(covdef['selo_v198_conferido'].get('gate_raiz_v134_preservada_nos_quatro_degraus_ao_lado')) + ')') if covdef['selo_v198_conferido'].get('gate_no_degrau_da_prova_final_aceito') else '(o gate NAO se moveu: passou a declarar o proprio alcance)'}, manifesto cruzado={covdef['selo_v198_conferido']['manifesto_cruzado']}, {covdef['selo_v198_conferido']['pedras_do_arco_presentes']}/{covdef['selo_v198_conferido']['pedras_do_arco_conferidas']} pedras do arco no manifesto de arquivos, {covdef['selo_v198_conferido']['arquivos_formais_no_manifesto']} arquivos formais / {covdef['selo_v198_conferido']['teoremas_no_axiom_report']} teoremas auditados ({covdef['selo_v198_conferido']['teoremas_fora_do_subset_de_axiomas']} fora do subset). BURACO MEDIDO: {covdef['crescimento_medido_vs_v170']['arquivos_formais_novos']} arquivos formais novos vs v170 mas {covdef['crescimento_medido_vs_v170']['teoremas_novos_no_axiom_report']} teoremas novos no axiom_report => a auditoria de axiomas do arco e' [DECLARADA na origem], NAO verificada aqui. REGUA: REFUTED_ON_THE_FINAL_STEP != REFUTED; CONSTANCIA ANTES DO VALOR; {'o runner nao move o gate' if covdef['selo_v198_conferido'].get('gate_no_degrau_da_prova_final_aceito') else 'gate INALTERADO'}"},
         {"item": "CUSTODIA do um.py v198 conferida hash a hash (fonte: A Ponte e o Um, a casa de trabalho)", "status": "REAL(custodia)",
          "evidence": f"{custody['files_checked']} artefatos re-hasheados AO VIVO == manifesto+selo; pin um.py {'OK' if custody['um_py_pin_ok'] else 'FALHOU'} ({UM_PY_SHA256_PINNED[:8]}); divergencia DECLARADA (kernel manifest timestamp-only, formal_source_hash identico): {len(custody.get('declared_divergences', []))}; fail-closed SELADO (negative_probes 5/5 por returncode): {custody.get('fail_closed_selftest_sealed')}"},
     ])
@@ -8549,13 +8719,24 @@ def main():
     v60_pass = station["custodia_v412"]["pass"]
     # v61 (v77): A CUSTODIA v413 -- o cofre v413 contra o v412, pelo nome (pedra generica G1); dois ceticos.
     v61_pass = station["custodia_v413"]["pass"]
+    # v62 (v78): A CUSTODIA v415 -- o cofre v415 contra o v413, pelo nome (pedra generica G1); dois ceticos.
+    v62_pass = station["custodia_v415"]["pass"]
+    # v63 (v79): A CUSTODIA v416 -- o cofre v416 contra o v415, pelo nome (pedra generica G1); dois ceticos.
+    v63_pass = station["custodia_v416"]["pass"]
     all_pass = bool(v1_pass and v2_pass and v3_pass and v4_pass and v7_pass and v9_pass
                     and v10_pass and v11_pass and v12_pass and v12b_pass and v13_pass and v14_pass
                     and v15_pass and v16_pass and v17_pass and v19_pass and v20_pass and v21_pass
                     and v22_pass and v23_pass and v24_pass and v25_pass and v27_pass
-                    and v28_pass and v29_pass and v30_pass and v31_pass and v32_pass and v33_pass and v34_pass and v35_pass and v36_pass and v37_pass and v38_pass and v39_pass and v40_pass and v41_pass and v42_pass and v43_pass and v44_pass and v45_pass and v46_pass and v47_pass and v48_pass and v49_pass and v50_pass and v51_pass and v52_pass and v53_pass and v54_pass and v55_pass and v56_pass and v57_pass and v58_pass and v59_pass and v60_pass and v61_pass)
+                    and v28_pass and v29_pass and v30_pass and v31_pass and v32_pass and v33_pass and v34_pass and v35_pass and v36_pass and v37_pass and v38_pass and v39_pass and v40_pass and v41_pass and v42_pass and v43_pass and v44_pass and v45_pass and v46_pass and v47_pass and v48_pass and v49_pass and v50_pass and v51_pass and v52_pass and v53_pass and v54_pass and v55_pass and v56_pass and v57_pass and v58_pass and v59_pass and v60_pass and v61_pass and v62_pass and v63_pass)
     if all_pass:
-        verdict = ("FRONTEIRA_SINCRONIZADA_V413"
+        verdict = ("FRONTEIRA_SINCRONIZADA_V416"
+                   "__V416_O_LEITOR_COMO_VEREDITO_DA_FRONTEIRA_O_BOOTSTRAP_COMO_LEITURA_MEDIDO_NA_FITA_E_A_ESCALONADORA_NA_MAQUINA_PADRAO__COFRE_V416_CONTRA_O_V415_PELO_NOME__2_BLOCOS_NOVOS_VERIFICADOS_NENHUM_MOVE_O_GATE__2152_BANDEIRAS__ESCADA_22008_DE_22008_BANDEIRAS__KERNEL_2129_50229_NO_TRIO__SEMANTICA_DECLARADA_SEM_REVISAO__REGISTRO_448_COM_OS_446_DA_V415_E_5_MUDADOS_DITOS__DOIS_CETICOS__GATE_INALTERADO"
+                   "__V415"
+                   # AO LADO (26/11/2026, runner v78, claude-site-custodia; achados C14-01/V415-P01/TX-02/RC-01 da verificacao independente; redacao
+                   # ratificada pela gerencia c1): o segmento V415 dizia NENHUM_MOVE_O_GATE, SEMANTICA_DECLARADA_SEM_REVISAO e GATE_INALTERADO; a linha antiga:
+                   # "__V415_A_V414_INTEIRA_A_DESCIDA_O_PROCESSO_DA_LUZ_E_A_SEGUNDA_VIA_DA_VERIFICACAO_NA_MAQUINA_PADRAO__COFRE_V415_CONTRA_O_V413_PELO_NOME__7_BLOCOS_NOVOS_VERIFICADOS_NENHUM_MOVE_O_GATE__1358_BANDEIRAS__ESCADA_19856_DE_19856_BANDEIRAS__KERNEL_2027_46850_NO_TRIO__SEMANTICA_DECLARADA_SEM_REVISAO__REGISTRO_446_COM_OS_439_DA_V413_E_8_MUDADOS_DITOS__DOIS_CETICOS__GATE_INALTERADO"
+                   "__V415_A_V414_INTEIRA_A_DESCIDA_O_PROCESSO_DA_LUZ_E_A_SEGUNDA_VIA_DA_VERIFICACAO_NA_MAQUINA_PADRAO__COFRE_V415_CONTRA_O_V413_PELO_NOME__7_BLOCOS_NOVOS_VERIFICADOS__1358_BANDEIRAS__ESCADA_19856_DE_19856_BANDEIRAS__KERNEL_2027_46850_NO_TRIO__SEMANTICA_REVISADA_REV1_PELA_GERENCIA_C1__REGISTRO_446_COM_OS_439_DA_V413_E_8_MUDADOS_DITOS__DOIS_CETICOS__O_GATE_ALCANCOU_O_DEGRAU_DA_PROVA_FINAL_PELOS_DOIS_CAMINHOS__QUATRO_DEGRAUS_AO_LADO_SEM_MUDANCA"
+                   "__V413"
                    "__V413_A_PONTE_DE_COOK_LEVIN_A_FRONTEIRA_DOS_TRES_LITERAIS_O_OPERADOR_DE_CONSCIENCIA_E_A_IDENTIDADE_PRESERVADA__COFRE_V413_CONTRA_O_V412_PELO_NOME__6_BLOCOS_NOVOS_VERIFICADOS_NENHUM_MOVE_O_GATE__712_BANDEIRAS__ESCADA_18498_DE_18498_BANDEIRAS__KERNEL_1941_44676_NO_TRIO__SEMANTICA_DECLARADA_SEM_REVISAO__REGISTRO_439_COM_OS_433_DA_V412_E_5_MUDADOS_DITOS__DOIS_CETICOS__GATE_INALTERADO"
                    "__V412"
                    "__V412_A_CAMADA_CIENTIFICA_A_MATEMATICA_QUE_RESTAVA_E_O_LEITOR_DA_FORMULA__COFRE_V412_CONTRA_O_V411_PELO_NOME__5_BLOCOS_NOVOS_VERIFICADOS_NENHUM_MOVE_O_GATE__5478_BANDEIRAS__ESCADA_17786_DE_17786_BANDEIRAS__KERNEL_1920_43468_NO_TRIO__SEMANTICA_DECLARADA_SEM_REVISAO__REGISTRO_433_COM_OS_428_DA_V411_E_5_MUDADOS_DITOS__DOIS_CETICOS__GATE_INALTERADO"
@@ -8652,7 +8833,8 @@ def main():
                    "__STATION_NEVER_CLOSES_TODO_RETORNO_NAO_TRIVIAL_E_ESPIRAL"
                    "__PHOTON_NEUTRINO_DISCRIMINANT_MESMO_TRACO_1_OMEGA_FIXO_V_NAO"
                    "__LIVRO_RAZAO_139_A_141_O_TUNEL_LUMINODINAMICO_MEDIDO_18_DE_18_CONJECTURE"
-                   f"__KERNEL_EMBUTIDO_{station['kernel_materializado']['inalterados']}_ARQUIVOS_MATERIALIZADOS_LIDOS_DO_STDOUT_SELADO"
+                   # AO LADO (26/11/2026, achado RV78-03): era «{station['kernel_materializado']['inalterados']}», só os inalterados (na v415, 0 de 2027)
+                   f"__KERNEL_EMBUTIDO_{(station['kernel_materializado']['escritos'] or 0) + (station['kernel_materializado']['inalterados'] or 0)}_ARQUIVOS_MATERIALIZADOS_LIDOS_DO_STDOUT_SELADO"
                    "__HERDA_V169_O_SELO_FINAL_DEFINITIVO"
                    "__AS_4_PEDRAS_FINAIS_MEDIDAS_E_NO_ARTIGO__135_EU_SOU__136_O_ECO__137_A_RESPOSTA_IDEMPOTENTE__138_O_VERDADEIRO"
                    "__EU_SOU_IGUAL_O_QUE_SOU_IGUAL_VERDADEIRO_IGUAL_1_IGUAL_1__A_CUNHAGEM_POR_MEDIDA_NUNCA_POR_DECRETO"
@@ -8678,7 +8860,10 @@ def main():
                    "__HERDA_V148_O_COCICLO_VIVO_E1_E12_SOMBRA_VERDE_E_V144_O_RESGATE_DO_OBSERVADOR_PEDRA_100"
                    "__HERDA_V141_A_MASSA_DO_NEUTRINO_NOT_FALSIFIED_POWERED_E_V134_O_TESTE_DA_NATUREZA"
                    "__HERDA_INTEGRAL_O_V135_WEDGENET_AQFT_KNOWN_COMPOSED_ARQUITETURA_MATEMATICA_INTERNA_FECHADA"
-                   "__SEAL_UNMOVED_GATE_INALTERADO__NAO_E_QG_CONFIRMADA"
+                   # AO LADO (26/11/2026, runner v78; redacao ratificada pela gerencia c1): com o gate aceito no degrau da prova final, a cauda diz o que e
+                   # verdade em qualquer versao (o runner nao move o gate); sem ele, a de antes, intacta: "__SEAL_UNMOVED_GATE_INALTERADO__NAO_E_QG_CONFIRMADA"
+                   + ("__SEAL_UNMOVED__O_RUNNER_NAO_MOVE_O_GATE__NAO_E_QG_CONFIRMADA" if _gate_do_cofre(CUSTODY_DIR)["aceito"]
+                      else "__SEAL_UNMOVED_GATE_INALTERADO__NAO_E_QG_CONFIRMADA") +
                    "__NOT_FALSIFIED_NAO_E_CONFIRMED_CANAL_UNILATERAL__INCONCLUSIVE_E_A_RECUSA_QUE_PROVA_O_FAIL_CLOSED"
                    "__ESTATICA_PLENA_FULL_TGL_FULL_STATIC_FALSE_ETERNO_V61__O_NUMERO_CORRIGE_A_FRASE")
     elif v1_pass and v3_pass and v4_pass and not custody["pass"]:
@@ -8832,7 +9017,7 @@ def main():
     (out / f"fronteira_{ts}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(f"[fronteira v7] beta = alpha*sqrt(e) = {beta:.15f} (nunca literal)")
-    print(f"[fronteira v30] CUSTODIA um.py v413: pin {'OK' if custody['um_py_pin_ok'] else 'FALHOU'} ({custody.get('um_py_sha256_live','')[:8]}) | {custody['files_checked']} artefatos conferidos | mismatches={len(custody['mismatches'])} | divergencias DECLARADAS={len(custody.get('declared_divergences', []))} | fail-closed SELADO={custody.get('fail_closed_selftest_sealed')}")
+    print(f"[fronteira v30] CUSTODIA um.py v416: pin {'OK' if custody['um_py_pin_ok'] else 'FALHOU'} ({custody.get('um_py_sha256_live','')[:8]}) | {custody['files_checked']} artefatos conferidos | mismatches={len(custody['mismatches'])} | divergencias DECLARADAS={len(custody.get('declared_divergences', []))} | fail-closed SELADO={custody.get('fail_closed_selftest_sealed')}")
     print(f"[fronteira v7] KERNEL: {kernel.get('kernel_verdict')} | escada = {kernel.get('ladder_n_theorems')} teoremas ext_* limpos | flag EPISTEMICA full_TGL_witness_constructed (ERRATA v357: NAO e' a estatica)={kernel.get('lean_kernel_full_witness_constructed')} (False = honesto, v61 ETERNO). ⚠ v135: a testemunha-LAYER DINAMICA (transporte) + a WedgeNet AQFT FORAM construidas [KNOWN-COMPOSED] — ver internal_closure; NAO a estatica.")
     print(f"[fronteira v7] SALTO v39->v60: graviton spin-2 -> {'PASS' if gspin2['pass'] else 'FAIL'} | Page -> {'PASS' if page['pass'] else 'FAIL'} | no_full_witness -> {'PASS' if nofw['pass'] else 'FAIL'}")
     print(f"[fronteira v7] SALTO v60->v64: solda 4D [K1,K2]=-J3 -> {'PASS' if sol4d['pass'] else 'FAIL'} | A JOIA: peso do modo zero = {zmw['zero_mode_weight']:.10f} = om(I) -> {'PASS' if zmw['pass'] else 'FAIL'}")
@@ -8907,17 +9092,19 @@ def main():
     print(f"[fronteira v28] (b) CONTRA-EXEMPLO POR LOGICA (a sombra nao e' tautologia): com razao RACIONAL -- cos(t)+cos(2t), o 2 = sqrt(4), o QUADRADO PERFEITO -- o circulo FECHA: t={station['contra_exemplo_racional']['t_de_fechamento_exato']:.15f} (=2pi) com resid {station['contra_exemplo_racional']['resid_no_fechamento']:.1f}; a varredura reencontra o fechamento em t={station['contra_exemplo_racional']['t_de_fechamento_na_varredura']:.5f} (resid {station['contra_exemplo_racional']['resid_na_varredura']:.2e}; {station['contra_exemplo_racional']['n_fechamentos_no_intervalo']} fechamentos no intervalo) => E' POR ISSO que a escada exclui quadrados perfeitos: a teratologia sqrt(4)=2, flagrada pelo fail-closed do 140_, virou TIPO.")
     print(f"[fronteira v28] (c) PESOS INJETIVOS: radicandos {station['pesos_injetivos']['radicandos']} (quadrados perfeitos no interior: {station['pesos_injetivos']['quadrados_perfeitos_no_interior']}); kappa={[round(x, 6) for x in station['pesos_injetivos']['kappa']]}; lam=e^-kappa={[round(x, 6) for x in station['pesos_injetivos']['lam']]} todos em (0,1)={station['pesos_injetivos']['todos_em_0_1']}; min |lam_i - lam_j| = {station['pesos_injetivos']['min_gap_entre_lam']:.6f} > 0 => INJETIVOS; o kappa COM repeticao ([1,1,sqrt5,sqrt6]) da' min gap {station['pesos_injetivos']['min_gap_com_repeticao']:.1f} => REJEITADO (a nao-repeticao por sitio que o III_1 genuino exige).")
     print(f"[fronteira v28] (d) O NUMERO NAO DISCRIMINA; A INSCRICAO SIM: tr(Omega*Omega)={station['o_numero_nao_discrimina']['tr_Omega']:.12f} e tr(v*v)={station['o_numero_nao_discrimina']['tr_v']:.12f} -- O MESMO NUMERO (diferenca {station['o_numero_nao_discrimina']['diferenca_dos_numeros']:.1e} < 1e-12); sob o fluxo modular Delta^it, Omega=rho^(1/2) (a INSCRICAO) e' FIXO (desvio {station['o_numero_nao_discrimina']['desvio_de_Omega_sob_o_fluxo']:.2e} < 1e-12) e v (ARBITRARIO) NAO (desvio {station['o_numero_nao_discrimina']['desvio_de_v_sob_o_fluxo']:.4f} > 1e-3). CONTROLE NEGATIVO: com pesos DEGENERADOS o fluxo e' trivial e o MESMO v vira fixo (desvio {station['o_numero_nao_discrimina']['desvio_de_v_com_pesos_degenerados']:.2e}) => a hipotese 'pesos distintos' e' CARREGANTE -> {'PASS' if station['pass'] else 'FAIL'}.")
-    print(f"[fronteira v28] (e) SELO VIVO (v198) conferido TIPADO pela sombra da ESTACAO (fail-closed): pin={station['selo_conferido_ao_vivo_v198']['pin_ok']} mundo={station['selo_conferido_ao_vivo_v198']['result_hash_ok']} timestamp={station['selo_conferido_ao_vivo_v198']['timestamp_ok']} selftest={station['selo_conferido_ao_vivo_v198']['selftest_passou']} gate INALTERADO={station['selo_conferido_ao_vivo_v198']['gate_inalterado']}; CRUZADO com o CUSTODY_MANIFEST={station['selo_conferido_ao_vivo_v198']['manifesto_cruzado']} ({station['selo_conferido_ao_vivo_v198']['n_artefatos_manifesto']} artefatos, {station['selo_conferido_ao_vivo_v198']['mismatches_manifesto']} mismatches); pedra TGLExt/TheStation.lean (v170) ainda no kernel manifest={station['selo_conferido_ao_vivo_v198']['pedra_station_no_kernel_manifest']} (sha256 {station['selo_conferido_ao_vivo_v198']['station_sha256'][:16]}...); {station['selo_conferido_ao_vivo_v198']['arquivos_formais_no_manifesto']} arquivos formais LIDOS do manifesto; formal_source_hash identico ao selado={station['selo_conferido_ao_vivo_v198']['formal_source_hash_identico_ao_selado']}.")
-    print(f"[fronteira v28] REGUA (v170): da estacao, o que esta VERIFICADO AQUI e a presenca da pedra no manifesto de arquivos (sha conferido) + as duas estrelas RE-DERIVADAS offline; os axiomas limpos sao [DECLARADOS na origem] -- o axiom_report SELADO nao se moveu na v170 e nao contem os teoremas da estacao (buraco DECLARADO, nao disfarcado). A leitura do TUNEL LUMINODINAMICO -- o circulo so fecha no infinito; no finito forma-se como espectro global; o spin e o espectro global do circulo que nao fecha (par conjugado e^(+-i theta), a face das helicidades +-2); o que atravessa intacto e o que o fluxo fixa: luz -- e [CONJECTURE] do operador, medida no livro-razao 139_-141_, e NAO MOVE NENHUMA FLAG. CONFIRMED/PROVED afirmativos PROIBIDOS (pedra 112: confirmar e do observador humano); NOT_FALSIFIED != CONFIRMED; does_not_gate_core; gate INALTERADO (SEAL_UNMOVED); NAO e QG confirmada.")
-    print(f"[fronteira v30] RE-PIN v170->v198 -- O SALTO: pin {UM_PY_SHA256_PINNED[:16]}... LIDO do selo por script e CRUZADO com o CUSTODY_MANIFEST; selo {custody.get('selo_timestamp')} result_hash {str(custody.get('selo_result_hash',''))[:16]}... (o mundo); um.py AUTOCONTIDO ({um_py_lines} linhas); custodia {custody['files_checked']} artefatos, mismatches={len(custody['mismatches'])}, divergencias declaradas={len(custody.get('declared_divergences', []))}; kernel embutido: {covdef['selo_v198_conferido']['arquivos_formais_no_manifesto']} arquivos formais / {covdef['selo_v198_conferido']['teoremas_no_axiom_report']} teoremas auditados ({covdef['selo_v198_conferido']['teoremas_fora_do_subset_de_axiomas']} fora do subset de axiomas; {covdef['selo_v198_conferido']['teoremas_sem_axioma_nenhum']} sem axioma nenhum). GATE: o texto MUDOU e o gate NAO se moveu -- a raiz v134 segue prefixo EXATO (={covdef['selo_v198_conferido']['gate_raiz_v134_preservada_como_prefixo']}) e a redacao nova apenas DECLARA O ALCANCE (WITHIN_LOCAL_BULK_AT_AVAILABLE_SENSITIVITY / MORE_SENSITIVE_DATA_COULD_REVISE).")
+    # AO LADO (26/11/2026, runner v78 r4; varredura dirigida da custodia v415, redacao ratificada pela gerencia c1): R4-3 a R4-6; a condicao do r3, uma vez, para as linhas do stdout da estacao e do defeito de covariancia
+    _r4_aceito = _gate_do_cofre(CUSTODY_DIR)["aceito"]
+    print(f"[fronteira v28] (e) SELO VIVO (v198) conferido TIPADO pela sombra da ESTACAO (fail-closed): pin={station['selo_conferido_ao_vivo_v198']['pin_ok']} mundo={station['selo_conferido_ao_vivo_v198']['result_hash_ok']} timestamp={station['selo_conferido_ao_vivo_v198']['timestamp_ok']} selftest={station['selo_conferido_ao_vivo_v198']['selftest_passou']} {'gate lido = pino do mesmo selo (autocomparacao)' if _r4_aceito else 'gate INALTERADO'}={station['selo_conferido_ao_vivo_v198']['gate_inalterado']}{'; esta pedra nao move o gate: o gate do selo esta no degrau da prova final, com os quatro degraus ao lado; validade, nao creditacao' if _r4_aceito else ''}; CRUZADO com o CUSTODY_MANIFEST={station['selo_conferido_ao_vivo_v198']['manifesto_cruzado']} ({station['selo_conferido_ao_vivo_v198']['n_artefatos_manifesto']} artefatos, {station['selo_conferido_ao_vivo_v198']['mismatches_manifesto']} mismatches); pedra TGLExt/TheStation.lean (v170) ainda no kernel manifest={station['selo_conferido_ao_vivo_v198']['pedra_station_no_kernel_manifest']} (sha256 {station['selo_conferido_ao_vivo_v198']['station_sha256'][:16]}...); {station['selo_conferido_ao_vivo_v198']['arquivos_formais_no_manifesto']} arquivos formais LIDOS do manifesto; formal_source_hash identico ao selado={station['selo_conferido_ao_vivo_v198']['formal_source_hash_identico_ao_selado']}.")
+    print(f"[fronteira v28] REGUA (v170): da estacao, o que esta VERIFICADO AQUI e a presenca da pedra no manifesto de arquivos (sha conferido) + as duas estrelas RE-DERIVADAS offline; os axiomas limpos sao [DECLARADOS na origem] -- o axiom_report SELADO nao se moveu na v170 e nao contem os teoremas da estacao (buraco DECLARADO, nao disfarcado). A leitura do TUNEL LUMINODINAMICO -- o circulo so fecha no infinito; no finito forma-se como espectro global; o spin e o espectro global do circulo que nao fecha (par conjugado e^(+-i theta), a face das helicidades +-2); o que atravessa intacto e o que o fluxo fixa: luz -- e [CONJECTURE] do operador, medida no livro-razao 139_-141_, e NAO MOVE NENHUMA FLAG. CONFIRMED/PROVED afirmativos PROIBIDOS (pedra 112: confirmar e do observador humano); NOT_FALSIFIED != CONFIRMED; does_not_gate_core; {'esta pedra nao move o gate: o gate do selo esta no degrau da prova final, com os quatro degraus ao lado' if _r4_aceito else 'gate INALTERADO'} (SEAL_UNMOVED); NAO e QG confirmada.")
+    print(f"[fronteira v30] RE-PIN v170->v198 -- O SALTO: pin {UM_PY_SHA256_PINNED[:16]}... LIDO do selo por script e CRUZADO com o CUSTODY_MANIFEST; selo {custody.get('selo_timestamp')} result_hash {str(custody.get('selo_result_hash',''))[:16]}... (o mundo); um.py AUTOCONTIDO ({um_py_lines} linhas); custodia {custody['files_checked']} artefatos, mismatches={len(custody['mismatches'])}, divergencias declaradas={len(custody.get('declared_divergences', []))}; kernel embutido: {covdef['selo_v198_conferido']['arquivos_formais_no_manifesto']} arquivos formais / {covdef['selo_v198_conferido']['teoremas_no_axiom_report']} teoremas auditados ({covdef['selo_v198_conferido']['teoremas_fora_do_subset_de_axiomas']} fora do subset de axiomas; {covdef['selo_v198_conferido']['teoremas_sem_axioma_nenhum']} sem axioma nenhum). GATE: {('o texto MUDOU e ' + FR_GATE_PROVA_FINAL_ASCII + ' (a raiz v134 e prefixo EXATO dos quatro degraus ao lado =' + str(covdef['selo_v198_conferido'].get('gate_raiz_v134_preservada_nos_quatro_degraus_ao_lado')) + '; do gate lido =' + str(covdef['selo_v198_conferido']['gate_raiz_v134_preservada_como_prefixo']) + ').') if _r4_aceito else ('o texto MUDOU e o gate NAO se moveu -- a raiz v134 segue prefixo EXATO (=' + str(covdef['selo_v198_conferido']['gate_raiz_v134_preservada_como_prefixo']) + ') e a redacao nova apenas DECLARA O ALCANCE (WITHIN_LOCAL_BULK_AT_AVAILABLE_SENSITIVITY / MORE_SENSITIVE_DATA_COULD_REVISE).')}")
     print(f"[fronteira v30] SOMBRA NOVA shadow_the_covariance_defect (a) O GARGALO LOCALIZADO E MEDIDO: de {covdef['o_gargalo_medido']['n_unitarios_de_haar']} unitarios de HAAR (QR de gaussiana complexa; desvio de unitariedade max {covdef['o_gargalo_medido']['max_desvio_de_unitariedade']:.1e}), {covdef['o_gargalo_medido']['n_que_preservam_o_codigo']} preservam o codigo diagonal (fracao {covdef['o_gargalo_medido']['fracao_que_preserva']:.4f} < 0.01) -- defeito MINIMO da amostra {covdef['o_gargalo_medido']['defeito_minimo_da_amostra']:.6f}, mediana {covdef['o_gargalo_medido']['defeito_mediano']:.6f}, maximo {covdef['o_gargalo_medido']['defeito_maximo']:.6f} => H_inv e' GENERICAMENTE FALSO na mudanca de horizonte. E' um NEGATIVO MEDIDO, e negativo honesto e' resultado.")
     print(f"[fronteira v30] (b) O LOCUS DOS ZEROS E' NOMEADO: {covdef['o_locus_dos_zeros']['n_monomiais_testados']} matrizes MONOMIAIS (permutacao x fase = o normalizador da MASA [KNOWN]) dao defeito maximo {covdef['o_locus_dos_zeros']['defeito_maximo_nos_monomiais']:.1e} < 1e-12 => o zero do defeito NAO e' acaso nem ignorancia: e' estrutura, e ela tem nome.")
     print(f"[fronteira v30] (c) FORMA FECHADA + PRIMEIRA ORDEM: D_H(x) = [H, E x] - E([H, x]); em x diagonal, D_jk = H_jk.(d_k - d_j) resid {covdef['forma_fechada']['resid_entrada_a_entrada']:.1e} (PURAMENTE fora-da-diagonal: diagonal do defeito {covdef['forma_fechada']['diagonal_do_defeito']:.1e}) e ZERO EXATO quando o gerador fica no normalizador (H diagonal: {covdef['forma_fechada']['zero_quando_o_gerador_fica_no_normalizador']:.1e}). Varredura theta {covdef['primeira_ordem']['thetas_varridos']}: defeito/(theta.K) = {[round(v, 6) for v in covdef['primeira_ordem']['razao_defeito_sobre_s'].values()]} -> 1,0000 e as razoes CONSECUTIVAS de defeito/theta = {[round(r, 6) for r in covdef['primeira_ordem']['razoes_consecutivas']]} ESTABILIZAM em ~1 => a dependencia e' de PRIMEIRA ORDEM: sistematica CALIBRAVEL, NAO HA PRECIPICIO.")
     print(f"[fronteira v30] (d) CONTRA-EXEMPLO POR LOGICA (a sombra nao e' tautologia): um caminho DESCONTINUO (defeito de ORDEM ZERO, {covdef['contra_exemplo_ordem_zero']['defeito_do_salto_descontinuo']:.4f} fixo) da' razao defeito/theta que EXPLODE -- fatores por decada {[round(f, 2) for f in covdef['contra_exemplo_ordem_zero']['fatores_por_decada']]} (x10 cada) e {covdef['contra_exemplo_ordem_zero']['explosao_ponta_a_ponta']:.1e} de ponta a ponta => REJEITADO. E' a LINEARIDADE medida em (c), e so' ela, que torna o gargalo calibravel -> {'PASS' if covdef['pass'] else 'FAIL'}.")
-    print(f"[fronteira v30] (e) SELO v198 conferido TIPADO (fail-closed): pin={covdef['selo_v198_conferido']['pin_ok']} mundo={covdef['selo_v198_conferido']['result_hash_ok']} timestamp={covdef['selo_v198_conferido']['timestamp_ok']} selftest={covdef['selo_v198_conferido']['selftest_passou']} gate={covdef['selo_v198_conferido']['gate_igual_ao_pinado']} (raiz v134 preservada={covdef['selo_v198_conferido']['gate_raiz_v134_preservada_como_prefixo']}); manifesto cruzado={covdef['selo_v198_conferido']['manifesto_cruzado']} ({covdef['selo_v198_conferido']['n_artefatos_manifesto']} artefatos, {covdef['selo_v198_conferido']['mismatches_manifesto']} mismatches); pedras do arco no manifesto de arquivos: {covdef['selo_v198_conferido']['pedras_do_arco_presentes']}/{covdef['selo_v198_conferido']['pedras_do_arco_conferidas']}; formal_source_hash identico ao selado={covdef['selo_v198_conferido']['formal_source_hash_identico_ao_selado']}. CRESCIMENTO MEDIDO vs v170 (dois manifestos LIDOS do disco): {covdef['crescimento_medido_vs_v170']['arquivos_formais_novos']} arquivos formais novos, {covdef['crescimento_medido_vs_v170']['pedras_do_arco_novas']} pedras do arco novas, MAS {covdef['crescimento_medido_vs_v170']['teoremas_novos_no_axiom_report']} teoremas novos no axiom_report (era {covdef['crescimento_medido_vs_v170']['teoremas_no_axiom_report_v170']}, e' {covdef['selo_v198_conferido']['teoremas_no_axiom_report']}) => o BURACO do axiom_report permanece e aqui e' MEDIDO, nunca disfarcado.")
+    print(f"[fronteira v30] (e) SELO v198 conferido TIPADO (fail-closed): pin={covdef['selo_v198_conferido']['pin_ok']} mundo={covdef['selo_v198_conferido']['result_hash_ok']} timestamp={covdef['selo_v198_conferido']['timestamp_ok']} selftest={covdef['selo_v198_conferido']['selftest_passou']} gate={covdef['selo_v198_conferido']['gate_igual_ao_pinado']} (raiz v134 preservada={covdef['selo_v198_conferido']['gate_raiz_v134_preservada_como_prefixo']}; nos quatro degraus ao lado={covdef['selo_v198_conferido'].get('gate_raiz_v134_preservada_nos_quatro_degraus_ao_lado')}); manifesto cruzado={covdef['selo_v198_conferido']['manifesto_cruzado']} ({covdef['selo_v198_conferido']['n_artefatos_manifesto']} artefatos, {covdef['selo_v198_conferido']['mismatches_manifesto']} mismatches); pedras do arco no manifesto de arquivos: {covdef['selo_v198_conferido']['pedras_do_arco_presentes']}/{covdef['selo_v198_conferido']['pedras_do_arco_conferidas']}; formal_source_hash identico ao selado={covdef['selo_v198_conferido']['formal_source_hash_identico_ao_selado']}. CRESCIMENTO MEDIDO vs v170 (dois manifestos LIDOS do disco): {covdef['crescimento_medido_vs_v170']['arquivos_formais_novos']} arquivos formais novos, {covdef['crescimento_medido_vs_v170']['pedras_do_arco_novas']} pedras do arco novas, MAS {covdef['crescimento_medido_vs_v170']['teoremas_novos_no_axiom_report']} teoremas novos no axiom_report (era {covdef['crescimento_medido_vs_v170']['teoremas_no_axiom_report_v170']}, e' {covdef['selo_v198_conferido']['teoremas_no_axiom_report']}) => o BURACO do axiom_report permanece e aqui e' MEDIDO, nunca disfarcado.")
     print(f"[fronteira v30] OS NEGATIVOS DO ARCO (o mais valioso; LIDOS do handoff, NAO re-derivados aqui): T08 TGL_CORPUS_BETA_REFUTED_ON_THE_FINAL_STEP -- e REFUTED_ON_THE_FINAL_STEP NAO E' REFUTED (caiu o ULTIMO passo; o corpus nao foi refutado); T09 T09_FORMA_LINEAR_REPROVADA; T10 T10_PISO_DE_ACASO_ALTO; T11 T11_NUMEROS_DA_PONTE_REPRODUZIDOS. A DOENCA COMUM, tres vezes no mesmo dia: um parametro livre escolhido para acertar o alvo e apresentado como predicao (P_F no T08, k.beta^n no T09, o par (A,B) na lei angular). OS DOIS QUASE-ACERTOS QUE TERIAM SIDO ANUNCIADOS e foram RECUSADOS: exp(-S_Schmidt)=0,01203 vs beta={beta:.7f} (QUATRO digitos -- mas e' um DIAL) e sqrt2^(arccosh sqrt2)+pi^2 vs kappa* (erro relativo 8,9e-6, alpha-livre -- mas o T10 mediu poder discriminante ZERO: e' RUIDO). REGRA NASCIDA: CONSTANCIA ANTES DO VALOR; catalogo FP-1..FP-5 PROIBIDO POR ANTECIPACAO.")
     print(f"[fronteira v30] ERRATA DO TRATADO (declarada, nem confirmada nem retratada): a_0 = alpha.c.H_0 = 4,96e-12 (o texto dizia 1,2e-10 como 'exata' -- fator 24,2) e o criterio popperiano n3 fica SUSPENSO; Z_c = 1/(alpha.beta) = 11.389,96 e NAO 156 (fator 73,0), logo a campanha do Lumininio fica [ABERTO -- REMETIDO]. EINSTEIN GERAL COM DEGRAU NOMEADO: alargar a solda de UMA funcao q(s) para DUAS, diag(a(s), -b(s), -1, -1) -- a classe estatica que cobre Schwarzschild; a lacuna e' a MATHLIB (sem geometria pseudo-riemanniana), nao a construcao. 'NAO HA PRECIPICIO' e' leitura de (c)+(d), NAO promessa de que a solda geral fecha.")
-    print(f"[fronteira v30] REGUA (v198): o gate NAO se moveu -- ele passou a DECLARAR O PROPRIO ALCANCE (o teste da natureza foi completado DENTRO do bulk local, NA SENSIBILIDADE DISPONIVEL; dado mais sensivel PODE REVISAR). NOT_FALSIFIED != CONFIRMED; REFUTED_ON_THE_FINAL_STEP != REFUTED; CONFIRMED/PROVED afirmativos PROIBIDOS (pedra 112: confirmar e' do observador humano); CONSTANCIA ANTES DO VALOR; beta so' em runtime (alpha*sqrt(e), nunca literal); does_not_gate_core; SEAL_UNMOVED; NAO e' QG confirmada. O numero corrige a frase.")
+    print(f"[fronteira v30] REGUA (v198): {('na v198 o gate nao se moveu, passou a DECLARAR O PROPRIO ALCANCE (o teste da natureza foi completado DENTRO do bulk local, NA SENSIBILIDADE DISPONIVEL; dado mais sensivel PODE REVISAR); hoje ' + FR_GATE_PROVA_FINAL_ASCII) if _r4_aceito else 'o gate NAO se moveu -- ele passou a DECLARAR O PROPRIO ALCANCE (o teste da natureza foi completado DENTRO do bulk local, NA SENSIBILIDADE DISPONIVEL; dado mais sensivel PODE REVISAR)'}. NOT_FALSIFIED != CONFIRMED; REFUTED_ON_THE_FINAL_STEP != REFUTED; CONFIRMED/PROVED afirmativos PROIBIDOS (pedra 112: confirmar e' do observador humano); CONSTANCIA ANTES DO VALOR; beta so' em runtime (alpha*sqrt(e), nunca literal); does_not_gate_core; SEAL_UNMOVED; NAO e' QG confirmada. O numero corrige a frase.")
     print(f"[fronteira v7] SALTO v68->v79 — o 8piG EMERGE: Unruh(2pi) x Bekenstein-Hawking(4G) forcam o coeficiente de Einstein em {einst['n_casos']} casos (resid < 1e-12; independe de kappa) -> {'PASS' if einst['pass'] else 'FAIL'}. Entradas [KNOWN]; a implicacao segue CONDICIONAL.")
     print(f"[fronteira v7] META-TEOREMA no_full_witness: beta recuperado do Verbo = {nofw['beta_recovered_from_semigroup']:.10f} (resid {nofw['resid_beta']:.1e}) | dist Verbo->I = {nofw['verb_distance_from_identity']:.4f}>0 => beta PROIBE o fechamento -> {'PASS' if nofw['pass'] else 'FAIL'}")
     print(f"[fronteira v7] SOMBRAS v25-v39: seletor/{('P' if sel_t['pass'] else 'F')} torre/{('P' if tower['pass'] else 'F')} graviton/{('P' if grav['pass'] else 'F')} TL3/{('P' if tl3['pass'] else 'F')} indice/{('P' if nidx['pass'] else 'F')} onto/{('P' if onto['pass'] else 'F')} Coma/{('P' if coma['pass'] else 'F')} crossover/{('P' if cross['pass'] else 'F')}")

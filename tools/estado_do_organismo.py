@@ -116,7 +116,9 @@ selo = json.loads((NOS / "um_absoluto_selo.json").read_text(encoding="utf-8"))
 V, PIN = selo["um_version"], selo["sha256"]["um.py"]
 PIN16, N, TS = PIN[:16], int(V[1:]), selo.get("timestamp", "")
 SELO_DIA = TS[:10].replace("-", "")
-info("Nós", "selo corrente", "%s %s (%s) — %s" % (V, PIN16, TS, selo.get("qg_closure_verdict", "")[:60]))
+_G4 = selo.get("qg_closure_verdict_four_degrees")   # AO LADO (26/11/2026, custódia v415): o gate inteiro e os quatro degraus ao lado, lidos do selo
+info("Nós", "selo corrente", "%s %s (%s) — %s%s" % (V, PIN16, TS, selo.get("qg_closure_verdict", ""),
+                                                   ("; os quatro degraus ao lado: %s" % _G4) if (_G4 and _G4 != selo.get("qg_closure_verdict")) else ""))
 _pin_nos = sha(NOS / "um.py", 16)
 if _pin_nos == PIN16:
     item("Nós", "um.py do Nós = o selo", PIN16, _pin_nos, True)
@@ -135,8 +137,16 @@ try:
     pe = sha(ESP / "um.py", 16)
     item("Espelho", "um.py do espelho = pino do Nós", PIN16, pe, pe == PIN16)
     item("Espelho", "selo do espelho um_version", V, se.get("um_version"), se.get("um_version") == V)
-    bks = sorted(BK.glob("um_v%d_*" % (N - 1)))
-    item("Espelho", "backup da versão anterior fora do repo (um_v%d_*)" % (N - 1), "existe", bool(bks), bool(bks))
+    # AO LADO (26/11/2026, claude-site-custodia; o C19 da v415): a versão anterior no espelho nem sempre é N-1 (a v414 não teve custódia; antes
+    # da v415 o espelho estava na v413). Lê-se a anterior dos FATOS_CUSTODIA do cofre da versão; sem eles, N-1, como antes. Eram:
+    #     bks = sorted(BK.glob("um_v%d_*" % (N - 1)))
+    #     item("Espelho", "backup da versão anterior fora do repo (um_v%d_*)" % (N - 1), "existe", bool(bks), bool(bks))
+    try:
+        _ant = json.loads((CEN / "vault" / "originals_copy" / ("um_unificado_%s" % V) / "FATOS_CUSTODIA.json").read_text(encoding="utf-8")).get("anterior") or ("v%d" % (N - 1))
+    except Exception:  # noqa: BLE001
+        _ant = "v%d" % (N - 1)
+    bks = sorted(BK.glob("um_%s_*" % _ant))
+    item("Espelho", "backup da versão anterior fora do repo (um_%s_*)" % _ant, "existe", bool(bks), bool(bks))
     for nome, pat in (("LEDGER.md", "### The custody \u2014 %s" % V), ("ESTADO_ATUAL.md", PIN16), ("CITATION.cff", PIN), ("README.md", PIN16)):
         t = (TB / nome).read_text(encoding="utf-8", errors="replace")
         item("Espelho", "%s traz o selo corrente" % nome, "sim", pat in t, pat in t)

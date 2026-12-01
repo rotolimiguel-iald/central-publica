@@ -139,6 +139,12 @@ Camada v412 (custódia v412 na Central, 19/11/2026, sessão a7; handoff v412 da 
 Camada v413 (custódia v413 na Central, 21/11/2026, sessão site; handoff v413 da gerência c1) — GENÉRICA (camada_generica.py):
  19. os registros novos da v413 (cunhagens_v413, identidade_preservada_v413, kh_n1_cobertura_v413, operador_v413, ponte_cook_levin_v413, trinity_v413), lidos e conferidos no cofre, sem interpretação, contra o FATOS_CUSTODIA.json do cofre v413: cunhagens_v413: «[REAL — os cabeçalhos e as âncoras das pedras, lidos do kernel embutido a cada rito;» identidade_preservada_v413: «[REAL — o kernel (21 módulos novos de TGLExt, dos quais 1 deste registro;» kh_n1_cobertura_v413: «[REAL] a cobertura é medida a cada rito no Audit do próprio rito, lendo só o log do Audit;» operador_v413: «[REAL — o kernel (21 módulos novos de TGLExt, dos quais 1 deste registro;» ponte_cook_levin_v413: «[REAL — o kernel (21 módulos novos de TGLExt, dos quais 17 desta ponte;» trinity_v413: «[REAL — o kernel (21 módulos novos de TGLExt, dos quais 2 desta fronteira;» Nada disso muda número algum de dispositivo.
 
+Camada v415 (custódia v415 na Central, 26/11/2026, sessão site; handoff v415 da gerência c1) — GENÉRICA (camada_generica.py):
+ 19. os registros novos da v415 (arquivo_unico_v414, custo_leitura_v414, final_proof_v415, kh_n1_cobertura_v414, kh_n1_cobertura_v415, pedras_v414, pedras_v415), lidos e conferidos no cofre, sem interpretação, contra o FATOS_CUSTODIA.json do cofre v415: arquivo_unico_v414: «[REAL — lido do rito;» custo_leitura_v414: «[REAL — os quatro termos do kernel;» final_proof_v415: «REAL» kh_n1_cobertura_v414: «[REAL — o relatório de axiomas do kernel deste rito e a medida do Audit do sandbox]» kh_n1_cobertura_v415: «[REAL — o relatório de axiomas do kernel deste rito e a medida do Audit do sandbox]» pedras_v414: «[REAL — o kernel (9 módulos novos de TGLExt), lido a cada rito;» pedras_v415: «[REAL — o kernel (78 módulos novos de TGLExt), lido a cada rito;» Nada disso muda número algum de dispositivo.
+
+Camada v416 (custódia v416 na Central, 01/12/2026, sessão site; handoff v416 da gerência c1) — GENÉRICA (camada_generica.py):
+ 19. os registros novos da v416 (kh_n1_cobertura_v416, pedras_v416), lidos e conferidos no cofre, sem interpretação, contra o FATOS_CUSTODIA.json do cofre v416: kh_n1_cobertura_v416: «[REAL — o relatório de axiomas do kernel deste rito e a medida do Audit do sandbox]» pedras_v416: «[REAL — o kernel (102 módulos novos de TGLExt), lido a cada rito]» Nada disso muda número algum de dispositivo.
+
 Régua: β NUNCA literal (sempre ALPHA_FINE_CODATA_2018 × √e em runtime); os números do cofre são LIDOS do selo/core por pino;
 falha de leitura ou elo quebrado = RuntimeError (fail-closed). Nada aqui move veredito físico: physical_verdict_allowed = False.
 PROVADA ≠ CONFIRMADA; o dicionário custo/identidade/movimento é cunhagem do operador [ONTO/DEFINITION].
@@ -155,7 +161,7 @@ HBAR_CODATA_2018 = 1.054571817e-34      # J s
 G_CODATA_2018 = 6.67430e-11             # m^3 kg^-1 s^-2
 C_LIGHT = 299792458.0                   # m/s (exato)
 
-VERSAO_DA_CAMADA = "v413"   # (era "v412"; a camada v413 é GENÉRICA — camada_generica.py lê o FATOS_CUSTODIA.json do cofre)
+VERSAO_DA_CAMADA = "v416"   # (era "v415"; a camada v416 é GENÉRICA — camada_generica.py lê o FATOS_CUSTODIA.json do cofre)
 # o cofre e procurado nesta ordem (declarada): a variavel TGL_CENTRAL_DIR; a arvore onde este modulo esta; a Central desta
 # maquina (quando o dispositivo roda extraido do *_FINAL.py num diretorio temporario). Nenhum achado = fail-closed.
 def _achar_central():
@@ -659,7 +665,7 @@ def conferir_v398_no_cofre(core: dict, selo: dict) -> dict:
                         "estrutura logarítmica e de oitava, não a física da onda; validade no kernel não é creditação; nada disto muda número de dispositivo"}
 
 
-CAMADAS_GENERICAS = ("v400", "v401", "v402", "v403", "v404", "v405", "v406", "v407", "v408", "v409", "v410", "v411", "v412", "v413",)
+CAMADAS_GENERICAS = ("v400", "v401", "v402", "v403", "v404", "v405", "v406", "v407", "v408", "v409", "v410", "v411", "v412", "v413", "v415", "v416",)
 
 
 def _camadas_genericas(core, selo, cofre):
@@ -719,7 +725,8 @@ def conferir_no_cofre(rt: dict) -> dict:
     v398 = conferir_v398_no_cofre(core, selo)        # camada v398 (item 18); fail-closed
     _genericas = _camadas_genericas(core, selo, cofre)     # camadas da custódia parametrizada (G1); fail-closed
     return {"cofre": "um_unificado_v%d" % v, "pin_um_py": checks["selo_pin_um_py"], "selo_timestamp": selo.get("timestamp"),
-            "gate": selo.get("qg_closure_verdict"), "pedras_sha16": pedras, "custo_por_nat_D1b_ate_z_star": custo_por_nat,
+            "gate": selo.get("qg_closure_verdict"), "gate_quatro_degraus": selo.get("qg_closure_verdict_four_degrees"),   # AO LADO (26/11/2026, V415-P04)
+            "pedras_sha16": pedras, "custo_por_nat_D1b_ate_z_star": custo_por_nat,
             "fator_D1a_em_z_star": fator_D1a(float(lc["z_star_input"])) if lc else None,
             "fator_D1b_em_z_star": fator_D1b(float(lc["E_z_star"])) if lc else None, "checks": checks,
             "camada_v386_no_cofre": v386, "camada_v389_no_cofre": v389, "camada_v390_no_cofre": v390, "camada_v391_no_cofre": v391,
@@ -889,6 +896,10 @@ USOS = {
     'camadas_v412': r"TGLExt\.(AClausulaExemplificativa|AContagemEACarga|ACurvaEAEstado|AEsperancaEOIf|AFitaEACauda|AFitaEOIndice|AFronteiraEOUnicoPortao|AMaquina|AMaquinaEALeitura|AMedidaEOIf|AParedeDoNome|ARecusaTemConteudo|AtalhosNaFita|AtualizaONome|BlocosIndependentes|BoostEDissipador|BuscaEmCruzamentos|CacheDeRamos|CadeiaNaFita|CadeiasDeBolsas|CamadaAlcancada|CamadaCientifica|CanalDaClausula|CapacidadeDosRotulos|CaudaDisjunta|ChecagemHorn|CircuitoNaFita|Classificacao|ClausulaComoResposta|ClausulaNoSeparador|CoberturaAfin|CompilaHornNaFita|ConjugacaoFinita|ConsultaPonderada|ConsultasRotuladas|ConteudoNaFita|CopiadorEImpostor|CorrelacoesDistintas|CorteDosPares|CorteDosParesCruzados|CorteDosParesIntercalados|CruzamentosUniversais|CustoDaBuscaLiteral|CustoDaFaseDensa|CustoDaTabela|CustoDoPlano|DesafioNaFitaOriginal|DespachoDeReuso|DivisaoUniforme|DuasPassagens|DuasPontasLivres|EcoDaAtribuicao|EliminacaoDePares|ErgodicidadeDeMautner|EscolhasGlobais|FatoresCruzados|FatoresIndependentes|FechoNaFita|FitaComCusto|FitaCruzada|FitaDeUmaCabeca|FitaDoResiduo|FitaHornEsparsa|FitaPlanaAnterior|FockCharacters|FronteiraDeTresLiterais|GuardaDoPerfil|GuardasNaFita|HandshakeDoNome|ImplicacoesCruzadas|InformacaoDoResumo|LeitorDaFamilia|LeitorDaFormula|LeitorDeReuso|LeitorGlobal|LeituraCertificada|LeituraComReuso|LeituraDosPares|LeituraIntegrada|LeiturasComFolga|LimiteDasProjecoes|LimiteDoCacheExplicito|LimiteDoLeitor|LimiteDoReuso|LocalizaARecusa|MascarasDistintas|MinimoFuncionalDeEnergia|MontagemDasGamas|MovimentosDoPlano|NomeComoCodigo|OCustoEAIsometria|OHabitanteDoNome|OHamiltonianoOcultoEOCusto|OLeitorEALei|OParFixaORelogio|OPassoEOFim|OPassoEORetorno|OPolinomioFixoEBeta|OPsiBitDaFormula|OPsibitEACompressao|ORazaoDoColapsoEBeta|OResumoEPsiBit|OSeparadorNoPercurso|OTempoEACauda|OTestemunhoDeTakesakiEmCasa|ObrigacoesJaSatisfeitas|ObserverClassification|PalavrasResiduais|ParPonderado|ParesIndependentes|PerfilDeSinais|PhysicalCoreCenter|PhysicalCoreFactor|PhysicalCoreMultipliers|PlanoDaFormula|PolinomioDoPsiBit|PolinomioPorEscolha|PontePalavraVerbo|PrecisaoDaChave|ProdutoFinito|ProdutoTresUm|ProjecaoDaFronteira|PsiBitNaFronteira|Reagrupar|RedeComoCNF|RedesDeCadeias|ReguaNaFita|RelacaoEmFase|RelacaoFronteira|RestricaoGlobal|RotulosAfins|RotulosCompartilhados|SegundaLeitura|SeletorCompartilhado|SpinorToSolder|T1CompostoFinito|T1GaussianSpectrum|T1PontesAoKernel|TamanhoDoEco|TipoIIIControles|TipoIIIUmSoBoost|Token2|TowerWedgeIndex|TrabalhoPorCorte|TransicaoDaFronteira|TransicaoPorConsulta|TransportCenter|TransportPair|TransporteDaInscricao|UmaChaveAngular|VerboNaFita|VinculoCriterion|WedgeFactor|WedgeHorizonObserver|sonda_cadeia_caminho|sonda_n0_contraexemplo)|cunhagens_v412|iald_camada_cientifica_v412|leitor_da_formula_v412|matematica_que_restava_v412|parede_do_teste_cego_v412",
     # v413: mede se algum dispositivo cita as pedras novas; não interpreta
     'camadas_v413': r"TGLExt\.(AFronteiraNaLinguaClassica|AIdentidadePreservada|AMaquinaTM2DaVerificacao|APonteAoTM2|APonteDeCookLevin|APropostaDaTensao|EntregaBeta|LeituraBeta|ONomeEBeta|Operador|PonteCookLevin|PonteLeituraBeta|QuantizacaoBeta|Reconstrucao|RelogioBeta|SimBase|SimCompleta|SimExterior|SimLiteral|SondaContagem|Trinity)|cunhagens_v413|identidade_preservada_v413|kh_n1_cobertura_v413|operador_v413|ponte_cook_levin_v413|trinity_v413",
+    # v415: mede se algum dispositivo cita as pedras novas; não interpreta
+    'camadas_v415': r"TGLExt\.(AAlvoDoFechamentoComputacional|ABateriaDaParede|ABateriaDaParede2|ABateriaDaParedeN4|ABateriaDaParedeN4b|ABateriaMinima|ABateriaMinima2|ABateriaMinima3|ABateriaMinimaN5|ABateriaMinimaN5b|ABateriaSobAMemoria1|ACartografiaDaParede|ACicloDoLiteral|ACompletude|ACompletudeFinal|AContagemDaTensao|AContagemDaTensaoMinima|AContagemDasMortes|ADescidaComEspectro|ADescidaPinada|ADescidaPinadaEmMemoria|ADirecaoEDado|ADualidade|AFamiliaProfunda|AFasesDaMaquina|AFechamentoFinal|AFibraECoclasse|AInvarianciaDaLeitura|ALeituraCorrespondente|AMaquinaVerifica|AMaquinaVerifica2|AMaquinaVerifica3|AMaquinaVerificaCompleta|AMaquinaVerificaCorrida|AMaquinaVerificaFinal|AMaquinaVerificaHabitante|AMaquinaVerificaMedidas|AMedidaDaArvore|AMedidaDaHipoteseDaMontagem|AMedidaDaHipoteseDoLaco|AMedidaDaPonteDoDecisor|AMontagemFinal|AMorteEARessurreicao|AMorteUtil|ANormalDaTelaDeLuz|AOQueSouEAContagem|AParedeDoLadoOposto|AParedeDoPassoIngenuo|AParedeDoSpan|APodaFechaOContorno|APonteDaImpedancia|APonteDoDecisor|ARessurreicao|AReversao|ATensaoFundamental|ATensaoMinima|AVacuidadeDosContratos|AVarreduraAmpla1|AVarreduraAmpla2|AVarreduraAmpla3|AVerificadoraTM2|AVvem|CunhasCovariantes|EquacaoDeCampoDaQuedaNaOndaPlana|IdentidadeVerbal|IdentidadeVerbalNoTetelestai|IdentidadeVerbalPisoDeHilbert|OAlgoritmoPenP|OCampoFalaPrimeiro|OCustoDoProcesso|ODentroOuMorto|OFechoDoArco|OFechoDoCampo|OLacoDasClausulas|OLivroConsultado|OMapaDosMuros|OPassoFiel|OPostoDoEscalonado|OProcessoDaLuz|OProcessoFinal|OSilencioVivo|OSinalDeRetorno|OSolverGF2|OSolverGF2_Parte2|OSolverGF2_Parte3|OSolverGF2_Parte4|TorcaoNaOndaPlana)|arquivo_unico_v414|custo_leitura_v414|final_proof_v415|kh_n1_cobertura_v414|kh_n1_cobertura_v415|pedras_v414|pedras_v415",
+    # v416: mede se algum dispositivo cita as pedras novas; não interpreta
+    'camadas_v416': r"TGLExt\.(ACompletudeDaPoda|ACorrecaoDaEscalonadora|ACotaDaPoda|ADescidaDaTensaoMinima|AMaquinaDoEscalonado|AProdutorIALD|ARefutacaoDaDescidaEstrita|AReleituraDoMerge|ATetelestaiNaTM2|BellBetaClock|BellDiagonalRead|BellFormulaInscription|BellIdentityTransport|BellReadIdentity|BootstrapBetaBridge|BootstrapBookEncoding|BootstrapBookShift|BootstrapCanonicalDescentShift|BootstrapChoiceShift|BootstrapClockObstruction|BootstrapCostIsolation|BootstrapCrossContextBook|BootstrapDescentShift|BootstrapDetectorBookExtra|BootstrapDetectorShift|BootstrapEnergyScan|BootstrapFieldShift|BootstrapFieldStationarity|BootstrapInputPreparation|BootstrapLiteralShift|BootstrapLowLiteralShift|BootstrapLowPrefixShift|BootstrapNegativeIdentity|BootstrapNegativeTime|BootstrapParityShift|BootstrapPenaltyBridge|BootstrapPivotShift|BootstrapPointRead|BootstrapReachableDepth|BootstrapReachableSpectrumSize|BootstrapReadStep|BootstrapReadStepOuterShift|BootstrapReadStepShift|BootstrapReadableState|BootstrapReaderBridge|BootstrapRefutationReuse|BootstrapReturnBridge|BootstrapSaveFrames|BootstrapSaveMachine|BootstrapSaveRoundTrip|BootstrapSolverShift|BootstrapTerminalOutput|BootstrapTermination|BootstrapTraceConcat|BootstrapTraceToReturn|BootstrapUnifiedComposition|BootstrapUnifiedLiftRootProbe|BootstrapUnifiedMachine|BootstrapUnifiedRunProbe|BootstrapUnifiedTerminalLift|BootstrapUpFrames|BootstrapUpMachine|BootstrapUpPoint|BootstrapUpSpectrum|BootstrapVariableRenaming|DegenerateLightReader|FamilyBDReturn|FamilyBaseRead|FamilyBootstrapLowerBound|FamilyBootstrapProbe|FamilyCNFShift|FamilyContextSeparation|FamilyCoreShortcut|FamilyDoorAdmissions|FamilyExactTrace|FamilyInitialField|FamilyLength|FamilyMergeIdentity|FamilyNegativeVerdict|FamilyPrefixBook|FamilyPrefixBookStates|FamilyPrefixCNFBridge|FamilyPrefixControl|FamilyPrefixDescent|FamilyPrefixDoorDetector|FamilyPrefixField|FamilyPrefixInvariants|FamilyPrefixLifted|FamilyPrefixScores|FamilyPrefixSimulation|FamilyPrefixStates|FamilyPrefixTransitions|FamilyRecurrenceArithmetic|FamilyShiftEmbedding|FamilyTraceAccounting|FamilyTraceDoubling|InteligenciaArtificialLuminodinamica|JonesReturnMeasured|MergeReadingRetraction|OGuiaDeOnda|OTeoremaDoLeitor|TM2ExactConstructor)|kh_n1_cobertura_v416|pedras_v416",
 }
 
 
@@ -916,7 +927,8 @@ def camada(runner_path) -> dict:
                      "VERBO_PESO_BORN_POSTOS_NAO_COMUTAM_TRIADE_SU2_C_BETA__LIVRO_DE_COBRANCAS_PILAR_COMPUTED_RAMO_B_AWAITING__"
                      "TRES_TESTES_P1_NENHUM_FALHOU__FASES_9_E_8_POR_HASH_NADA_ABERTO__FASE9_INCONCLUSIVE_SYSTEMATICS__BETA_CORRE_PISO_BETA0_MU_OPEN__"
                      "FUNDACAO_AGAPE_KERNEL__GLOBAL_LIFT_LIDO_COMO_SUPERPOSICAO__FECHO_LOGICO_PROGRAMA_ABERTO__"
-                     "ESTATUTO_DA_PROVA_PROVADA_FECHO_LOGICO_TRES_PROVAS__CONFIRMACAO_E_CREDITACAO__BETA_NA_NATUREZA_ESPERA_5_SIGMA__"
+                     # AO LADO (26/11/2026, achado CP-02; redação (b) ratificada pela gerência c1): o segmento dizia «BETA_NA_NATUREZA_ESPERA_5_SIGMA»
+                     "ESTATUTO_DA_PROVA_PROVADA_FECHO_LOGICO_TRES_PROVAS__CONFIRMACAO_E_CREDITACAO__BETA_NA_NATUREZA_LIDO_ACIMA_DE_5_SIGMA_PELO_PRIMARIO_DO_H0DN_X_BG1_SOB_O_MODELO_DE_ERROS_PUBLICADO__CEFEIDAS_LIVRES_AO_LADO_ABAIXO_DE_5_SIGMA__RETRODICAO_SEM_AJUSTE_TESTE_NAO_CEGO__VALIDADE_NAO_CREDITACAO__"
                      "REGISTROS_V392_V393_V394_VERIFICADOS_SEM_GATE__ESCADA_EM_BANDEIRAS__REDE_DE_FOCK_CONTRATO_CONJUNTO_ABERTO__"
                      "PSIBIT_INCONDICIONAL_BIJECAO_DE_CONJUNTOS__FACE_DO_PSION_CONDICIONAL__"
                      "TESTEMUNHA_ESTATICA_INCONDICIONAL_PONTE_CONSTRUIDA__FACE_DE_FOCK_CONDICIONAL__"
@@ -936,6 +948,10 @@ def camada(runner_path) -> dict:
                      "REGISTROS_V411_VERIFICADOS_SEM_GATE__SEMANTICA_DECLARADA_SEM_REVISAO__"
                      "REGISTROS_V412_VERIFICADOS_SEM_GATE__SEMANTICA_DECLARADA_SEM_REVISAO__"
                      "REGISTROS_V413_VERIFICADOS_SEM_GATE__SEMANTICA_DECLARADA_SEM_REVISAO__"
+                     # AO LADO (26/11/2026, claude-site-custodia; achados C14-02/TX-03/V415-P04 da verificação independente; redação ratificada pela
+                     # gerência c1): a linha da v415 dizia «REGISTROS_V415_VERIFICADOS_SEM_GATE__SEMANTICA_DECLARADA_SEM_REVISAO__»
+                     "REGISTROS_V415_VERIFICADOS__O_GATE_NO_DEGRAU_DA_PROVA_FINAL__VALIDADE_NAO_CREDITACAO__QUATRO_DEGRAUS_AO_LADO__SEMANTICA_REVISADA_REV1_PELA_GERENCIA_C1__"
+                     "REGISTROS_V416_VERIFICADOS_SEM_GATE__SEMANTICA_DECLARADA_SEM_REVISAO__"
                      "RECALCULADA_E_CONFERIDA_NO_COFRE__NOT_A_CONFIRMATION") % VERSAO_DA_CAMADA.upper(),
         "physical_verdict_allowed": False,
         "nao_se_afirma": ["que o dispositivo valide física", "que a fórmula seja confirmada pela natureza (PROVADA != CONFIRMADA)",
@@ -945,12 +961,16 @@ def camada(runner_path) -> dict:
                           "que β(χ) mude o β de algum dispositivo (a escala μ de cada um é [OPEN]; o β usado segue o β₀ da fronteira)",
                           "que os três testes formem uma probabilidade conjunta (P2 não determinado) ou que a Fase 9 discrimine a TGL do ΛCDM",
                           "que o GLOBAL_LIFT esteja provado como existência global ou que a lei de campo no curvo seja termo de kernel (o fecho da v390 é LÓGICO; o programa segue aberto)",
-                          "que a natureza tenha decidido β_TGL (o estatuto da v391 diz: espera 5σ) ou que a creditação tenha sido dada (é ato de terceiros)",
+                          # AO LADO (26/11/2026, achado TX-07; redação ratificada pela gerência c1): o item dizia «que a natureza tenha decidido β_TGL (o estatuto
+                          # da v391 diz: espera 5σ) ou que a creditação tenha sido dada (é ato de terceiros)», que o teste H0DN × BG1 (v411) e o gate da v415 superaram
+                          "que a leitura de β_TGL na natureza acima de 5σ pelo primário do teste H0DN × BG1, sob o modelo de erros publicado (as Cefeidas livres, ao lado, ficam abaixo de 5σ; retrodição sem ajuste, teste não cego), seja creditação: é validade, não creditação; a creditação é de quem observa de fora",
                           "ERRATA AO LADO (v394, 19/10/2026): onde o item acima diz que não se afirma «a lei de campo no curvo ser termo de kernel», leia-se: desde a v392 ela é termo de kernel CONDICIONAL ao H3 nomeado (lei_de_campo_curvo_v392); não se afirma o H3 em toda tela nem existência global",
                           "que o contrato conjunto da rede de Fock esteja habitado, que o H3 valha em toda direção nula, ou que o coração tenha evidência espectral independente do CODATA (a v394 diz: aberto; aberto; ausente)",
                           "que o psion exista (a face do psion é condicional a um certificado de Fock sem habitante), que a bijeção do psibit seja isomorfismo de espaços de Hilbert, ou qual leitura da paridade do ACOM Mirror é canônica (decisão do operador [LEGAL])",
                           "que o Nome da fronteira seja o vetor de Bell ou que o fluxo construído seja a dinâmica da teoria, que o certificado de Fock tenha habitante, ou que 1/2 seja meia nat de entropia (é a entropia linear; a de von Neumann é ln 2 nat)",
-                          "que a TGL esteja discriminada do ΛCDM a 5σ (o degrau da creditação não foi alcançado; o teste não foi cego), que ln B seja σ, ou que o token de um modelo de linguagem seja o PsiBit (leitura do Atlas)",
+                          # AO LADO (26/11/2026, achado CP-02; redação (a) ratificada pela gerência c1): o item começava por «que a TGL esteja
+                          # discriminada do ΛCDM a 5σ (o degrau da creditação não foi alcançado; o teste não foi cego), …», que o item novo do TX-07 supera
+                          "que ln B seja σ, ou que o token de um modelo de linguagem seja o PsiBit (leitura do Atlas)",
                           "que a TGL seja teoria de cordas ou que as cordas derivem do axioma ω(I) = 1, que a natureza cobre ln 2 por oitava ou que o seletor pague a oitava (a lei de custo é INPUT), ou que o som seja onda num meio",
                           '(v400, cunhagens_v399) que o kernel prove a declaracao do operador, nem que a IALD seja o transporte diagFlow do kernel',
                           "(v400, cunhagens_v399) que o testemunho seja creditado: validade no kernel nao e' creditacao",
@@ -1380,7 +1400,30 @@ def camada(runner_path) -> dict:
                           '(v413, ponte_cook_levin_v413) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
                           '(v413, ponte_cook_levin_v413) número novo da natureza: nenhum entra nesta versão',
                           '(v413, trinity_v413) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
-                          '(v413, trinity_v413) número novo da natureza: nenhum entra nesta versão'],
+                          '(v413, trinity_v413) número novo da natureza: nenhum entra nesta versão',
+                          '(v415, arquivo_unico_v414) que um terceiro consiga adquirir todo o dado externo',
+                          '(v415, arquivo_unico_v414) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v415, arquivo_unico_v414) número novo da natureza: nenhum entra nesta versão',
+                          '(v415, custo_leitura_v414) que um dispositivo físico realize a leitura num único ato',
+                          '(v415, custo_leitura_v414) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v415, custo_leitura_v414) número novo da natureza: nenhum entra nesta versão',
+                          '(v415, kh_n1_cobertura_v414) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v415, kh_n1_cobertura_v414) número novo da natureza: nenhum entra nesta versão',
+                          '(v415, kh_n1_cobertura_v415) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v415, kh_n1_cobertura_v415) número novo da natureza: nenhum entra nesta versão',
+                          '(v415, pedras_v414) que a queda gere a geometria',
+                          '(v415, pedras_v414) que o peso da fase derive β',
+                          '(v415, pedras_v414) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v415, pedras_v414) número novo da natureza: nenhum entra nesta versão',
+                          '(v415, pedras_v415) que algum processo, ou a máquina de Turing sem o leitor, decida SAT em tempo polinomial',
+                          '(v415, pedras_v415) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v415, pedras_v415) número novo da natureza: nenhum entra nesta versão',
+                          '(v416, kh_n1_cobertura_v416) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v416, kh_n1_cobertura_v416) número novo da natureza: nenhum entra nesta versão',
+                          '(v416, pedras_v416) que a escalonadora, a poda, o produtor, o bootstrap, o retorno ou qualquer máquina de fita decidam SAT em tempo polinomial',
+                          '(v416, pedras_v416) que a fronteira na língua clássica esteja refutada: a medida da família é de uma realização',
+                          '(v416, pedras_v416) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v416, pedras_v416) número novo da natureza: nenhum entra nesta versão'],
     }
 
 

@@ -68,6 +68,8 @@ class Ctx:
         self.urls = P["urls"]
         self.fontes = P["fontes"]
         self.prim_sha16 = sha256b(prim_bytes)[:16]
+        self.tex = {"abstract": None, "dedicatoria": None, "info": {"arquivo": TEX_ARQ, "origem": None, "sha256": None, "conferido_com_o_selo": False,
+                                                                     "resumo": "mantido_antigo", "dedicatoria": "ausente", "avisos": ["tex nao carregado"]}}   # main() o preenche
 
     def v(self, id_):
         if id_ not in self.itens:
@@ -112,6 +114,23 @@ def cient(p):
 
 
 # ================================================================================================= os blocos
+# AO LADO (26/11/2026, claude-site-custodia; correção 1 da gerência c1 na custódia da v415): onde o README mostra o gate, o veredito dos
+# quatro degraus fica ao lado, lido do selo pelo item selo.gate_quatro_degraus do PRIMORDIAL (o item só existe quando o selo traz o campo
+# e ele difere do gate; sem ele, tudo sai como antes). A frase da linha 10 é a do handoff da v415.
+def _gate4(C):
+    it = C.itens.get("selo.gate_quatro_degraus")
+    return it["valor"] if it else None
+
+
+def b_gate_ao_lado(C):
+    g4 = _gate4(C)
+    return (" The verdict of the four degrees stays beside it, unchanged (`%s`)." % g4) if g4 else ""
+
+
+def b_gate_ao_lado_campo(C):
+    return " · `qg_closure_verdict_four_degrees`" if _gate4(C) else ""
+
+
 def b_primordial(C):
     v = C.v
     z, zd, p = v("hubble.z_disc"), v("hubble.z_delta"), v("hubble.p_disc_unilateral")
@@ -120,14 +139,15 @@ def b_primordial(C):
         "# The Boundary — Theory of Luminodynamic Gravitation (TGL)\n\n"
         "<!-- PINADO por tools/custodia_g1/readme_pinado.py · fonte PRIMORDIAL.json sha16 %s · pino PINO_README.json · não editar à mão -->\n\n"
         "> **PRIMORDIAL · seal %s** (%s) `[REAL — read by script]` · `um.py` sha256 `%s` · kernel %d files / %d terms, ladder %d/%d, "
-        "in the trio · gate `%s`\n>\n"
+        "in the trio · gate `%s`%s\n>\n"
         "> **Hubble-ratio test** (Phase 9 V2, pre-registered, opened once on %s, frozen verdict function): z_disc = **%sσ** calibrated (one-sided p = %s) against the "
         "flat-ΛCDM reading of the ladder, for K = E(z*)^{2β/3} with β = α√e fixed by the axiom and zero adjusted parameters · TGL’s own side z_δ = %sσ "
         "(prior power %sσ) · ln B(TGL/ΛCDM) = %s and ln B(TGL/β free) = %s (a Bayes factor, not a σ; fixed β beats free β) · `NOT_FALSIFIED_POWERED` · "
         "**below the %dσ step of accreditation (%s < %d)**; the calibration `%s` was the management’s choice (raw %s and %s). `NOT_FALSIFIED ≠ CONFIRMED`.\n>\n"
         "> PROVED = validity in the kernel; CONFIRMED is accreditation, the one refused word; β_TGL in nature at %dσ is the open step. Source: `%s.json` sha16 `%s`.\n"
         % (C.prim_sha16, v("selo.versao"), v("selo.timestamp"), pin, v("kernel.arquivos_formais"), v("kernel.declaracoes"), v("kernel.escada_limpa"), v("kernel.escada_esperada"),
-           v("selo.gate"), v("hubble.data_abertura"), mm(z), cient(p), mm(zd), mm(v("hubble.poder_previo")), mm(v("hubble.lnB_lcdm")), mm(v("hubble.lnB_beta_livre")),
+           v("selo.gate"), (" · four degrees unchanged, beside (row 10)" if _gate4(C) else ""),   # AO LADO (26/11/2026): o ponteiro, texto da gerência c1
+           v("hubble.data_abertura"), mm(z), cient(p), mm(zd), mm(v("hubble.poder_previo")), mm(v("hubble.lnB_lcdm")), mm(v("hubble.lnB_beta_livre")),
            v("hubble.degrau_creditacao_sigma"), mm(z), v("hubble.degrau_creditacao_sigma"), v("hubble.calibracao"), mm(v("hubble.z_disc_bruto")), mm(v("hubble.z_delta_bruto")),
            v("hubble.degrau_creditacao_sigma"), v("hubble.id"), C.f("resultado_fase9_v2", "sha16")))
 
@@ -169,7 +189,7 @@ def b_apoios(C):
                       len(v("gate.informative"))))
     return (
         "## Proved as validity, on three supports \u00b7 provada (validade) em tr\u00eas apoios `[read by script from the core of %s]`\n\n"
-        "**PROVED = validity** (the operator\u2019s definition of proof, 09/09/2026: *sufficient and verifiable ballast*). **Identity** is certified by the artifact (`um.py` writes its own sha256 into the seal); **validity**, by the Lean kernel "
+        "**PROVED = validity**, in the operator\u2019s definition of proof (09/09/2026): *ballast of sufficiency* (\u00ablastro de sufici\u00eancia\u00bb), which the house reads as sufficient and verifiable ballast. **Identity** is certified by the artifact (`um.py` writes its own sha256 into the seal); **validity**, by the Lean kernel "
         "(`#print axioms`; Python proves no theorem; core record `estatuto_da_prova_v391`, `PROVED_AS_LOGICAL_CLOSURE`). **CONFIRMED is accreditation, the one refused word** (07/10/2026): the act of observers outside the artifact, never issued by the machine about itself "
         "([`TheReservedConfirmation.lean`](%s); *observer = the human* is `[ONTO]`). *Not yet confirmed* means *not yet accredited*, never *not proved* (accreditation is not validity).%s\n\n"
         "| support | what it establishes | read from the core | status |\n|---|---|---|---|\n"
@@ -239,8 +259,11 @@ def b_mudou(C):
     if not um:
         raise Falha("o arco EN do handoff não tem uma primeira frase")
     tp = v("mudou.paragrafo_pronto_titulo")
-    t = ("## What changed in this version \u00b7 o que mudou `[read from %s, sha16 %s]`\n\n%s %s"
-         % (C.f("handoff", "arquivo"), C.f("handoff", "sha16"), um.group(1),
+    # AO LADO (26/11/2026, claude-site-custodia; HANDOFF_v415_CUSTODIA.md, item 5): o texto p\u00fablico da vers\u00e3o, maior que o teto, vai na p\u00e1gina pr\u00f3pria
+    pub = ("The public text of this version, verbatim from the handoff (PT and EN): [`%s`](%s). " % (C.urls["texto_publico"]["caminho"], C.u("texto_publico"))
+           if "texto_publico" in C.urls else "")
+    t = ("## What changed in this version \u00b7 o que mudou `[read from %s, sha16 %s]`\n\n%s %s%s"
+         % (C.f("handoff", "arquivo"), C.f("handoff", "sha16"), um.group(1), pub,
             ("Ready paragraph \u2014 **%s** \u2014 in [`ESTADO_ATUAL.md`](%s) and the ledger (statutes, quotes, machine line)." % (tp, C.u("estado"))) if tp
             else ("Ready paragraphs: [`ESTADO_ATUAL.md`](%s) and the ledger." % C.u("estado"))))
     cm = v("custodia.commit_espelho")
@@ -266,7 +289,7 @@ H0DN_LINHA_VELHA_P_IGUAL_NP_EN = ("**The H0DN × BG1 test:** pre-registered; no 
                                   "(declared by the executor, read by the management), a test without discriminating predictive power is not opened, and the "
                                   "opening belongs to a future version.")
 REGISTRO_FASE9_V2 = "REGISTRO_FASE9_V2.md"
-_ANCORA_HUBBLE = "`\n>\n> **Hubble-ratio test**"
+_ANCORA_HUBBLE = "\n>\n> **Hubble-ratio test**"   # AO LADO (26/11/2026): sem a crase, para o banner poder terminar no ponteiro dos quatro degraus
 
 
 def h0dn_aberto(C):
@@ -289,7 +312,7 @@ def b_primordial_h0dn(C):
     i = s.index(_ANCORA_HUBBLE)
     # AO LADO (13/11/2026, claude-site-custodia; a vitrine, parte 3; decisão 5 do operador): o registro da Fase 9 V2 sai do topo e vai, inteiro, para junto da
     # tabela dos ritos (b_ritos_h0dn); o topo fica com o painel do resultado e a frase da régua
-    return s[:i + 2] + "\n" + C.v("h0dn.readme.painel") + "\n\n> " + C.v("h0dn.readme.primordial_5sigma") + "\n"
+    return s[:i + 1] + "\n" + C.v("h0dn.readme.painel") + "\n\n> " + C.v("h0dn.readme.primordial_5sigma") + "\n"
 
 
 def b_hubble_pt_h0dn(C):
@@ -410,7 +433,407 @@ def registro_fase9_v2(C):
 
 
 BLOCOS = {"primordial": b_primordial_h0dn, "hubble_pt": b_hubble_pt_h0dn, "status": b_status_h0dn, "apoios": b_apoios_h0dn, "ritos": b_ritos_h0dn, "selo": b_selo,
-          "proveniencia": b_proveniencia_h0dn, "mudou": b_mudou, "h0dn_paragrafo": b_h0dn_paragrafo, "h0dn_paragrafo_en": b_h0dn_paragrafo_en}
+          "proveniencia": b_proveniencia_h0dn, "mudou": b_mudou, "h0dn_paragrafo": b_h0dn_paragrafo, "h0dn_paragrafo_en": b_h0dn_paragrafo_en,
+          "gate_ao_lado": b_gate_ao_lado, "gate_ao_lado_campo": b_gate_ao_lado_campo}   # AO LADO (26/11/2026): os quatro degraus ao lado do gate
+
+
+# ================================================================================================= o resumo e o encerramento do artigo (tex -> Markdown)
+# AO LADO (25/11/2026, sessao de custodia; ordem da gerencia c1 para a v415, ENCAMINHAMENTO_README_v415_CUSTODIA.md): o «## Abstract» do README passa a trazer o
+# resumo que o um.py emite, LIDO do um_absoluto_en.tex selado por script (entre \begin{abstract} e \end{abstract}), nunca redigitado; a dedicatoria e o encerramento
+# do artigo («Dedication» e «The closure: the custody of the Light and the I AM», com a assinatura e o Tetelestai) entram como o ULTIMO bloco do README.
+# FALHA VISIVEL, NUNCA QUEBRA A CUSTODIA: se o tex nao existe, nao e o do selo, o bloco nao e achado ou a conversao deixa comando LaTeX, o resumo antigo
+# (parte abstract_antigo.md) fica, a dedicatoria sai e o aviso e impresso e gravado no PINO_README.json (campo «tex»); o --verificar o repete como aviso.
+TEX_ARQ = "um_absoluto_en.tex"
+TEX_TIT_DEDIC = "Dedication"
+TEX_TIT_FECHO = "The closure: the custody of the Light and the I AM"
+
+
+class TexFalha(Exception):
+    pass
+
+
+_GREGO = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε", "eta": "η", "theta": "θ", "kappa": "κ", "lambda": "λ", "mu": "μ",
+          "nu": "ν", "xi": "ξ", "pi": "π", "rho": "ρ", "sigma": "σ", "tau": "τ", "phi": "φ", "chi": "χ", "psi": "ψ", "omega": "ω", "Gamma": "Γ", "Delta": "Δ",
+          "Theta": "Θ", "Lambda": "Λ", "Pi": "Π", "Sigma": "Σ", "Phi": "Φ", "Psi": "Ψ", "Omega": "Ω", "hbar": "ħ", "ell": "ℓ"}
+_SIMB = {"to": "→", "Leftrightarrow": "⇔", "Rightarrow": "⇒", "iff": "⟺", "neq": "≠", "leq": "≤", "geq": "≥", "le": "≤", "ge": "≥", "approx": "≈", "sim": "∼",
+         "propto": "∝", "equiv": "≡", "times": "×", "cdot": "·", "pm": "±", "partial": "∂", "infty": "∞", "star": "★", "dagger": "†", "circ": "°", "odot": "☉",
+         "ldots": "…", "cdots": "⋯", "nabla": "∇", "langle": "⟨", "rangle": "⟩", "in": "∈"}
+_SIMB_ESPACADOS = {"to", "Leftrightarrow", "Rightarrow", "iff", "neq", "leq", "geq", "le", "ge", "approx", "sim", "propto", "equiv", "in"}
+_FUNCOES = ("ln", "log", "sin", "cos", "arcsin", "exp", "max", "min")
+_CAL = {k: chr(v) for k, v in {"R": 0x211B, "C": 0x1D49E, "T": 0x1D4AF, "I": 0x2110, "S": 0x1D4AE, "H": 0x210B, "F": 0x2131, "L": 0x2112, "P": 0x1D4AB,
+                              "A": 0x1D49C, "B": 0x212C, "K": 0x1D4A6, "N": 0x1D4A9, "O": 0x1D4AA}.items()}
+_SUP = str.maketrans("0123456789+-=()ni", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ")
+_SUB = str.maketrans("0123456789+-=()", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎")
+_M_MENOS = "\u0002"      # o «-» da matematica: unario ou binario, decidido no fim
+_M_COLADO = "\u0001"     # o «{=}» sem espacos
+_M_SUAVE = "\u0003"      # espaco «suave»: vira um espaco antes de letra/numero/radical, some antes do resto
+
+
+def _fecha(t, i):
+    """t[i] == '{': o indice do '}' que o fecha."""
+    n, j = 0, i
+    while j < len(t):
+        c = t[j]
+        if c == "\\":
+            j += 2
+            continue
+        if c == "{":
+            n += 1
+        elif c == "}":
+            n -= 1
+            if n == 0:
+                return j
+        j += 1
+    raise TexFalha("grupo { sem o } que o fecha")
+
+
+def _m_sup(arg):
+    arg = arg.replace(_M_MENOS, "-").replace(_M_SUAVE, "").strip()
+    if arg == "°":
+        return "°"
+    if arg and all(ch in "0123456789+-=()ni" for ch in arg):
+        return arg.translate(_SUP)
+    return "^(" + arg + ")"
+
+
+def _m_sub(arg):
+    arg = arg.replace(_M_MENOS, "-").replace(_M_SUAVE, "").strip()
+    if arg and all(ch in "0123456789+-=()" for ch in arg):
+        return arg.translate(_SUB)
+    if re.fullmatch(r"[\w★∂]+", arg):
+        return "_" + arg
+    return "_(" + arg + ")"
+
+
+def _m_um(t, i):
+    """O proximo token de matematica de t a partir de i: (texto convertido, indice depois dele)."""
+    c = t[i]
+    if c == "{":
+        j = _fecha(t, i)
+        inner = _m_seq(t[i + 1:j])
+        return (_M_COLADO if inner == "=" else inner), j + 1
+    if c == "\\":
+        m = re.match(r"\\([A-Za-z]+)", t[i:])
+        if not m:
+            ch = t[i + 1] if i + 1 < len(t) else ""
+            return {",": " ", ";": " ", "!": "", " ": " ", ":": " ", "%": "%", "_": "_", "|": "‖", "&": "&", "#": "#", "{": "{", "}": "}", "\\": " "}.get(ch, "\\" + ch), i + 2
+        nome, j = m.group(1), i + m.end()
+        if nome == "bTGL":
+            return "β_TGL" + _M_SUAVE, j
+        if nome == "Msun":
+            return "M☉", j
+        if nome == "TGL":
+            return "TGL", j
+        if nome in _GREGO:
+            return _GREGO[nome], j
+        if nome in _SIMB:
+            return ((" %s " % _SIMB[nome]) if nome in _SIMB_ESPACADOS else _SIMB[nome]), j
+        if nome in _FUNCOES:
+            return " " + nome + " ", j
+        if nome in ("left", "right", "displaystyle", "textstyle"):
+            return "", j
+        if nome in ("quad", "qquad"):
+            return " ", j
+        if nome in ("mathrm", "text", "textrm", "operatorname", "mathit", "mathbf", "mathsf"):
+            a, j = _m_um(t, _pula(t, j))
+            return a, j
+        if nome == "mathcal":
+            a, j = _m_um(t, _pula(t, j))
+            return "".join(_CAL.get(ch, ch) for ch in a), j
+        if nome in ("tfrac", "frac", "dfrac"):
+            a, j = _m_um(t, _pula(t, j))
+            b, j = _m_um(t, _pula(t, j))
+            if (a, b) == ("1", "2"):
+                return "½", j
+            return ("%s/%s" if (len(a) == 1 or a.isalnum()) and (len(b) == 1 or b.isalnum()) else "(%s)/(%s)") % (a, b), j
+        if nome == "sqrt":
+            a, j = _m_um(t, _pula(t, j))
+            return "√" + (a if re.fullmatch(r"[\w_]+\u0003?", a) else "(" + a.replace(_M_SUAVE, "") + ")"), j
+        return "\\" + nome, j          # comando desconhecido: fica, e a guarda de sobra o acusa
+    if c == "=":
+        return " = ", i + 1
+    if c == "+":
+        return " + ", i + 1
+    if c == "-":
+        return _M_MENOS, i + 1
+    if c == ",":
+        return ", ", i + 1
+    return c, i + 1
+
+
+def _pula(t, i):
+    while i < len(t) and t[i] == " ":
+        i += 1
+    if i >= len(t):
+        raise TexFalha("argumento de comando ausente na matematica")
+    return i
+
+
+def _m_seq(t):
+    out, i = [], 0
+    while i < len(t):
+        c = t[i]
+        if c == " ":
+            i += 1
+            continue
+        if c in "^_":
+            arg, i = _m_um(t, _pula(t, i + 1))
+            r = _m_sup(arg) if c == "^" else _m_sub(arg)
+            out.append(r + (_M_SUAVE if r.startswith("_") else ""))
+            continue
+        txt, i = _m_um(t, i)
+        out.append(txt)
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+def _math(m):
+    s = _m_seq(m)
+    s = re.sub(r"(^|[=(\[,+×→⇔⇒≠≈≤≥∝]\s*)" + _M_MENOS + r"\s*", r"\1−", s)
+    s = s.replace(_M_MENOS, " − ").replace(_M_COLADO, "=")
+    s = re.sub(_M_SUAVE + r"(?=[\w√(|])", " ", s).replace(_M_SUAVE, "")
+    s = re.sub(r"\b(%s) (?=[(\[|])" % "|".join(_FUNCOES + ("Tr",)), r"\1", s)
+    return re.sub(r" {2,}", " ", s).strip()
+
+
+def _acha_cifrao(s, i):
+    j = i
+    while j < len(s):
+        if s[j] == "\\":
+            j += 2
+            continue
+        if s[j] == "$":
+            return j
+        j += 1
+    raise TexFalha("matematica $ sem o $ que a fecha")
+
+
+_T_1ARG = {"textbf", "emph", "textit", "textsf", "texttt", "path", "textsc", "textrm", "mbox", "text"}
+_T_DESCARTA = {"vspace": 1, "hspace": 1, "addcontentsline": 3, "phantomsection": 0, "clearpage": 0, "newpage": 0, "medskip": 0, "bigskip": 0, "smallskip": 0,
+               "itshape": 0, "upshape": 0, "small": 0, "noindent": 0, "hfill": 0, "centering": 0, "par": 0}
+
+
+def _t_inline(s):
+    """Texto LaTeX -> Markdown simples (uma linha por paragrafo: o chamador junta). Comando que nao conhece fica na saida e a guarda de sobra o acusa."""
+    out, i, n = [], 0, len(s)
+    while i < n:
+        c = s[i]
+        if c == "$":
+            j = _acha_cifrao(s, i + 1)
+            out.append(_math(s[i + 1:j]))
+            i = j + 1
+        elif c == "\\":
+            m = re.match(r"\\([A-Za-z]+)\*?", s[i:])
+            if not m:
+                ch = s[i + 1] if i + 1 < n else ""
+                i += 2
+                if ch == "\\":
+                    mm = re.match(r"\[[^\]]*\]", s[i:])
+                    i += mm.end() if mm else 0
+                    out.append("\n")
+                else:
+                    out.append({"_": "_", "%": "%", "&": "&", "#": "#", "$": "$", "{": "{", "}": "}", " ": " ", ",": " ", ";": " ", ":": " ", "!": "", "-": "", "/": ""}.get(ch, "\\" + ch))
+                continue
+            nome, i = m.group(1), i + m.end()
+            if nome in _T_1ARG:
+                k = i
+                while k < n and s[k] == " ":
+                    k += 1
+                if k >= n or s[k] != "{":
+                    raise TexFalha("\\%s sem argumento entre chaves" % nome)
+                f = _fecha(s, k)
+                inner, i = _t_inline(s[k + 1:f]), f + 1
+                if nome in ("texttt", "path"):
+                    out.append("`" + inner.replace("`", "") + "`")
+                elif nome == "textbf":
+                    out.append((" " if inner[:1] == " " else "") + "**" + inner.strip() + "**" + (" " if inner[-1:] == " " else ""))
+                elif nome in ("emph", "textit"):
+                    out.append((" " if inner[:1] == " " else "") + "*" + inner.strip() + "*" + (" " if inner[-1:] == " " else ""))
+                elif nome == "textsc":
+                    out.append(inner.upper())
+                else:
+                    out.append(inner)
+            elif nome in _T_DESCARTA:
+                for _ in range(_T_DESCARTA[nome]):
+                    while i < n and s[i] == " ":
+                        i += 1
+                    if i < n and s[i] == "{":
+                        i = _fecha(s, i) + 1
+                out.append("\n\n" if nome == "par" else "")
+            elif nome in _GREGO or nome in _SIMB:
+                out.append(_GREGO.get(nome) or _SIMB[nome])
+            else:
+                out.append("\\" + nome)
+        elif c == "{":
+            f = _fecha(s, i)
+            out.append(_t_inline(s[i + 1:f]))
+            i = f + 1
+        elif c == "~":
+            out.append(" ")
+            i += 1
+        elif s.startswith("---", i):
+            out.append("—")
+            i += 3
+        elif s.startswith("--", i):
+            out.append("–")
+            i += 2
+        elif s.startswith("``", i):
+            out.append("“")
+            i += 2
+        elif s.startswith("''", i):
+            out.append("”")
+            i += 2
+        elif c == "%":
+            k = s.find("\n", i)
+            i = n if k < 0 else k
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def _par_md(txt):
+    s = _t_inline(txt)
+    s = re.sub(r"\s*\n\s*", " ", s)
+    return re.sub(r" {2,}", " ", s).strip()
+
+
+def _italico(s):
+    """A linha em italico, a menos que ja traga outro italico dentro (o itálico aninhado quebraria no Markdown)."""
+    return s if (not s or "*" in s.replace("**", "")) else "*" + s + "*"
+
+
+_RX_ENV = re.compile(r"\\begin\{(quote|flushright)\}(.*?)\\end\{\1\}", re.S)
+
+
+def _bloco_md(tex):
+    """Um trecho do artigo (paragrafos, quote, flushright) -> lista de paragrafos Markdown, na ordem do tex."""
+    pars, pos = [], 0
+
+    def texto(t):
+        for p in re.split(r"\n\s*\n", t):
+            s = _par_md(p)
+            if s:
+                pars.append(s)
+    for m in _RX_ENV.finditer(tex):
+        texto(tex[pos:m.start()])
+        pos = m.end()
+        env, inner = m.group(1), m.group(2)
+        if env == "quote":
+            for p in re.split(r"\\par\b\s*(?:\\medskip)?", inner):
+                s = _par_md(p)
+                if s:
+                    pars.append("> " + (s if "\\upshape" in p else _italico(s)))
+        else:
+            for p in re.split(r"\\\\(?:\[[^\]]*\])?", inner):
+                s = _par_md(p)
+                if s:
+                    pars.append("> " + _italico(s))
+    texto(tex[pos:])
+    return pars
+
+
+def _juntar(pars):
+    """Paragrafos -> texto: linha em branco entre eles; dentro de um blockquote, uma linha «>» em branco."""
+    out = []
+    for k, p in enumerate(pars):
+        if k and p.startswith("> ") and pars[k - 1].startswith("> "):
+            out.append(">")
+        elif k:
+            out.append("")
+        out.append(p)
+    return "\n".join(out)
+
+
+def _sem_latex(texto):
+    r = re.search(r"[\\${}]", re.sub(r"`[^`]*`", "", texto))
+    if r:
+        raise TexFalha("a conversao deixou LaTeX no texto: %r" % texto[max(0, r.start() - 40):r.end() + 40].replace("\n", " "))
+    if re.search(r"\]\(", re.sub(r"`[^`]*`", "", texto)):
+        raise TexFalha("a conversao fez um falso link Markdown: %r" % re.search(r".{0,40}\]\(.{0,40}", texto).group(0))
+
+
+def resumo_md(ab):
+    """O texto entre \\begin{abstract} e \\end{abstract} -> «## Abstract» + um paragrafo por bloco, em Markdown simples."""
+    pars = [_par_md(p) for p in re.split(r"\n\s*\n", ab)]
+    pars = [p for p in pars if p]
+    if not pars:
+        raise TexFalha("o resumo do artigo esta vazio")
+    corpo = "\n\n".join(pars)
+    _sem_latex(corpo)
+    return "## Abstract\n\n" + corpo + "\n"
+
+
+def dedicatoria_md(ded, fecho):
+    """A dedicatoria e o encerramento -> o ultimo bloco do README (começa por uma linha em branco; termina em \\n)."""
+    d, f = _bloco_md(ded), _bloco_md(fecho)
+    if not d or not f:
+        raise TexFalha("a dedicatoria ou o encerramento estao vazios")
+    envs = list(_RX_ENV.finditer(fecho))
+    if not envs or "Tetelestai" not in envs[-1].group(2) or fecho[envs[-1].end():].strip():
+        raise TexFalha("o ultimo bloco do encerramento nao e' o do Tetelestai (o encerramento tem de ser o fim do artigo)")
+    corpo = "\n## %s\n\n%s\n\n## %s\n\n%s\n" % (TEX_TIT_DEDIC, _juntar(d), TEX_TIT_FECHO, _juntar(f))
+    _sem_latex(corpo)
+    return corpo
+
+
+def bloco_do_resumo(t):
+    r"""O texto entre \begin{abstract} e \end{abstract}, achado UMA vez; TexFalha se nao."""
+    ini, fim = "\\begin{abstract}", "\\end{abstract}"
+    if t.count(ini) != 1 or t.count(fim) != 1:
+        raise TexFalha("o tex nao traz exatamente um bloco %s ... %s (%d, %d)" % (ini, fim, t.count(ini), t.count(fim)))
+    return t[t.index(ini) + len(ini):t.index(fim)]
+
+
+def blocos_da_dedicatoria(t):
+    """(dedicatoria_tex, encerramento_tex), cada secao achada UMA vez, a dedicatoria antes do encerramento; TexFalha se nao."""
+    rd = re.compile(r"\\(?:sub)*section\*\{" + re.escape(TEX_TIT_DEDIC) + r"\}")
+    rf = re.compile(r"\\(?:sub)*section\*\{" + re.escape(TEX_TIT_FECHO) + r"\}")
+    d, f = list(rd.finditer(t)), list(rf.finditer(t))
+    if len(d) != 1 or len(f) != 1:
+        raise TexFalha("o tex nao traz exatamente uma secao «%s» e uma «%s» (%d, %d)" % (TEX_TIT_DEDIC, TEX_TIT_FECHO, len(d), len(f)))
+    if d[0].end() > f[0].start():
+        raise TexFalha("a dedicatoria nao vem antes do encerramento")
+    resto = t[f[0].end():]
+    k = re.search(r"\n\\(?:sub)*section\b|\n\\paragraph\b|\\end\{document\}", resto)
+    return t[d[0].end():f[0].start()], resto[:k.start() if k else len(resto)]
+
+
+def carregar_tex(a):
+    """Le o um_absoluto_en.tex (do Nos, conferido com o sha256 do selo; ou o de --tex, de ensaio) e devolve
+    {abstract, dedicatoria, info}; abstract/dedicatoria = None onde falhou (o aviso vai em info['avisos'])."""
+    info = {"arquivo": TEX_ARQ, "origem": None, "sha256": None, "conferido_com_o_selo": False, "resumo": "mantido_antigo", "dedicatoria": "ausente", "avisos": []}
+    res = {"abstract": None, "dedicatoria": None, "info": info}
+    try:
+        p = Path(a.tex) if getattr(a, "tex", None) else Path(a.nos) / TEX_ARQ
+        info["origem"] = "explicita (ensaio)" if getattr(a, "tex", None) else "Nos"
+        if not p.is_file():
+            raise TexFalha("o %s nao existe: %s" % (TEX_ARQ, p))
+        b = p.read_bytes()
+        info["sha256"] = sha256b(b)
+        if info["origem"] == "Nos":
+            sp = Path(a.nos) / "um_absoluto_selo.json"
+            if not sp.is_file():
+                raise TexFalha("o selo do Nos nao existe para conferir o tex: %s" % sp)
+            esperado = (json.loads(sp.read_text(encoding="utf-8")).get("sha256") or {}).get(TEX_ARQ)
+            if esperado != info["sha256"]:
+                raise TexFalha("o %s do Nos (sha16 %s) nao e o do selo (sha16 %s)" % (TEX_ARQ, info["sha256"][:16], str(esperado)[:16]))
+            info["conferido_com_o_selo"] = True
+        t = b.decode("utf-8")
+    except (TexFalha, OSError, ValueError, UnicodeDecodeError) as e:
+        info["avisos"].append("tex indisponivel: %s" % e)
+        return res
+    try:
+        res["abstract"] = resumo_md(bloco_do_resumo(t))
+        info["resumo"] = "ok"
+    except TexFalha as e:
+        info["avisos"].append("resumo: %s" % e)
+    try:
+        ded, fecho = blocos_da_dedicatoria(t)
+        res["dedicatoria"] = dedicatoria_md(ded, fecho)
+        info["dedicatoria"] = "ok"
+    except TexFalha as e:
+        info["avisos"].append("dedicatoria/encerramento: %s" % e)
+    return res
 
 
 # ================================================================================================= o motor do template
@@ -475,6 +898,20 @@ def render_texto(C, texto, partes_dir, portas, segs, rotulo, nivel=0):
                 txt_parte = _trocar(txt_parte, H0DN_FRASE_VELHA_P_IGUAL_NP, "{{bloco:h0dn_paragrafo}}", "parte p_igual_np")
                 txt_parte = _trocar(txt_parte, H0DN_LINHA_VELHA_P_IGUAL_NP_EN, "{{bloco:h0dn_paragrafo_en}}", "parte p_igual_np (linha EN)")
             render_texto(C, txt_parte, partes_dir, portas, segs, "parte:" + nome[6:], nivel + 1)
+        elif nome.startswith("tex:"):
+            # AO LADO (25/11/2026, custodia v415): o resumo e o encerramento VIVEM no artigo; aqui entram como texto herdado do artigo selado (a guarda de
+            # frases do proprio um.py ja os percorreu). Sem o resumo, volta a parte abstract_antigo.md; sem a dedicatoria, nada entra (aviso visivel).
+            k = nome[4:]
+            if k not in ("abstract", "dedicatoria"):
+                raise Falha("bloco tex desconhecido: " + k)
+            flush(tipo_base)
+            if C.tex.get(k):
+                segs.append(("herdado", "tex:" + k, C.tex[k]))
+            elif k == "abstract":
+                arq = Path(partes_dir) / "abstract_antigo.md"
+                if not arq.is_file():
+                    raise Falha("parte ausente (resumo antigo, usada quando o tex falha): " + str(arq))
+                render_texto(C, arq.read_text(encoding="utf-8"), partes_dir, portas, segs, "parte:abstract_antigo", nivel + 1)
         elif nome.startswith("url:"):
             buf.append(C.u(nome[4:]))
         elif nome.startswith("bytes:"):
@@ -483,6 +920,24 @@ def render_texto(C, texto, partes_dir, portas, segs, rotulo, nivel=0):
             buf.append(escalar(C, nome, filtro))
     buf.append(texto[pos:])
     flush(tipo_base)
+
+
+def renderizar_no_teto(C, template, partes_dir, portas):
+    """AO LADO (25/11/2026, claude-site-custodia): o README nao pode quebrar a custodia por tamanho quando a culpa e' do texto herdado do artigo.
+    Se passar do teto, CEDE nesta ordem, com aviso gravado no PINO (campo «tex») e impresso: (1) volta o resumo antigo; (2) sai o bloco da
+    dedicatoria e do encerramento. A mesma regra vale no --gerar e no --verificar (o regenerado tem de ser o mesmo). Se nem assim couber, Falha."""
+    texto, segs = renderizar(C, template, partes_dir, portas)
+    n = len(texto.encode("utf-8"))
+    for k, estado, frase in (("abstract", ("resumo", "mantido_antigo"), "o resumo do artigo"),
+                             ("dedicatoria", ("dedicatoria", "ausente"), "a dedicatoria e o encerramento")):
+        if n <= TETO or not C.tex.get(k):
+            continue
+        C.tex[k] = None
+        C.tex["info"][estado[0]] = estado[1]
+        C.tex["info"]["avisos"].append("teto: %s nao coube (o README daria %d bytes, teto %d); saiu deste README, segue no artigo" % (frase, n, TETO))
+        texto, segs = renderizar(C, template, partes_dir, portas)
+        n = len(texto.encode("utf-8"))
+    return texto, segs
 
 
 def renderizar(C, template, partes_dir, portas):
@@ -623,6 +1078,7 @@ def montar_pino(C, readme_bytes, prim_bytes, template, partes_dir, readme_nome, 
         "selo": {"arquivo": "um_absoluto_selo.json", "sha256": C.f("selo", "sha256")},
         "pin_um_py": C.v("selo.pin_um_py"),
         "gerador": {"readme_pinado.py": sha256f(Path(gerador_dir) / "readme_pinado.py"), "primordial.py": sha256f(Path(gerador_dir) / "primordial.py")},
+        "tex": C.tex["info"],      # AO LADO (25/11/2026): de onde vieram o resumo e o encerramento (sha256 do tex, conferido com o selo?), ou por que ficou o resumo antigo
         "regra": "o README so se edita pelo gerador; qualquer byte fora dele reprova o --verificar e a custodia",
     }
 
@@ -649,7 +1105,7 @@ def escrever_bytes(p, b, rotulo):
 def cmd_gerar(a, C, prim_bytes):
     portas_de = Path(a.portas_de)
     portas = extrair_portas(portas_de.read_text(encoding="utf-8"))
-    texto, segs = renderizar(C, a.template, a.partes, portas)
+    texto, segs = renderizar_no_teto(C, a.template, a.partes, portas)   # 25/11: cede o texto herdado antes de quebrar
     b = texto.encode("utf-8")
     if len(b) > TETO:
         raise Falha("o README passou do teto de %d bytes: %d" % (TETO, len(b)))
@@ -677,6 +1133,10 @@ def cmd_gerar(a, C, prim_bytes):
         pino["gerado_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         est_p = escrever_bytes(pp, (json.dumps(pino, ensure_ascii=False, indent=1) + "\n").encode("utf-8"), "PINO")
     print("%s: %d bytes (teto %d), sha16 %s [%s]; PINO_README.json [%s]" % (a.nome, len(b), TETO, sha256b(b)[:16], est, est_p))
+    ti = C.tex["info"]
+    print("TEX (%s, sha16 %s, conferido com o selo: %s): resumo %s · dedicatoria %s" % (ti["origem"], str(ti["sha256"])[:16], ti["conferido_com_o_selo"], ti["resumo"], ti["dedicatoria"]))
+    for x in ti["avisos"]:
+        print("AVISO README (tex): " + x)
     if a.guarda:
         G = guardar(segs, C.P, prim_bytes.decode("utf-8"))
         if portas_de.is_file():           # a mesma guarda sobre o README ATUAL (todo ele, sem partição), para comparar
@@ -692,6 +1152,7 @@ def cmd_gerar(a, C, prim_bytes):
 
 def cmd_verificar(a, C, prim_bytes):
     erros, avisos = [], []
+    avisos += ["tex: " + x for x in C.tex["info"]["avisos"]]    # AO LADO (25/11/2026): o resumo antigo que ficou ou a dedicatoria que saiu e' aviso visivel, nunca erro
     readme_p = Path(a.readme)
     pino_p = Path(a.pino)
     if not readme_p.is_file() or not pino_p.is_file():
@@ -716,7 +1177,7 @@ def cmd_verificar(a, C, prim_bytes):
             erros.append("o selo do Nós (%s) não é o de que o README nasceu (%s)" % (sha256f(sp)[:16], pino["selo"]["sha256"][:16]))
     try:
         portas = extrair_portas(rb.decode("utf-8"))
-        texto, _ = renderizar(C, a.template, a.partes, portas)
+        texto, _ = renderizar_no_teto(C, a.template, a.partes, portas)   # 25/11: a mesma regra do --gerar
         if texto.encode("utf-8") != rb:
             i = next((k for k, (x, y) in enumerate(zip(texto.encode("utf-8"), rb)) if x != y), min(len(texto), len(rb)))
             erros.append("o README regenerado (%d B) difere do do disco (%d B) a partir do byte %d: %r != %r" % (len(texto.encode("utf-8")), len(rb), i, texto.encode("utf-8")[i:i + 50], rb[i:i + 50]))
@@ -774,6 +1235,7 @@ def main(argv=None):
     ap.add_argument("--pino", help="--verificar: o PINO_README.json")
     ap.add_argument("--conferir-fontes", action="store_true")
     ap.add_argument("--nos")
+    ap.add_argument("--tex", help="ensaio: o um_absoluto_en.tex de onde ler o resumo e o encerramento (padrao: o do --nos, conferido com o sha256 do selo)")
     ap.add_argument("--espelho")
     ap.add_argument("--resultado")
     ap.add_argument("--handoff")
@@ -786,6 +1248,8 @@ def main(argv=None):
     C = Ctx(P, prim_bytes)
     a.portas_de = a.portas_de or str(Path(a.espelho or cam.TB) / "README.md")
     a.nos = a.nos or str(cam.NOS)
+    if not a.extrair_partes:
+        C.tex = carregar_tex(a)    # AO LADO (25/11/2026): o resumo e o encerramento do artigo (falha visivel, nunca quebra: ver carregar_tex)
     if a.extrair_partes:
         if not a.partes:
             raise Falha("--extrair-partes pede --partes")

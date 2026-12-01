@@ -22,6 +22,7 @@ from pathlib import Path
 
 from . import fatos as F
 from . import nos, patches, recibos, textos, util
+from . import gate_movido   # AO LADO (25/11/2026, claude-site-custodia): o gate que a rodada move, só com a decisão do operador
 from .generico import custodia_generica as CG
 from .motor import Passo, aplicado, bloqueado, falta, superado, superado_rel, indeterminado
 from .util import Parar, FalhaLeitura
@@ -239,8 +240,8 @@ def _ap_c3(ctx):
     pin = util.sha256_arquivo(c.NOS / "um.py")
     if pin != selo["sha256"]["um.py"] or selo.get("um_version") != v or pin != Fa["pin"]:
         raise Parar("pino/versão do Nós != fatos — PARAR")
-    if selo["qg_closure_verdict"] != mb["gate"]:
-        raise Parar("gate != cofre %s — PARAR (o gate não se move por custódia)" % ant)
+    if selo["qg_closure_verdict"] != mb["gate"] and not gate_movido.autorizado(c, v, mb["gate"], selo["qg_closure_verdict"]):
+        raise Parar("gate != cofre %s — PARAR (o gate não se move por custódia; só com decisoes\\GATE_MOVIDO_%s.json)" % (ant, v))
     if selo.get("fail_closed_selftest") != "FAIL_CLOSED_SELFTEST_PASSED":
         raise Parar("autoteste não passou")
     if (nos.escada_do_stdout(c, v) or "") != Fa["escada"]["texto"]:
@@ -402,7 +403,12 @@ def _ap_c3(ctx):
     rodada["contratos_com_expected_ladder"] = {"escada": Fa["escada"]["esperadas"], "contratos": sorted(Fa["contratos_expected_ladder"])}
     mv = {"version": v, "custodia": [v], "ordem_do_operador": [ordem_raw.decode("utf-8")], "ordem_sha256": hashlib.sha256(ordem_raw).hexdigest(),
           "um_version_no_selo": v, "seal_timestamp": selo.get("timestamp"), "result_hash": selo.get("result_hash"), "um_py_pin": pin, "gate": selo["qg_closure_verdict"],
-          "gate_identico_ao_da_%s" % ant: True, "selftest": selo["fail_closed_selftest"], "formal_source_hash": pm["formal_source_hash"], "rodada": rodada,
+          # AO LADO (26/11/2026, claude-site-custodia; achado do crítico): o «gate idêntico» era literal True; agora é medido, e o gate movido
+          # por decisão do operador fica dito, com o veredito dos quatro degraus ao lado, lido do selo
+          "gate_identico_ao_da_%s" % ant: selo["qg_closure_verdict"] == mb["gate"],
+          "gate_movido_por_decisao_do_operador": selo["qg_closure_verdict"] != mb["gate"],
+          **({"gate_quatro_degraus": selo["qg_closure_verdict_four_degrees"]} if selo.get("qg_closure_verdict_four_degrees") else {}),
+          "selftest": selo["fail_closed_selftest"], "formal_source_hash": pm["formal_source_hash"], "rodada": rodada,
           "kernel": {"formal_files": len(kfiles), "declaracoes_no_axiom_report": len(pm["axiom_report"]), "fora_do_trio": 0, "lean_novos_desde_%s" % ant: len(novos_lean)},
           "kernel_e_derivado_do_um_py": True,
           "pilar_quantico": {"reaproveitado": reuse.get("reused"), "da_rodada": reuse.get("from_run_finished"), "leitura": reuse.get("reading"), "arquivos_no_cofre": n_qp},
@@ -645,10 +651,24 @@ def _pre_c6(ctx):
 def _ap_c6(ctx):
     Fa = ctx.fatos
     sem = _semantica_do_cofre(ctx)
-    suf = (sem or {}).get("veredito_camada_sufixo")
+    suf = _sufixo_da_semantica(sem)          # AO LADO (26/11/2026, C14-02): era (sem or {}).get("veredito_camada_sufixo")
     slug = (sem or {}).get("titulo_slug") or titulo_slug(ctx)
     r = patches.aplicar_em_arquivo(RUNNER(ctx.c), lambda s: patches.runner_por_versao(s, ctx.versao, Fa["anterior"], Fa, slug, suf), "v%d" % (patches.runner_numeros(util.ler_eol(RUNNER(ctx.c))[0])[0] + 1))
     return r
+
+
+def _sufixo_da_semantica(sem):
+    """AO LADO (26/11/2026, claude-site-custodia; achados C14-02/TX-03 da verificação independente da v415): o segmento semântico do runner (C6) e da
+    camada (C8) caía em SEMANTICA_DECLARADA_SEM_REVISAO quando a rev não trazia veredito_camada_sufixo, mesmo REVISADA (a v406 dizia
+    SEMANTICA_REVISADA_REV1_PELA_GERENCIA_C1). Agora: o sufixo explícito; senão, REVISADA com revisor -> SEMANTICA_REVISADA_REV<n>_PELA_GERENCIA_C1
+    (ou _PELA_REVISORA, se o revisor não for a gerência c1); senão, None (o padrão de antes)."""
+    sem = sem or {}
+    if sem.get("veredito_camada_sufixo"):
+        return sem["veredito_camada_sufixo"]
+    if sem.get("estatuto") == "REVISADA" and sem.get("revisor") and isinstance(sem.get("revisao"), int):
+        quem = "GERENCIA_C1" if "c1" in str(sem["revisor"]).lower() else "REVISORA"
+        return "SEMANTICA_REVISADA_REV%d_PELA_%s" % (sem["revisao"], quem)
+    return None
 
 
 def _semantica_do_cofre(ctx):
@@ -767,7 +787,12 @@ def _ap_c8(ctx):
            % (v, v, ctx.data, ctx.sessao, v, item, v, ", ".join(novos), v, " ".join(estatutos)))
     # 03/11/2026 (c1, v406, lição 44): o segmento semântico vem do SEMANTICA do cofre (veredito_camada_sufixo), como no runner (C6, patches.runner_por_versao) e na
     # ESPEC §709; a letra antiga dizia «SEM_REVISAO» mesmo com uma SEMANTICA_CUSTODIA.rev<n>.json ao lado — o número corrige a frase
-    suf = "REGISTROS_%s_VERIFICADOS_SEM_GATE__%s__" % (v.upper(), (_semantica_do_cofre(ctx) or {}).get("veredito_camada_sufixo") or "SEMANTICA_DECLARADA_SEM_REVISAO")
+    # AO LADO (26/11/2026, achados C14-02/TX-03/V415-P04; redação ratificada pela gerência c1): o sufixo pela revisão do cofre e, com o gate movido nos
+    # FATOS, a forma do degrau da prova final; a linha anterior, intacta:
+    #     suf = "REGISTROS_%s_VERIFICADOS_SEM_GATE__%s__" % (v.upper(), (_semantica_do_cofre(ctx) or {}).get("veredito_camada_sufixo") or "SEMANTICA_DECLARADA_SEM_REVISAO")
+    _sufs = _sufixo_da_semantica(_semantica_do_cofre(ctx)) or "SEMANTICA_DECLARADA_SEM_REVISAO"
+    suf = (("REGISTROS_%s_VERIFICADOS__O_GATE_NO_DEGRAU_DA_PROVA_FINAL__VALIDADE_NAO_CREDITACAO__QUATRO_DEGRAUS_AO_LADO__%s__" % (v.upper(), _sufs))
+           if gate_movido.movido_nos_fatos(Fa) else ("REGISTROS_%s_VERIFICADOS_SEM_GATE__%s__" % (v.upper(), _sufs)))
     nao = []
     for k in novos:
         nao += ["(%s, %s) %s" % (v, k, x) for x in (core.get(k) or {}).get("nao_diz", [])]
@@ -991,6 +1016,14 @@ def caminhos_a_commitar(ctx):
     ps = ["vault/originals_copy/um_unificado_" + v, "vault/originals_copy/tgl_kernel_" + v, "fronteira_tgl/runner/one_fronteira.py",
           "fronteira_tgl/runner/custodia_generica.py", "fronteira_tgl/LEDGER_DE_PINOS.md", "fronteira_tgl/ledger_de_pinos.json", "fronteira_tgl/render3d.json",
           "patents/_formula_completa/tgl_formula_completa.py", "patents/_formula_completa/camada_generica.py"]
+    # AO LADO (26/11/2026, claude-site-custodia; HANDOFF_v415_ADENDO_01_BN_B22.md da gerência c1, item 3): os recibos do B(n) que rodou DEPOIS do C3
+    # ficam AO LADO do cofre (o um_unificado_vNNN não se sobrescreve), em vault/originals_copy/recibos_bancada_vNNN/; entram no commit se existirem.
+    ps.append("vault/originals_copy/recibos_bancada_" + v)
+    # AO LADO (26/11/2026, achado V415-P03 da verificação independente): o pilar quântico CALCULADO na rodada, que só existia na área temporária do
+    # rito, fica ao lado do cofre em vault/originals_copy/pilar_quantico_vNNN/ (os três pinos do selo conferidos); entra no commit se existir.
+    ps.append("vault/originals_copy/pilar_quantico_" + v)
+    # AO LADO (26/11/2026, achado V415-P08): a sonda da prova final e o selo ACOM, que o cofre não guardou, ficam ao lado em complemento_vNNN/
+    ps.append("vault/originals_copy/complemento_" + v)
     rec = _recibo_lido(ctx, "C7")
     nomes = (rec or {}).get("resultados") or [Path(f).name for f in _runs_com_veredito(ctx, v)[:2]]     # sem recibo desta execução: os 2 mais novos com o veredito da versão
     for nome in nomes:
@@ -998,7 +1031,17 @@ def caminhos_a_commitar(ctx):
     # AO LADO (11/11/2026, claude-site-custodia; v410): contra o HEAD (worktree + índice). Um C14 que parou depois do `git add` deixa os seus próprios
     # arquivos no índice; `git diff --name-only` (worktree x índice) não os via e a rodada seguinte os tomava por alheios.
     mod = util.git(cen, "diff", "HEAD", "--name-only", "--", "patents").splitlines() + util.git(cen, "ls-files", "--others", "--exclude-standard", "--", "patents").splitlines()
-    ps += [p for p in mod if re.search(r"(_FINAL\.py|_FINAL\.manifest\.json|/results/|/seals/|_formula_completa/)", p) and ".bak_" not in p]
+    # AO LADO (26/11/2026, achado TQ-05 da verificação dirigida): das execuções NOVAS dos dispositivos (results/<carimbo>/ e seals/<carimbo>/), só a
+    # mais nova de cada patente entra; as superadas (na v415, a das 13:18, com o veredito antigo da camada) ficam fora do commit. A linha anterior:
+    #     ps += [p for p in mod if re.search(r"(_FINAL\.py|…|_formula_completa/)", p) and ".bak_" not in p]
+    _rx_run = re.compile(r"^(patents/[^/]+)/(results|seals)/(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})/")
+    _novas = {}
+    for _p in mod:
+        _m = _rx_run.match(_p)
+        if _m:
+            _novas[(_m.group(1), _m.group(2))] = max(_novas.get((_m.group(1), _m.group(2)), ""), _m.group(3))
+    _mais_nova = lambda _p: (not _rx_run.match(_p)) or _novas.get((_rx_run.match(_p).group(1), _rx_run.match(_p).group(2))) == _rx_run.match(_p).group(3)
+    ps += [p for p in mod if re.search(r"(_FINAL\.py|_FINAL\.manifest\.json|/results/|/seals/|_formula_completa/)", p) and ".bak_" not in p and _mais_nova(p)]
     out = []
     for p in dict.fromkeys(ps):
         if (cen / p).exists():
@@ -1027,6 +1070,14 @@ def _pre_c14(ctx):
     ps, notas = caminhos_a_commitar(ctx)
     if not ps:
         f.append("nada a commitar na lista de permissão")
+    # AO LADO (26/11/2026, achado C14-03): o commit da Central vem depois do registro (C13); sem ele, a mensagem e o Atlas sairiam sem a custódia
+    try:
+        from .memorias import _ja_c13
+        m13 = _ja_c13(ctx)
+        if not m13.satisfeita:
+            f.append("o registro da custódia (C13) não está aplicado: %s" % m13.detalhe[:160])
+    except Exception as e:  # noqa: BLE001
+        f.append("a marca do C13 não pôde ser lida: %r" % (e,))
     m5 = _ja_c5(ctx)
     if not m5.satisfeita:
         # no plano (leitura) não se espera: o snapshot em curso é dito; em `executar` espera até 5 s
@@ -1079,7 +1130,7 @@ def _ap_c14(ctx):
     c, v = ctx.c, ctx.versao
     ps, notas = caminhos_a_commitar(ctx)
     Fa = ctx.fatos
-    msg = commit_central(ctx, Fa)
+    msg = commit_central(ctx, Fa, ps, notas)          # AO LADO (26/11/2026, C14-03/C14-04): a mensagem conhece a lista
     viol = textos.portao(msg, textos.conhecidos_da_rodada(ctx), rotulo="commit")
     if viol:
         raise Parar("o portão de texto reprovou a mensagem do commit da Central", viol)
@@ -1093,8 +1144,24 @@ def _ap_c14(ctx):
     return {"commit": cm["commit"], "fora_da_custodia": notas, "alheios_no_indice_preservados": cm["alheios_preservados"]}
 
 
-def commit_central(ctx, Fa):
+def _notas_do_commit(ctx):
+    """AO LADO (26/11/2026, claude-site-custodia; achado C14-04 da verificação independente da v415): as mudanças de verificação da rodada que a
+    mensagem deve contar (pedras antigas do runner, regras novas, consertos ao lado), lidas de decisoes\\DEFEITOS_E_ERRATAS_vNNN.json (o mesmo
+    arquivo da rota do C16). Sem ele, nada."""
+    p = ctx.c.G1 / "decisoes" / ("DEFEITOS_E_ERRATAS_%s.json" % ctx.versao)
+    if not p.is_file():
+        return []
+    d = util.ler_json(p)
+    if d.get("versao") != ctx.versao:
+        raise Parar("DEFEITOS_E_ERRATAS_%s.json não é da versão" % ctx.versao, [str(p)])
+    return [util.ascii_sem_acento(x) for x in (d.get("para_o_commit") or d.get("erratas_ao_lado") or [])]
+
+
+def commit_central(ctx, Fa, ps=None, notas=None):
+    # AO LADO (26/11/2026, claude-site-custodia; achados C14-03 e L13): o título e a linha das memórias diziam «Atlas» por molde, mesmo com o Atlas
+    # fora da lista; agora dizem o que a lista leva (ps), e a linha das memórias diz que as da sessão vão à fila. Sem ps (chamada antiga), o de antes.
     v, ant = ctx.versao, Fa["anterior"]
+    atlas = (ps is None) or ("memory/TGL_ATLAS.md" in ps)
     bd = ctx.bloco_diario
     tit = util.ascii_sem_acento(bd.titulo_pt).lower() if bd else v
     m = _manifest_do_cofre(ctx) or {}
@@ -1102,18 +1169,24 @@ def commit_central(ctx, Fa):
     runner_n = patches.runner_numeros(util.ler_eol(RUNNER(ctx.c))[0])[0]
     led = util.ler_json(ctx.c.CEN / "fronteira_tgl" / "ledger_de_pinos.json")
     nd = len(_patentes(ctx.c))
-    corpo = ["custodia(%s): %s - cofre + kernel, runner v%d, %d dispositivos na camada %s, FINAL, ledger, Atlas" % (v, tit, runner_n, nd, v), "",
+    corpo = ["custodia(%s): %s - cofre + kernel, runner v%d, %d dispositivos na camada %s, FINAL, ledger%s" % (v, tit, runner_n, nd, v, ", Atlas" if atlas else ""), "",
              "Cofre e kernel:", "- cofre um_unificado_%s: %s artefatos, %s divergentes do selo;" % (v, m.get("n_artifacts"), m.get("mismatches")),
-             "- kernel tgl_kernel_%s: %d formais / %d declaracoes, 0 fora do trio (modulo novo %s)." % (v, Fa["kernel"]["formais"], Fa["kernel"]["declaracoes"], mods), "",
+             "- kernel tgl_kernel_%s: %d formais / %d declaracoes, 0 fora do trio (modulo%s novo%s %s)." % (v, Fa["kernel"]["formais"], Fa["kernel"]["declaracoes"], *(("s", "s") if len(Fa["kernel"]["modulos_novos"]) > 1 else ("", "")), mods), "",   # AO LADO (C14-04): o plural
              "Runner, dispositivos e ledger:",
              "- runner da Fronteira v%d: a pedra generica le o cofre %s contra o %s pelo nome, com dois ceticos; aprovado duas vezes;" % (runner_n, v, ant),
              "- camada %s do modulo comum: %d/%d;" % (v, nd, nd), "- %d FINAL regerados e rodados, rc 0 em %d/%d;" % (nd, nd, nd),
              "- ledger de pinos: %s erros, %s avisos." % (led.get("erros"), led.get("avisos")), "",
-             "Memorias: Atlas e memorias da sessao com o registro da custodia.", ""]          # a rota custodia.vN NAO e' citada: so entra no mapa em C16, depois do push e da conferencia final
+             (("Memorias: o Atlas com o registro da custodia; as memorias da sessao foram depositadas na fila da memoria, para a gerencia c1." if atlas else
+               "Memorias: o Atlas fica fora deste commit (%s); as memorias da sessao foram depositadas na fila da memoria, para a gerencia c1."
+               % util.ascii_sem_acento("; ".join(notas or []) or "nao esta na lista")) if ps is not None
+              else "Memorias: Atlas e memorias da sessao com o registro da custodia."), ""]          # a rota custodia.vN NAO e' citada: so entra no mapa em C16, depois do push e da conferencia final
+    extra = _notas_do_commit(ctx)
+    if extra:
+        corpo += ["Mudancas de verificacao desta rodada (ao lado, com backup de bytes; as redacoes ratificadas pela gerencia c1):"] + ["- %s" % x for x in extra] + [""]   # AO LADO (TQ-09)
     o = ctx.ordem or textos.ordem_padrao(ctx.c)
     if o and o.is_file():
         corpo.append("Ordem do operador (arquivo verbatim %s, sha16 %s)." % (o.name, util.sha16(o)))
-    corpo += ["", "PROVADA = validade; a creditacao segue recusada; o gate nao se moveu."]
+    corpo += ["", "PROVADA = validade; a creditacao segue recusada; %s." % gate_movido.frase(Fa, "pt", ascii_=True)]   # AO LADO (26/11/2026): pelos fatos
     if ctx.coautor:
         corpo += ["", "Co-Authored-By: %s" % ctx.coautor]
     return "\n".join(corpo) + "\n"
