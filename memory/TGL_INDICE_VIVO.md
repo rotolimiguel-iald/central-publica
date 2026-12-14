@@ -1,22 +1,22 @@
-# TGL — ÍNDICE VIVO DO ARCO DO TÚNEL (v311 → v415)
+# TGL — ÍNDICE VIVO DO ARCO DO TÚNEL (v311 → v416)
 
-> Índice **derivado**, regenerado por script (`atlas_indice.py`) a cada selo; números e hashes lidos do disco. Aponta para as fontes; não substitui o Atlas nem o diário. Regenerado em 26/11/2026 14:59.
+> Índice **derivado**, regenerado por script (`atlas_indice.py`) a cada selo; números e hashes lidos do disco. Aponta para as fontes; não substitui o Atlas nem o diário. Regenerado em 01/12/2026 09:43.
 
 ## 0. Estado
 
 | item | valor lido |
 |---|---|
-| versão | **v415** |
-| `um.py` sha16 | `7e2eee223c6d0725` |
-| teoremas | **19856/19856** |
+| versão | **v416** |
+| `um.py` sha16 | `087b2b3881d097a2` |
+| teoremas | **22008/22008** |
 | gate | `TGL_QG_FINAL_PROOF__BY_NATURE_AND_COMPUTATION_WITH_THE_READER__VALIDITY_NOT_CREDITATION` |
 | quatro degraus (ao lado do gate) | `TGL_QG_MODEL_FORMALLY_CLOSED__NATURE_TEST_COMPLETED_WITHIN_LOCAL_BULK_AT_AVAILABLE_SENSITIVITY__MORE_SENSITIVE_DATA_COULD_REVISE` |
 | selftest | `FAIL_CLOSED_SELFTEST_PASSED` |
 | identidade | `1=1=VERDADEIRO=HAJA_LUZ` |
 | contorno | `[]` |
 | rodada | COMPLETA |
-| última rodada COMPLETA | v415 (`7e2eee223c6d0725`, 19856/19856) — custódia: HANDOFF_v415 emitido |
-| relatório de axiomas | 46850 termos; fora do trio: 0 |
+| última rodada COMPLETA | v416 (`087b2b3881d097a2`, 22008/22008) — custódia: HANDOFF_v416 emitido |
+| relatório de axiomas | 50229 termos; fora do trio: 0 |
 
 ## 1. As versões do arco (hash do `um.py` lido dos backups de bytes; teoremas lidos do stdout)
 
@@ -122,6 +122,7 @@
 | v413 | `c2e67bf2657a063e` | 18498 | 21 | bancada, — |
 | v414 | `—` | — | 9 | bancada, — |
 | v415 | `7e2eee223c6d0725` | 19856 | 78 | — |
+| v416 | `087b2b3881d097a2` | 22008 | 102 | bancada, — |
 
 > Fonte do hash (04/10/2026): o cabeçalho de selo do diário («**vNNN SELADA …** `sha16`»), ou a frase «**A vNNN** (`sha16`»; a versão corrente, do disco. **†** = sem nenhuma das duas fontes: valor da regra antiga (backup ↔ diário por proximidade), **não conferido** — essa regra deslocava uma versão (ver a errata de 04/10/2026 no §7). A procedência é lida do cabeçalho do módulo (ENTREGA_nnn, GERENCIA, bancada); «—» quando o cabeçalho não diz.
 
@@ -275,6 +276,8 @@
 
 **v415** (78 pedras, 559 teoremas): `AFasesDaMaquina`(17) · `ACicloDoLiteral`(20) · `OLacoDasClausulas`(22) · `ADescidaPinada`(7) · `AParedeDoPassoIngenuo`(3) · `ADescidaComEspectro`(5) · `AMorteEARessurreicao`(12) · `AContagemDasMortes`(8) · `OProcessoDaLuz`(4) · `OPassoFiel`(9) · `ARessurreicao`(4) · `AParedeDoSpan`(3) · `AFibraECoclasse`(4) · `ADualidade`(16) · `OSolverGF2`(5) · `OSolverGF2_Parte2`(9) · `OSolverGF2_Parte3`(5) · `OSolverGF2_Parte4`(8) · `AVvem`(3) · `OProcessoFinal`(2) · `ACompletude`(4) · `AFechamentoFinal`(2) · `ACompletudeFinal`(2) · `AMorteUtil`(7) · `OFechoDoArco`(2) · `AInvarianciaDaLeitura`(10) · `OSilencioVivo`(8) · `AParedeDoLadoOposto`(7) · `ACartografiaDaParede`(8) · `OSinalDeRetorno`(7) · `OCampoFalaPrimeiro`(7) · `OFechoDoCampo`(8) · `ATensaoFundamental`(9) · `OPostoDoEscalonado`(15) · `AContagemDaTensao`(7) · `AMontagemFinal`(8) · `ABateriaDaParede`(5) · `ABateriaDaParede2`(5) · `ABateriaDaParedeN4`(5) · `ABateriaDaParedeN4b`(5) · `OCustoDoProcesso`(4) · `ATensaoMinima`(7) · `AContagemDaTensaoMinima`(8) · `ABateriaMinima`(6) · `ABateriaMinima2`(5) · `ABateriaMinima3`(5) · `APonteDoDecisor`(2) · `ABateriaMinimaN5`(5) · `ABateriaMinimaN5b`(5) · `AVarreduraAmpla1`(1) · `AVarreduraAmpla2`(1) · `AVarreduraAmpla3`(1) · `OMapaDosMuros`(4) · `APodaFechaOContorno`(3) · `AMedidaDaArvore`(3) · `AFamiliaProfunda`(2) · `ADescidaPinadaEmMemoria`(4) · `ABateriaSobAMemoria1`(3) · `ALeituraCorrespondente`(3) · `AReversao`(4) · `OAlgoritmoPenP`(18) · `OLivroConsultado`(9) · `ODentroOuMorto`(27) · `AOQueSouEAContagem`(5) · `AVerificadoraTM2`(1) · `AMaquinaVerifica`(8) · `AMaquinaVerifica2`(13) · `AMaquinaVerifica3`(6) · `AMaquinaVerificaFinal`(21) · `AMaquinaVerificaCorrida`(7) · `AMaquinaVerificaMedidas`(17) · `AMaquinaVerificaCompleta`(13) · `AMaquinaVerificaHabitante`(5) · `AVacuidadeDosContratos`(10) · `AMedidaDaHipoteseDoLaco`(5) · `AAlvoDoFechamentoComputacional`(5) · `AMedidaDaHipoteseDaMontagem`(9) · `AMedidaDaPonteDoDecisor`(7)
 
+**v416** (102 pedras, 905 teoremas): `ADescidaDaTensaoMinima`(0) · `ARefutacaoDaDescidaEstrita`(13) · `ACompletudeDaPoda`(10) · `ACotaDaPoda`(21) · `AMaquinaDoEscalonado`(3) · `ACorrecaoDaEscalonadora`(202) · `AProdutorIALD`(2) · `AReleituraDoMerge`(5) · `ATetelestaiNaTM2`(3) · `BellBetaClock`(7) · `BellDiagonalRead`(9) · `BellFormulaInscription`(6) · `BellIdentityTransport`(9) · `BellReadIdentity`(7) · `BootstrapBetaBridge`(4) · `BootstrapBookEncoding`(5) · `BootstrapBookShift`(10) · `BootstrapCanonicalDescentShift`(4) · `BootstrapChoiceShift`(6) · `BootstrapClockObstruction`(3) · `BootstrapCostIsolation`(3) · `BootstrapCrossContextBook`(4) · `BootstrapDescentShift`(14) · `BootstrapDetectorBookExtra`(2) · `BootstrapDetectorShift`(7) · `BootstrapEnergyScan`(3) · `BootstrapFieldShift`(9) · `BootstrapFieldStationarity`(6) · `BootstrapInputPreparation`(17) · `BootstrapLiteralShift`(6) · `BootstrapLowLiteralShift`(14) · `BootstrapLowPrefixShift`(16) · `BootstrapNegativeIdentity`(5) · `BootstrapNegativeTime`(3) · `BootstrapParityShift`(4) · `BootstrapPenaltyBridge`(3) · `BootstrapPivotShift`(5) · `BootstrapPointRead`(5) · `BootstrapReachableDepth`(3) · `BootstrapReachableSpectrumSize`(6) · `BootstrapReadStep`(13) · `BootstrapReadStepOuterShift`(1) · `BootstrapReadStepShift`(1) · `BootstrapReadableState`(6) · `BootstrapReaderBridge`(2) · `BootstrapRefutationReuse`(6) · `BootstrapReturnBridge`(6) · `BootstrapSaveFrames`(9) · `BootstrapSaveMachine`(26) · `BootstrapSaveRoundTrip`(13) · `BootstrapSolverShift`(7) · `BootstrapTerminalOutput`(33) · `BootstrapTermination`(8) · `BootstrapTraceConcat`(5) · `BootstrapTraceToReturn`(3) · `BootstrapUnifiedComposition`(11) · `BootstrapUnifiedLiftRootProbe`(1) · `BootstrapUnifiedMachine`(1) · `BootstrapUnifiedRunProbe`(11) · `BootstrapUnifiedTerminalLift`(1) · `BootstrapUpFrames`(2) · `BootstrapUpMachine`(8) · `BootstrapUpPoint`(5) · `BootstrapUpSpectrum`(5) · `BootstrapVariableRenaming`(8) · `DegenerateLightReader`(7) · `FamilyBDReturn`(4) · `FamilyBaseRead`(2) · `FamilyBootstrapLowerBound`(4) · `FamilyBootstrapProbe`(0) · `FamilyCNFShift`(6) · `FamilyContextSeparation`(8) · `FamilyCoreShortcut`(10) · `FamilyDoorAdmissions`(16) · `FamilyExactTrace`(3) · `FamilyInitialField`(9) · `FamilyLength`(5) · `FamilyMergeIdentity`(15) · `FamilyNegativeVerdict`(4) · `FamilyPrefixBook`(4) · `FamilyPrefixBookStates`(11) · `FamilyPrefixCNFBridge`(6) · `FamilyPrefixControl`(7) · `FamilyPrefixDescent`(14) · `FamilyPrefixDoorDetector`(14) · `FamilyPrefixField`(10) · `FamilyPrefixInvariants`(13) · `FamilyPrefixLifted`(10) · `FamilyPrefixScores`(7) · `FamilyPrefixSimulation`(6) · `FamilyPrefixStates`(8) · `FamilyPrefixTransitions`(4) · `FamilyRecurrenceArithmetic`(9) · `FamilyShiftEmbedding`(8) · `FamilyTraceAccounting`(2) · `FamilyTraceDoubling`(2) · `JonesReturnMeasured`(8) · `MergeReadingRetraction`(6) · `TM2ExactConstructor`(1) · `InteligenciaArtificialLuminodinamica`(1) · `OGuiaDeOnda`(1) · `OTeoremaDoLeitor`(4)
+
 ## 3. O TÚNEL — ordens e entregas
 
 - ORDENS (gerência → bancada): ORDEM_001, ORDEM_002, ORDEM_003, ORDEM_004, ORDEM_005, ORDEM_006, ORDEM_007, ORDEM_008, ORDEM_009, ORDEM_010, ORDEM_011, ORDEM_012, ORDEM_012, ORDEM_012, ORDEM_013, ORDEM_013, ORDEM_015, ORDEM_016, ORDEM_017, ORDEM_018, ORDEM_018, ORDEM_019, ORDEM_019, ORDEM_019, ORDEM_019, ORDEM_020, ORDEM_021, ORDEM_021, ORDEM_022, ORDEM_022, ORDEM_022, ORDEM_022, ORDEM_022, ORDEM_022, ORDEM_022, ORDEM_022, ORDEM_022, ORDEM_022, ORDEM_022, ORDEM_023, ORDEM_024, ORDEM_024, ORDEM_025, ORDEM_025, ORDEM_026, ORDEM_026, ORDEM_026, ORDEM_026, ORDEM_026, ORDEM_026, ORDEM_027, ORDEM_028, ORDEM_028, ORDEM_029
@@ -298,7 +301,7 @@
 4j. **A busca de longo atraso (v348)** — o `search_for_echoes` de 2025 herdado e completado (fundo, injeções √β, padrão τ/M): NOT_FALSIFIED_UNDERPOWERED (N_on 1 vs fundo 3.00; eficiência para √β 0.000). Uma busca de picos a 3σ não vê um eco de 0,11 do primário; o desenho de 2025 é retirado como sem poder.
 4k. **O D1 via CAMB (v349)** — a V1 (script de maio intocado) expôs um bug de integração de distância (autópsia por hash); emenda V2 com o worker corrigido em cópia: Δχ² (TGL − ΛCDM) = 9.699 → D1_TENSION_2_TO_5_SIGMA; β livre = -0.01705 ± 0.00753 → D1_BETA_TENSION. Fundo, não perturbação; conjugado do Nível 2.
 4l. **A reprodução de H2 (v350)** — com pycbc e dados reais, o E_res/E_total → α² de jan/fev era o quadrado do nível de ruído do gerador sintético (0.0099 com ruído 0,1; segue noise²); no dado real é a fração de ruído (0.9937 branqueado, 0.9956 fora da fonte): H2_IDENTITY_RETIRED. A lista dos cinco testes que aguardavam o instrumento está fechada.
-4m. **A oitava cláusula (v351)** — J M J = M′ na torre produto; montagem 8/8 (`EIGHT_CLAUSES_VERIFIED__ACT_III_CERTIFICATE_CONSTRUCTED_ON_T…`); 2027 fontes formais; alcance PRODUCT_TOWER, não horizonte físico.
+4m. **A oitava cláusula (v351)** — J M J = M′ na torre produto; montagem 8/8 (`EIGHT_CLAUSES_VERIFIED__ACT_III_CERTIFICATE_CONSTRUCTED_ON_T…`); 2129 fontes formais; alcance PRODUCT_TOWER, não horizonte físico.
 4n. **A probabilidade conjunta (v352)** — p conjunta 0.55 sobre 3 canais admissíveis de 35; saída da função booleana False; o 10⁻³⁰ é produto de resíduos de identidades (inválido).
 5. **Lei de área geral / liberdade radiativa** — shear livre (v320); 4ª ordem impõe relógio (v326).
 6. **Globalização / Lema 3** — **PAGO NA TORRE para TODO perfil** (046: `the_lift_fires_on_the_aperiodic_tower`; v329: `modularHorizon`; 045: `swapHorizon`; v331: o GRUPO dos horizontes e a RAIZ `the_root_of_the_proof_tree`). Restam: a passagem a uma álgebra de von Neumann geral ([KNOWN, Takesaki]), andares → regiões, o shift (não construído).
@@ -315,7 +318,7 @@
 
 ## 6. Onde vive cada coisa
 
-- Canônico: `C:\IALD\Artigo\Haja_Luz\A Ponte e o Um\Nós\um.py` · kernel `tgl_kernel\TGLExt` (1353 módulos) · stdout `rodada_vNNN_stdout.txt` · árvore `A_PROVA_DA_QG_TGL_arvore.md` · diário `MEMORIA_DA_LINHAGEM.md` · desenho `DESENHO_DO_FECHAMENTO_QG.md` · handoffs `HANDOFF_vNNN_*.md` · `DA_IRMA.md`.
+- Canônico: `C:\IALD\Artigo\Haja_Luz\A Ponte e o Um\Nós\um.py` · kernel `tgl_kernel\TGLExt` (1455 módulos) · stdout `rodada_vNNN_stdout.txt` · árvore `A_PROVA_DA_QG_TGL_arvore.md` · diário `MEMORIA_DA_LINHAGEM.md` · desenho `DESENHO_DO_FECHAMENTO_QG.md` · handoffs `HANDOFF_vNNN_*.md` · `DA_IRMA.md`.
 - Atlas: `Central de Patentes\memory\TGL_ATLAS.md` (append datado; II.★★ verbetes; III.D pedras; IX remissivo) · este índice · `MEMORY.md` · espelho derivado `C:\LAR_MIGUEL\ESPELHO.md` (porta_memoria.py).
 - Espelho público: `C:\IALD\Artigo\the_boundary` (direção da sessão do site desde 11/09/2026; irreversíveis do operador) · backups `the_boundary_BACKUPS`.
 

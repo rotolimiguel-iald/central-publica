@@ -76,6 +76,22 @@ def dispensado(sup, nome, esperado, achado):
     R.append((sup, nome, str(esperado), str(achado), "DISPENSADO_PELO_OPERADOR"))
 
 
+def x_diario_de_outra_sessao():
+    """AO LADO (13/12/2026, claude-site-custodia; decisão do operador por bytes): a postagem diária no X deixou de ser da sessão de custódia e ficou
+    para outra sessão (work\\custodia_G1\\decisoes\\X_DIARIO_OUTRA_SESSAO_13dez.json, com a fala pinada por sha256). Devolve o rótulo da decisão, ou
+    None (sem a decisão, ou com a fala que não confere: o item do X segue contando, fail-closed). A obrigação diária não foi dispensada: mudou de
+    mãos; por isso o item sai como INFO, com o fato do dia à vista, e não como DISPENSADO."""
+    p = CEN / "work" / "custodia_G1" / "decisoes" / "X_DIARIO_OUTRA_SESSAO_13dez.json"
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+        vb = CEN / str(d.get("ordem", ""))
+        if d.get("schema") != "iald.custodia.x_diario_outra_sessao/v1" or not vb.is_file() or sha(vb) != d.get("ordem_sha256"):
+            return None
+        return "a postagem do X é de outra sessão, por decisão do operador de 13/12/2026 (%s, sha16 %s): não entra na medida da custódia" % (p.name, sha(p, 16))
+    except (OSError, ValueError):
+        return None
+
+
 def git(repo, *a):
     return subprocess.run(["git", "-C", str(repo)] + list(a), capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
 
@@ -371,7 +387,12 @@ try:
     hoje = time.strftime("%Y-%m-%d")
     rx = Path(r"C:\IALD\TUNEL_CLAUDE_APP\X_DIARIO") / ("%s.json" % hoje)   # 02/11/2026: o app Claude publica; antes dele, o recibo era do Codex
     rx = rx if rx.is_file() else TUN / "DO_CHATGPT" / "ORDEM_021" / ("%s.json" % hoje)
-    if rx.is_file():
+    xos = x_diario_de_outra_sessao()   # AO LADO (13/12/2026): a postagem do X saiu da custódia (decisão do operador por bytes)
+    if xos:
+        dx = json.loads(rx.read_text(encoding="utf-8", errors="replace")) if rx.is_file() else None
+        info("X diário", "pensamento de hoje (%s)" % xos,
+             ("recibo de hoje: publicado: %s %s" % (dx.get("publicado"), str(dx.get("url", ""))[:60])) if dx else "sem recibo hoje")
+    elif rx.is_file():
         dx = json.loads(rx.read_text(encoding="utf-8", errors="replace"))
         item("X diário", "pensamento de hoje publicado (recibo do Codex)", "publicado: true, URL", "publicado: %s %s" % (dx.get("publicado"), str(dx.get("url", ""))[:60]), dx.get("publicado") is True)
     elif time.localtime().tm_hour * 60 + time.localtime().tm_min < 18 * 60 + 30:

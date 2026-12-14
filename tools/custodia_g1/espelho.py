@@ -897,6 +897,7 @@ def _assinatura(ctx):
     import hashlib
     h = hashlib.sha256()
     itens = [c.TB / "README.md", c.TB / "ESTADO_ATUAL.md", c.TB / "read-brief.md", c.TB / "llms.txt", c.TB / "TUNEL.json", c.TB / "TUNEL.md", c.TB / "PORTA.json", c.TB / "PORTA.md",
+             c.TB / "LEITURA" / "LEITURA.json",   # AO LADO (13/12/2026): o índice de leitura entra na assinatura do ponto fixo
              c.SITE / "read-brief.md", c.SITE / "llms.txt"] + sorted((c.TB / "secoes").glob("*")) + sorted((c.SITE / "secoes").glob("*"))
     for p in itens:
         if not p.is_file():
@@ -945,10 +946,30 @@ def _verificar_readme_pinado(ctx):
     return []
 
 
+def _gerar_leitura_ia(ctx):
+    """AO LADO (13/12/2026, claude-site-custodia): tools/custodia_g1/leitura_ia.py --espelho <TB> (escreve TB/LEITURA; determinístico)."""
+    c = ctx.c
+    g1 = Path(__file__).resolve().parent
+    exigir_rc0(util.rodar([_py(ctx), "-X", "utf8", str(g1 / "leitura_ia.py"), "--espelho", str(c.TB)], cwd=c.CEN, timeout=900), "leitura_ia.py")
+
+
+def _verificar_leitura_ia(ctx):
+    """AO LADO (13/12/2026): a LEITURA/ do espelho é a que o gerador dá hoje, byte a byte (lista de falhas para _conf_e08)."""
+    c = ctx.c
+    g1 = Path(__file__).resolve().parent
+    r = util.rodar([_py(ctx), "-X", "utf8", str(g1 / "leitura_ia.py"), "--espelho", str(c.TB), "--verificar"], cwd=c.CEN, timeout=900)
+    if r["rc"] != 0:
+        return ["LEITURA/ não confere com o gerador (leitura_ia.py --verificar, rc %s): %s" % (r["rc"], " | ".join(r["saida"].strip().splitlines()[-3:]))]
+    return []
+
+
 def _ap_e08(ctx):
     c = ctx.c
     sig_ant, passadas = None, []
     for i in range(1, 5):
+        # AO LADO (13/12/2026, claude-site-custodia; ordem do operador por bytes, sha16 ce16443033c56c9c): a camada de leitura para as IAs (LEITURA/)
+        # nasce antes das portas e do README em cada passada: as portas a indexam e o README (blocos signo, leitura_ia, teoremas) a lê.
+        _gerar_leitura_ia(ctx)
         exigir_rc0(_banc(ctx, "gerar_secoes.py"), "gerar_secoes.py")
         exigir_rc0(_rodar_git(ctx, "add", "-A"), "git add -A")
         exigir_rc0(_tb(ctx, "gerar_portas.py"), "gerar_portas.py")
@@ -981,8 +1002,12 @@ def _conf_e08(ctx):
     d = auditar_numeros_citados(ctx, CITADAS_DO_E08)
     f += ["número citado defasado: %s cita %s=%s, real %s" % (x["superficie"], x["arquivo"], x["citado"], x["real"]) for x in d]
     f += rotulo_do_teste_no_readme(ctx)
-    if len(ctx.ler(ctx.c.TB / "README.md").encode("utf-8")) > 40960:
-        f.append("README passou do teto de 40.960 bytes (L01)")
+    # AO LADO (01/12/2026, claude-site-custodia; decisão do operador por bytes, decisoes\TETO_README_v416.json): era 40960 («README passou do
+    # teto de 40.960 bytes (L01)»). O teto passa a 49.152 bytes, o mesmo de readme_pinado.TETO; a guarda do bloco tirado pelo teto segue abaixo.
+    # AO LADO (13/12/2026, claude-site-custodia; decisoes\TETO_README_v2_13dez.json): era 49152; o teto vem de TETO_README (81.920 bytes)
+    if len(ctx.ler(ctx.c.TB / "README.md").encode("utf-8")) > TETO_README:
+        f.append("README passou do teto de %s bytes (L01)" % format(TETO_README, ","))
+    f += _verificar_leitura_ia(ctx)   # AO LADO (13/12/2026): a LEITURA/ é a do gerador
     # AO LADO (26/11/2026, claude-site-custodia; achado do crítico da v415): o recuo do teto do README (readme_pinado.renderizar_no_teto) tirava o
     # resumo do artigo selado só com um aviso, e o E08 passava. O resumo e a dedicatória são pedido da gerência (encaminhamento de 25/11): se o
     # teto os tirou, PARA; onde cortar é decisão da gerência ou do operador (L01).
@@ -1001,7 +1026,7 @@ def _conf_e08(ctx):
 
 
 # =================================================================== E08B — os parágrafos prontos do handoff no README (L01)
-TETO_README = 40960
+TETO_README = 81920   # AO LADO (13/12/2026; ordem do operador por bytes, sha16 ce16443033c56c9c; decisoes\TETO_README_v2_13dez.json): era 49152 (01/12), antes 40960
 
 
 def _paragrafos_novos(ctx):

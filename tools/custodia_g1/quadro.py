@@ -228,7 +228,16 @@ def _pernas_do_selo(ctx):
     out = {}
     rec = sorted(glob.glob(str(c.BU / "estado" / "sincronizacao" / ("RECIBO_SINCRONIZACAO_%s_*.json" % v))))
     if not rec:
-        out["Bancada Um (recibo de sincronização)"] = (False, "ausente")
+        # AO LADO (13/12/2026, claude-site-custodia; custódia v416): o C20 conferia esta perna sem conhecer a decisão do operador de publicar a
+        # versão sem o B(n) (decisoes\BN_DISPENSADO_<versão>.json, a fala pinada por sha256), que o B1 (_ja_b1) e o quadro do organismo
+        # (estado_do_organismo.py, «DISPENSADO_PELO_OPERADOR») já honram: esperava 600 s por um recibo que, pela decisão, não existe. Com a decisão
+        # válida, a perna conta como dispensada, DITA por extenso; sem ela (ou com a fala que não confere), segue «ausente» (fail-closed).
+        from .espelho_pares import _bn_dispensado
+        if _bn_dispensado(c, v):
+            out["Bancada Um (recibo de sincronização)"] = (True, "sem recibo: o B(n) da %s NÃO rodou, DISPENSADO pelo operador (decisoes\\BN_DISPENSADO_%s.json); "
+                                                                 "a passagem da Bancada para a %s é do executor, depois da publicação" % (v, v, v))
+        else:
+            out["Bancada Um (recibo de sincronização)"] = (False, "ausente")
     else:
         d = util.ler_json(rec[-1])
         prod = d.get("producao") is True and d.get("sandbox") is False and d.get("modo") == "aplicar" and "APLICADA" in str(d.get("veredito")) and d.get("versao_alvo") == v

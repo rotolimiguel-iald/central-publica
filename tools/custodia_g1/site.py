@@ -25,7 +25,21 @@ manifesto — e E16, que regera o manifesto, só conferia 4 dos 1.428 arquivos: 
 verificada anterior: E18 virava FALTA e `_ap_e18` travava (não achava «SUBIDA VERIFICADA»). Agora o relatório é lido linha a linha: a linha «IGUAL» (sha256 comparado por HTTP,
 no ato) atesta o hash; «IGUAL EM TAMANHO»/«PRESENTE» não decide (as subidas mais antigas decidem); linha que contradiz o título deixa o arquivo DESCONHECIDO; `_ap_e18` aceita as duas
 terminações. E19 (achado BAIXA): só o relatório do leitor de IA MAIS NOVO conta (um R1 antigo que passou não cobre um mais recente que falhou) e ele tem de ser POSTERIOR à última subida verificada.
-A subida é o ato PARA FORA do site: só com --publicar."""
+A subida é o ato PARA FORA do site: só com --publicar.
+
+AO LADO (27/11/2026, claude-site-custodia, C18 v415, P0c, peça G): A GUARDA DA SUBIDA TAMBÉM NA PERNA 1. Quando a subida do manifesto da versão pode
+mudar central/ no ar (o caso em que o E17 desconta central/ pela rodada da perna 3), o E17 e o E18 exigem as quatro condições do
+W\\subir_com_guarda.py sobre esse manifesto (`_exigir_guarda_da_subida`); qualquer falha é Parar e o subir_site.py não sobe nada. A lista dos
+passos da perna 3 que o E17 consulta é a da chamada do C18 (publica._passos_da_chamada, com a chave IALD_C18_P5).
+
+AO LADO (27/11/2026, claude-site-custodia, C18 v415, P0d, peça G2; o residual do verificador G do P0c, saída (c), e a palavra D5 da gerência
+c1): A OBSERVAÇÃO DO AR É DESTA EXECUÇÃO. A decisão «central/ muda no ar?» lia o ensaio mais novo que cobria central/, que podia ser velho:
+depois dele, um `subir_site.py --restaurar` (grava RESTAURACAO_*.md na pasta original, sem pasta nova) ou uma mudança do ar fora do registro
+passavam despercebidos, o motor pulava o E17 e o E18 reenviava central/ sem as quatro condições. Agora o E17 guarda no ctx o ensaio que ELE
+fez (_rodar_ensaio: a pasta nova que cita o manifesto) e o E18 só o usa se é da MESMA execução e do MESMO manifesto (mesmos bytes); senão (o
+E17 pulado, `--so E18`, a retomada), o E18 refaz o --dry-run, aplica o L10 a ele e só então decide a guarda. A prova do registro para a linha
+que o ensaio não comparou não vale se uma restauração posterior à subida que a dava tocou o caminho; e, depois do ensaio, contam também a
+linha de central/ com o mesmo sha16 que outro ensaio não achou igual e a restauração que tocou central/."""
 import fnmatch
 import os
 import re
@@ -35,7 +49,7 @@ from pathlib import Path
 from . import util
 from .espelho import _banc, exigir_rc0, _historica, auditar_numeros_citados, CITADAS_DO_E15
 from .motor import Passo, aplicado, falta, superado, superado_rel, indeterminado, bloqueado
-from .util import Parar, Divergencia
+from .util import Parar, Divergencia, G1Erro
 
 ESPERADOS = (re.compile(r"^index\.html$"), re.compile(r"^i18n\.js$"), re.compile(r"^index\.md$"), re.compile(r"^llms-full\.txt$"), re.compile(r"^llms\.txt$"),
              re.compile(r"^read-brief\.(md|txt)$"), re.compile(r"^estado\.(json|txt)$"), re.compile(r"^sitemap\.xml$"),  # 25/10: o cartao de estado (E15)
@@ -138,7 +152,9 @@ def ar_pelo_registro(ctx, alvo):
     """O que o AR tem de `alvo` {caminho: sha256}, repetindo as subidas do mais novo ao mais velho: o arquivo vale o que a subida mais nova que o cita levou
     — se ela foi VERIFICADA; se não, o arquivo é DESCONHECIDO. Uma pasta de «nada a subir» (o ar já era igual) é uma VERIFICAÇÃO do ar, linha a linha: a linha «IGUAL» atesta o
     sha256 do manifesto; «IGUAL EM TAMANHO»/«PRESENTE» não decide (a subida mais antiga decide, o registro anterior continua válido); linha que contradiz o título deixa DESCONHECIDO.
-    Devolve {n, iguais, diferentes[], desconhecidos[], nunca[], ultima, ultima_tipo, ok}."""
+    Devolve {n, iguais, diferentes[], desconhecidos[], nunca[], ultima, ultima_tipo, ok, fonte{}}.
+    AO LADO (27/11/2026, P0d, peça G2): `fonte` é nova e só se acrescenta: {caminho: a pasta de subidas\\ que decidiu o caminho}, para a guarda
+    da subida saber se uma restauração posterior anulou a prova (_provas_anuladas_por_restauracao). Nenhum outro campo muda."""
     resolvido, pend, ultima, ultima_tipo = {}, set(alvo), None, None
     for p in reversed(_subidas(ctx, False)):
         if not pend:
@@ -170,7 +186,7 @@ def ar_pelo_registro(ctx, alvo):
     desc = sorted(k for k in alvo if k in resolvido and resolvido[k][0] is None)
     nunca = sorted(k for k in alvo if k not in resolvido)
     return {"n": len(alvo), "iguais": iguais, "diferentes": dif, "desconhecidos": desc, "nunca": nunca, "ultima": ultima, "ultima_tipo": ultima_tipo,
-            "ok": bool(alvo) and iguais == len(alvo)}
+            "ok": bool(alvo) and iguais == len(alvo), "fonte": {k: resolvido[k][1] for k in alvo if k in resolvido}}
 
 
 def subida_que_levou(ctx, alvo, desde=None, so_verificadas=False):
@@ -447,15 +463,24 @@ def _diferencas_do_ensaio(texto):
 
 def _perna3_pronta_ate_o_ensaio(ctx):
     """[AO LADO, 03/11/2026, gerência c1, custódia v406] (carimbo, manifesto) da rodada da perna 3 (Central pública, C18) completa até o ensaio, posterior ao commit
-    da custódia e com o manifesto do carimbo — ou None. Memo em ctx. Só se consulta quando o ensaio da perna 1 difere fora do seu conjunto."""
+    da custódia e com o manifesto do carimbo — ou None. Memo em ctx. Só se consulta quando o ensaio da perna 1 difere fora do seu conjunto.
+    AO LADO (27/11/2026, claude-site-custodia, C18 v415, P0c, peça G): o corpo era
+        passos = [n for n in publica._passos_do_encadeador(ctx) if n not in publica.FORA_DA_CHAMADA]
+        ate = passos[: passos.index("subir_ensaio") + 1] if "subir_ensaio" in passos else None
+        ctx._memo["perna3_pronta"] = publica._rodada_completa_ate_o_ensaio(ctx, ate) if ate else None
+    com um `except Exception` mudo. A lista vem agora de publica._passos_da_chamada: a MESMA do --so do r1 e do reaproveitamento do C18,
+    com a chave IALD_C18_P5. A falha de leitura segue sem desconto (a regra original vale inteira), mas fica à vista num aviso do ctx."""
     if "perna3_pronta" not in ctx._memo:
         from . import publica
         try:
-            passos = [n for n in publica._passos_do_encadeador(ctx) if n not in publica.FORA_DA_CHAMADA]
-            ate = passos[: passos.index("subir_ensaio") + 1] if "subir_ensaio" in passos else None
-            ctx._memo["perna3_pronta"] = publica._rodada_completa_ate_o_ensaio(ctx, ate) if ate else None
-        except Exception:  # noqa: BLE001 — sem a rodada da perna 3, a regra original vale inteira
+            ate = publica._passos_da_chamada(ctx)
+            ctx._memo["perna3_pronta"] = publica._rodada_completa_ate_o_ensaio(ctx, ate)
+        except Exception as e:  # noqa: BLE001 — sem a rodada da perna 3, a regra original vale inteira; o motivo fica no aviso
             ctx._memo["perna3_pronta"] = None
+            msg = "perna 3: a rodada do encadeador até o ensaio não foi lida (%s%s); o conjunto da perna 3 não entra na conta do E17 (L10 inteira)" % (
+                type(e).__name__, (": " + str(getattr(e, "motivo", ""))[:160]) if getattr(e, "motivo", "") else "")
+            if msg not in ctx.avisos:
+                ctx.aviso(msg)
     return ctx._memo["perna3_pronta"]
 
 
@@ -580,17 +605,299 @@ def _guarda_da_interface_web(ctx, raiz=None):
         raise Parar("termo-guarda na edicao web da Interface do Um (um/): PARAR; nada sobe", ruins)
 
 
+# =================================================================== a GUARDA DA SUBIDA também na perna 1 (E17 e E18)
+# AO LADO (27/11/2026, claude-site-custodia, C18 v415, P0c, peça G; achado IMPORTANTE da verificação do P0b): a recusa do
+# W\subir_com_guarda.py (o passo `subir` da cadeia; decisão 8(b) da gerência c1) podia ser contornada pela perna 1. Com a rodada da perna 3
+# completa até o ensaio, o E17 desconta as diferenças em central/ (fora_do_esperado, acima) e o E18 rodava `tools/subir_site.py --manifesto
+# <manifesto_vN>` direto: central/ (com o um.acom) subia sem as quatro condições. A invariante, agora: nenhum caminho do G1 sobe conteúdo de
+# central/ diferente do ar sem que as quatro guardas (i)–(iv) do subir_com_guarda.py passem sobre o MESMO manifesto que será subido.
+# Forma escolhida (a menos invasiva): o E17 e o E18 chamam subir_com_guarda.conferir_guardas(<manifesto_vN>) — o módulo de W importado por
+# caminho, sem mudar W — só quando a subida pode mudar central/ no ar; qualquer falha é Parar e nada sobe. Chamar o subir_com_guarda.py no
+# lugar do subir_site.py em TODA subida da perna 1 exigiria os relatórios do conferidor por dentro também quando central/ não muda (hoje eles
+# nem existem): a subida só da perna 1 pararia, e ela tem de seguir igual a hoje.
+PREFIXO_CENTRAL = "central/"
+
+
+def _guarda_da_subida_mod(ctx):
+    """O módulo W\\subir_com_guarda.py, importado POR CAMINHO (sem entrar no sys.path, sem gravar .pyc em W). Ausente, ilegível ou sem
+    conferir_guardas: Parar (nada sobe)."""
+    import importlib.util
+    import sys
+    p = ctx.c.CEN / "work" / "central_publica_22out" / "subir_com_guarda.py"
+    if not p.is_file():
+        raise Parar("a guarda da subida (subir_com_guarda.py) não existe em %s: nada sobe" % p.parent)
+    antes = sys.dont_write_bytecode
+    try:
+        sys.dont_write_bytecode = True
+        spec = importlib.util.spec_from_file_location("_g1_subir_com_guarda", str(p))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    except (Exception, SystemExit) as e:  # noqa: BLE001 — a guarda que não carrega (ou sai) nunca vira «passou» nem derruba o G1
+        raise Parar("a guarda da subida (subir_com_guarda.py) não carregou (%s): nada sobe" % type(e).__name__)
+    finally:
+        sys.dont_write_bytecode = antes
+    if not callable(getattr(mod, "conferir_guardas", None)):
+        raise Parar("a guarda da subida (subir_com_guarda.py) não tem conferir_guardas: nada sobe")
+    return mod
+
+
+def _arquivos_do_manifesto(mp):
+    """({caminho: sha256}, n de entradas ilegíveis) do manifesto `mp`, lido do disco agora (sem cache: é o que vai subir). Ilegível: Parar."""
+    try:
+        d = util.ler_json(mp)
+    except G1Erro as e:
+        raise Parar("o manifesto da subida (%s) não abre: nada sobe" % Path(mp).name, [e.motivo])
+    lst = d.get("arquivos") if isinstance(d, dict) else None
+    if not isinstance(lst, list):
+        raise Parar("o manifesto da subida (%s) não traz a lista arquivos: nada sobe" % Path(mp).name)
+    arqs, ruins = {}, 0
+    for a in lst:
+        c = a.get("caminho") if isinstance(a, dict) else None
+        s = a.get("sha256") if isinstance(a, dict) else None
+        if isinstance(c, str) and isinstance(s, str) and c not in arqs:
+            arqs[c] = s
+        else:
+            ruins += 1
+    return arqs, ruins
+
+
+RE_RESTAURACAO = re.compile(r"^RESTAURACAO_(\d{8}_\d{6})\.md$")
+
+
+def _restauracoes(ctx):
+    """AO LADO (27/11/2026, P0d, peça G2): [(instante, caminhos, pasta)] de cada RESTAURACAO_*.md das pastas de subidas\\ (o subir_site.py
+    --restaurar grava o arquivo na pasta ORIGINAL da subida, sem pasta nova, e devolve ao ar o estado_antes dela). O instante é o do nome do
+    arquivo (ilegível: None, que vale como posterior a tudo); os caminhos são as chaves de `arquivos` do estado_antes.json da pasta (o que a
+    restauração devolveu); sem ele, ou ilegível: None (pode ter tocado qualquer caminho). Memo por execução."""
+    def f():
+        out = []
+        d = ctx.c.BANC / "subidas"
+        if not d.is_dir():
+            return out
+        for p in sorted(d.iterdir()):
+            if not p.is_dir() or p.name.startswith("_") or p.name.endswith("_dryrun"):
+                continue
+            rs = sorted(p.glob("RESTAURACAO_*.md"))
+            if not rs:
+                continue
+            caminhos = None
+            try:
+                ea = util.ler_json(p / "estado_antes.json")
+                if isinstance(ea, dict) and isinstance(ea.get("arquivos"), dict):
+                    caminhos = set(ea["arquivos"])
+            except G1Erro:
+                caminhos = None
+            for r in rs:
+                m = RE_RESTAURACAO.match(r.name)
+                out.append((util.instante(m.group(1)) if m else None, caminhos, p.name))
+        return out
+    return ctx.memo("restauracoes", f)
+
+
+def _provas_anuladas_por_restauracao(ctx, caminhos, fonte):
+    """AO LADO (27/11/2026, P0d, peça G2): dos `caminhos` que o registro das subidas prova (fonte = {caminho: pasta que decidiu}), os que uma
+    restauração com instante igual ou posterior ao da pasta que decidiu (ou de instante ilegível) pode ter tocado: para eles, o registro diz o
+    que o ar tinha ANTES da restauração, e a prova não vale."""
+    rest = _restauracoes(ctx)
+    if not rest:
+        return []
+    out = []
+    for k in caminhos:
+        t_prova = util.instante(fonte.get(k)) if fonte.get(k) else None
+        if any((cs is None or k in cs) and (t is None or t_prova is None or t >= t_prova) for t, cs, _p in rest):
+            out.append(k)
+    return out
+
+
+def _observacoes_depois_do_ensaio(ctx, ens, cen):
+    """As pastas de subidas\\ (ensaios e subidas, de qualquer desfecho) não anteriores ao ensaio `ens` que trazem, para algum caminho de `cen`,
+    OUTRO conteúdo (o sha16 da tabela, num ensaio; o sha256 da cópia do manifesto, numa subida): depois delas, o «igual» de `ens` não vale mais.
+    AO LADO (27/11/2026, P0d, peça G2; propostas (a) e (b) do verificador G do P0c): conta também o ensaio posterior cuja linha de central/
+    traz o MESMO sha16 com estado que não começa por IGUAL nem PRESENTE (ele viu o ar diferente, ou não o leu), e a restauração (--restaurar,
+    RESTAURACAO_*.md) de instante igual ou posterior ao do ensaio que tocou algum caminho de `cen` (ou cujo estado_antes não se lê)."""
+    t0 = util.instante(ens.name)
+    out = []
+    for dry in (True, False):
+        for q in _subidas(ctx, dry):
+            if q == ens:
+                continue
+            t = util.instante(q.name)
+            if t0 is not None and t is not None and t < t0:
+                continue
+            if dry:
+                linhas = linhas_do_relatorio(util.ler_texto(q / "RELATORIO.md", "replace"))
+                if any(k in linhas and (linhas[k][1] != s[:16] or not linhas[k][2].startswith(("IGUAL", "PRESENTE"))) for k, s in cen.items()):
+                    out.append(q.name)
+            else:
+                arqs = _copia_do_manifesto(ctx, q)
+                if arqs is not None and any(k in arqs and arqs[k] != s for k, s in cen.items()):
+                    out.append(q.name)
+    for t, cs, pasta in _restauracoes(ctx):
+        if (t is None or t0 is None or t >= t0) and (cs is None or any(k in cs for k in cen)):
+            out.append("restauração em %s" % pasta)
+    return out
+
+
+def _central_muda_na_subida(ctx, arqs, ruins=0, ensaio=None):
+    """(muda, motivo): a subida destes arquivos {caminho: sha256} pode mudar central/ no ar? Pela observação mais nova do ar:
+      - o manifesto não lista nada sob central/ (e não tem entrada ilegível): não muda;
+      - o ensaio (dry-run) mais novo que cobre os arquivos de central/ do manifesto (sha16 a sha16) decide, linha a linha, pela regra do
+        subir_site.py (ele envia toda linha que não começa por IGUAL ou PRESENTE): a linha que o ensaio COMPAROU e achou diferente (DIFERENTE,
+        NOVO, AUSENTE) muda; a que ele não conseguiu comparar (AR ILEGIVEL, A ENVIAR SEMPRE, …) vai de novo ao ar e só não muda se o registro das
+        subidas verificadas provar que o ar já tem aquele sha256; e muda também se, depois do ensaio, outra pasta de subidas\\ leva outro conteúdo
+        em central/;
+      - sem esse ensaio, o registro das subidas verificadas decide: não muda só se ele prova que o ar já tem cada arquivo de central/ do manifesto.
+    Na dúvida, muda (a guarda é exigida).
+    AO LADO (27/11/2026, P0d, peça G2; residual do verificador G do P0c, saída (c)): com `ensaio` (a pasta do ensaio feito NESTA execução: o do
+    E17, ou o que o E18 refaz quando o E17 não rodou), é ele que decide, e não o mais novo que cobre; se ele não cobre os arquivos de central/
+    do manifesto, muda. Sem `ensaio`, a regra acima (o E17 e o E18 sempre passam o seu). A prova do registro só vale se nenhuma restauração
+    (--restaurar) posterior à subida que a dá tocou o caminho (_provas_anuladas_por_restauracao); depois do ensaio, ver
+    _observacoes_depois_do_ensaio."""
+    if ruins:
+        return True, "o manifesto tem %d entrada(s) sem caminho ou sha256 legível" % ruins
+    cen = {k: s for k, s in arqs.items() if k.startswith(PREFIXO_CENTRAL)}
+    if not cen:
+        return False, "o manifesto não lista arquivo sob central/"
+    if ensaio is not None:
+        p = Path(ensaio)
+        texto = util.ler_texto(p / "RELATORIO.md", "replace")
+        linhas = linhas_do_relatorio(texto)
+        sem = sorted(k for k, s in cen.items() if k not in linhas or linhas[k][1] != s[:16])
+        if sem:
+            return True, "o ensaio %s, desta execução, não cobre %d arquivo(s) de central/ do manifesto (ex.: %s)" % (p.name, len(sem), ", ".join(sem[:3]))
+    else:
+        p, texto, _quase = ensaio_que_cobre(ctx, cen)
+        if p is None:
+            reg = ar_pelo_registro(ctx, cen)
+            anul = _provas_anuladas_por_restauracao(ctx, sorted(cen), reg.get("fonte", {})) if reg["ok"] else []
+            if reg["ok"] and not anul:
+                return False, "nenhum ensaio recente cobre central/, e o registro das subidas verificadas prova que o ar já tem os %d arquivos de central/ do manifesto (última %s)" % (
+                    len(cen), reg["ultima"])
+            if anul:
+                return True, "nenhum ensaio recente cobre central/, e a prova do registro das subidas não vale: uma restauração (--restaurar) posterior à subida que a dava tocou %d arquivo(s) de central/ (ex.: %s)" % (
+                    len(anul), ", ".join(anul[:3]))
+            return True, "nenhum ensaio recente cobre os %d arquivos de central/ do manifesto, e o registro das subidas não prova que o ar já os tem (%s)" % (len(cen), _txt_dif(reg))
+        linhas = linhas_do_relatorio(texto)
+    envia = sorted(k for k in cen if not linhas[k][2].startswith(("IGUAL", "PRESENTE")))
+    difere = [k for k in envia if linhas[k][2].startswith(("DIFERENTE", "NOVO", "AUSENTE"))]
+    if difere:
+        return True, "o ensaio %s mostra %d arquivo(s) de central/ diferente(s) do ar, que a subida enviaria (ex.: %s)" % (p.name, len(difere), ", ".join(difere[:3]))
+    incertos = [k for k in envia if k not in difere]
+    if incertos:
+        reg = ar_pelo_registro(ctx, {k: cen[k] for k in incertos})
+        if not reg["ok"]:
+            return True, "o ensaio %s não comparou %d arquivo(s) de central/ com o ar (ex.: %s: %s), a subida os enviaria, e o registro das subidas não prova que o ar já os tem" % (
+                p.name, len(incertos), incertos[0], linhas[incertos[0]][2][:60])
+        anul = _provas_anuladas_por_restauracao(ctx, incertos, reg.get("fonte", {}))
+        if anul:
+            return True, "o ensaio %s não comparou %d arquivo(s) de central/ com o ar (ex.: %s: %s), a subida os enviaria, e a prova do registro não vale: uma restauração (--restaurar) posterior à subida que a dava tocou %d deles" % (
+                p.name, len(incertos), anul[0], linhas[anul[0]][2][:60], len(anul))
+    depois = _observacoes_depois_do_ensaio(ctx, p, cen)
+    if depois:
+        return True, "o ensaio %s viu central/ igual ao ar, mas %d pasta(s) de subidas\\ posteriores levam outro conteúdo em central/ (ex.: %s)" % (
+            p.name, len(depois), ", ".join(depois[:3]))
+    return False, "o ensaio %s viu os %d arquivos de central/ do manifesto iguais ao ar%s, e nada depois dele o contradiz" % (
+        p.name, len(cen), (" (os %d que ele não comparou, o registro das subidas verificadas prova)" % len(incertos)) if incertos else "")
+
+
+def _conferir_as_quatro(ctx, mp, onde, motivo, premissa="central/ mudaria no ar e "):
+    """As quatro condições do W\\subir_com_guarda.py (conferir_guardas, com o w e o central PADRÃO dela) sobre o manifesto `mp`: Parar se a guarda
+    não carrega, falha, sai, devolve forma estranha ou reprova (nada sobe); senão o que entra no recibo. AO LADO (27/11/2026, P0d, peça G2): o
+    corpo era o fim de _exigir_guarda_da_subida; ficou numa função própria para o C18 conferir a guarda antes do r2 (publica.py), e a guarda que
+    não carrega passa a PARAR também com o passo e o motivo da exigência (antes, só a frase do carregamento)."""
+    try:
+        mod = _guarda_da_subida_mod(ctx)
+    except Parar as e:
+        raise Parar("%s: %s" % (onde, e.motivo), [motivo] + list(e.faltam))
+    try:
+        res = mod.conferir_guardas(mp)
+    except (Exception, SystemExit) as e:  # noqa: BLE001 — a guarda que falha ao conferir (ou sai) nunca vira «passou»
+        raise Parar("%s: %sa guarda da subida (subir_com_guarda.conferir_guardas) falhou ao conferir %s (%s): nada sobe" % (
+            onde, premissa, mp.name, type(e).__name__), [motivo])
+    if not (isinstance(res, (tuple, list)) and len(res) == 2 and all(isinstance(x, (tuple, list)) for x in res)):
+        raise Parar("%s: a guarda da subida devolveu uma forma inesperada (%s): nada sobe" % (onde, type(res).__name__), [motivo])
+    falhas, linhas = res
+    if falhas:
+        raise Parar("%s: %sa guarda da subida (subir_com_guarda.py) reprova o manifesto %s em %d condição(ões): nada sobe" % (
+            onde, premissa, mp.name, len(falhas)), [motivo] + [str(x)[:400] for x in falhas])
+    return {"guarda_da_subida": "conferida: as quatro condições do subir_com_guarda.py passaram sobre %s (%s)" % (mp.name, motivo),
+            "guarda_da_subida_linhas": [str(x)[:200] for x in linhas]}
+
+
+def _exigir_guarda_da_subida(ctx, onde, ensaio=None):
+    """A guarda da subida sobre o manifesto da versão (o MESMO que o E18 sobe): se a subida pode mudar central/ no ar, as quatro condições do
+    subir_com_guarda.py têm de passar; senão Parar, com o motivo legível, e nada sobe. Devolve o que entra no recibo do passo.
+    AO LADO (27/11/2026, P0d, peça G2): `ensaio` é a pasta do ensaio desta execução, que decide (_central_muda_na_subida)."""
+    mp = _manifesto(ctx)
+    arqs, ruins = _arquivos_do_manifesto(mp)
+    muda, motivo = _central_muda_na_subida(ctx, arqs, ruins, ensaio=ensaio)
+    if not muda:
+        return {"guarda_da_subida": "não exigida: " + motivo}
+    return _conferir_as_quatro(ctx, mp, onde, motivo)
+
+
+def _rodar_ensaio(ctx, mp, onde):
+    """AO LADO (27/11/2026, P0d, peça G2): roda o subir_site.py --dry-run sobre o manifesto `mp` (nada sobe) e devolve (pasta, texto) do ensaio
+    QUE ESTA CHAMADA fez: a pasta _dryrun nova (não existia antes da chamada) cujo RELATORIO.md cita o manifesto. Nenhuma pasta nova: Parar (a
+    mensagem de antes); pastas novas sem exatamente uma que cite o manifesto (outra sessão ensaiando ao mesmo tempo): Parar."""
+    antes = {p.name for p in _subidas(ctx, True)}
+    # AO LADO (13/12/2026, claude-site-custodia; medido): o ensaio levava 10 a 15 min (26/11 e 01/12); em 13/12 levou 41 min, depois 61, e o
+    # terceiro passou de 3.600 s e foi morto (rc 124, nada subiu): a rede estava lenta (o raw do GitHub levou 6,9 s para 26 KB). O limite
+    # do ensaio passa a 7.200 s, o mesmo da subida; o ensaio só lê (HEAD/GET), nada escreve no ar.
+    exigir_rc0(_banc(ctx, "subir_site.py", "--manifesto", str(mp), "--dry-run", timeout=7200), "subir_site.py --dry-run")
+    novos = [p for p in _subidas(ctx, True) if p.name not in antes]
+    if not novos:
+        raise Parar("o ensaio não deixou RELATORIO.md em subidas\\")
+    citam = []
+    for p in novos:
+        t = util.ler_texto(p / "RELATORIO.md", "replace")
+        if ("`%s`" % mp) in t:
+            citam.append((p, t))
+    if len(citam) != 1:
+        raise Parar("%s: o ensaio deixou %d pasta(s) nova(s) em subidas\\, e %d cita(m) o manifesto %s (esperada 1): nada sobe" % (
+            onde, len(novos), len(citam), Path(mp).name))
+    return citam[0]
+
+
+def _ensaio_do_e17_nesta_execucao(ctx, mp):
+    """AO LADO (27/11/2026, P0d, peça G2): a pasta do ensaio que o _ap_e17 fez NESTA execução (o mesmo ctx) sobre o manifesto `mp`, com os mesmos
+    bytes de então (sha256 lido de novo agora), ou None: o E17 pulado pelo motor, `--so E18`, a retomada ou o manifesto mudado."""
+    r = getattr(ctx, "_g1_ensaio_do_e17", None)
+    if not isinstance(r, dict) or r.get("manifesto") != str(mp) or not r.get("pasta"):
+        return None
+    try:
+        if util.sha256_arquivo(mp) != r.get("manifesto_sha256"):
+            return None
+    except OSError:
+        return None
+    p = ctx.c.BANC / "subidas" / r["pasta"]
+    return p if (p / "RELATORIO.md").is_file() else None
+
+
 def _ap_e17(ctx):
     _guarda_da_interface_web(ctx)
-    exigir_rc0(_banc(ctx, "subir_site.py", "--manifesto", str(_manifesto(ctx)), "--dry-run", timeout=3600), "subir_site.py --dry-run")
-    ens = _subidas(ctx, True)
-    if not ens:
-        raise Parar("o ensaio não deixou RELATORIO.md em subidas\\")
-    difs = _diferencas_do_ensaio(util.ler_texto(ens[-1] / "RELATORIO.md", "replace"))
+    # AO LADO (27/11/2026, P0d, peça G2): era
+    #     exigir_rc0(_banc(ctx, "subir_site.py", "--manifesto", str(_manifesto(ctx)), "--dry-run", timeout=3600), "subir_site.py --dry-run")
+    #     ens = _subidas(ctx, True)
+    #     if not ens:
+    #         raise Parar("o ensaio não deixou RELATORIO.md em subidas\\")
+    #     difs = _diferencas_do_ensaio(util.ler_texto(ens[-1] / "RELATORIO.md", "replace"))
+    # O ensaio é o que ESTA chamada fez (_rodar_ensaio), não o mais novo da pasta; ele decide a guarda e fica no ctx para o E18 desta execução.
+    mp = _manifesto(ctx)
+    try:
+        sha_mp = util.sha256_arquivo(mp)
+    except OSError as e:
+        raise Parar("E17: o manifesto da versão (%s) não se lê (%s): nada se ensaia" % (mp.name, type(e).__name__))
+    ens, texto = _rodar_ensaio(ctx, mp, "E17")
+    difs = _diferencas_do_ensaio(texto)
     fora = fora_do_esperado(difs, ctx)  # [AO LADO, 03/11/2026] idem _ja_e17
     if fora:
         raise Parar("o ensaio da subida difere FORA do conjunto esperado desta custódia (publicaria meio-trabalho de outra sessão — L10)", ["%s: %s" % x for x in fora[:20]])
-    return {"relatorio": ens[-1].name, "diferencas_esperadas": len(difs), "conjunto": ("perna 1 + perna 3" if _sufixo_perna3(ctx) else "perna 1")}
+    # AO LADO (27/11/2026, P0c, peça G): com o L10 satisfeito, a guarda da subida sobre o manifesto que o E18 vai subir, se central/ muda no ar
+    # (o ensaio acima não envia nada; o desconto da perna 3 só vale com as quatro condições do subir_com_guarda.py)
+    guarda = _exigir_guarda_da_subida(ctx, "E17", ensaio=ens)
+    ctx._g1_ensaio_do_e17 = {"pasta": ens.name, "manifesto": str(mp), "manifesto_sha256": sha_mp}
+    return dict({"relatorio": ens.name, "diferencas_esperadas": len(difs), "conjunto": ("perna 1 + perna 3" if _sufixo_perna3(ctx) else "perna 1")}, **guarda)
 
 
 # =================================================================== E18 — subida (ato para fora)
@@ -618,11 +925,29 @@ def _ja_e18(ctx):
 
 def _ap_e18(ctx):
     _guarda_da_interface_web(ctx)
-    r = util.rodar([str(ctx.c.PYTHON), "-X", "utf8", "tools/subir_site.py", "--manifesto", str(_manifesto(ctx))], cwd=ctx.c.BANC, timeout=7200)
+    # AO LADO (27/11/2026, P0c, peça G): antes do subir_site.py, a guarda da subida sobre o MESMO manifesto que ele vai subir, se central/ muda no
+    # ar. Não depende do E17 desta execução (com `--so E18` o ensaio nem roda): a observação do ar é a do ensaio mais novo que cobre central/.
+    # AO LADO (27/11/2026, P0d, peça G2; residual do verificador G do P0c, saída (c)): a observação do ar é a DESTA execução. Era
+    #     guarda = _exigir_guarda_da_subida(ctx, "E18")
+    # e o ensaio mais novo que cobria central/ podia ser velho (um --restaurar ou o ar mudado depois dele não se viam). Agora: se o E17 rodou
+    # nesta execução sobre os mesmos bytes do manifesto, o ensaio dele decide; senão (o E17 pulado pelo motor, `--so E18`, a retomada), o E18
+    # REFAZ o --dry-run, aplica o L10 (fora_do_esperado, como o _ap_e17) e só então decide a guarda. A subida é a mesma chamada de antes.
+    mp = _manifesto(ctx)
+    ens = _ensaio_do_e17_nesta_execucao(ctx, mp)
+    refeito = ens is None
+    if refeito:
+        ens, texto = _rodar_ensaio(ctx, mp, "E18")
+        fora = fora_do_esperado(_diferencas_do_ensaio(texto), ctx)
+        if fora:
+            raise Parar("E18: o E17 não rodou nesta execução, e o ensaio refeito agora (%s) difere FORA do conjunto esperado desta custódia (L10): nada sobe" % ens.name,
+                        ["%s: %s" % x for x in fora[:20]])
+    guarda = _exigir_guarda_da_subida(ctx, "E18", ensaio=ens)
+    r = util.rodar([str(ctx.c.PYTHON), "-X", "utf8", "tools/subir_site.py", "--manifesto", str(mp)], cwd=ctx.c.BANC, timeout=7200)
     verificada, nada = "SUBIDA VERIFICADA" in r["saida"], bool(RE_NADA.search(r["saida"]))
     if r["rc"] != 0 or not (verificada or nada):
         raise Divergencia("subir_site.py não terminou em «SUBIDA VERIFICADA» nem em «nada a subir: o ar já é igual ao manifesto» (rc %s)" % r["rc"], r["saida"].strip().splitlines()[-8:])
-    return {"veredito": "SUBIDA VERIFICADA" if verificada else "NADA A SUBIR: o ar já era igual ao manifesto (comparado por HTTP, sha256 de cada arquivo)"}
+    return dict({"veredito": "SUBIDA VERIFICADA" if verificada else "NADA A SUBIR: o ar já era igual ao manifesto (comparado por HTTP, sha256 de cada arquivo)",
+                 "ensaio_da_guarda": ens.name, "ensaio_refeito_no_e18": refeito}, **guarda)
 
 
 # =================================================================== E19 — leitor de IA

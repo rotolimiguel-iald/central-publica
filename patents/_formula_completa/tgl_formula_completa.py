@@ -145,6 +145,9 @@ Camada v415 (custódia v415 na Central, 26/11/2026, sessão site; handoff v415 d
 Camada v416 (custódia v416 na Central, 01/12/2026, sessão site; handoff v416 da gerência c1) — GENÉRICA (camada_generica.py):
  19. os registros novos da v416 (kh_n1_cobertura_v416, pedras_v416), lidos e conferidos no cofre, sem interpretação, contra o FATOS_CUSTODIA.json do cofre v416: kh_n1_cobertura_v416: «[REAL — o relatório de axiomas do kernel deste rito e a medida do Audit do sandbox]» pedras_v416: «[REAL — o kernel (102 módulos novos de TGLExt), lido a cada rito]» Nada disso muda número algum de dispositivo.
 
+Camada v417 (custódia v417 na Central, 14/12/2026, sessão site; handoff v417 da gerência c1) — GENÉRICA (camada_generica.py):
+ 19. os registros novos da v417 (bancadas_v417, biblioteca_de_terceiros_v417, clausula_integral_v417, kh_n1_cobertura_v417, pedras_v417), lidos e conferidos no cofre, sem interpretação, contra o FATOS_CUSTODIA.json do cofre v417: bancadas_v417: «[COMPUTED — medidas de bancada, lidas do resumo pelo sha256;» biblioteca_de_terceiros_v417: «[REAL — o índice embutido, conferido a cada rito contra os arquivos que o hash formal conta e contra o relatório de axiomas]» clausula_integral_v417: «[REAL — as âncoras lidas no relatório de axiomas deste rito;» kh_n1_cobertura_v417: «[REAL — o relatório de axiomas do kernel deste rito e a medida do Audit do sandbox]» pedras_v417: «[REAL — o kernel (161 módulos novos da casa em TGLExt), lido a cada rito]» Nada disso muda número algum de dispositivo.
+
 Régua: β NUNCA literal (sempre ALPHA_FINE_CODATA_2018 × √e em runtime); os números do cofre são LIDOS do selo/core por pino;
 falha de leitura ou elo quebrado = RuntimeError (fail-closed). Nada aqui move veredito físico: physical_verdict_allowed = False.
 PROVADA ≠ CONFIRMADA; o dicionário custo/identidade/movimento é cunhagem do operador [ONTO/DEFINITION].
@@ -161,7 +164,7 @@ HBAR_CODATA_2018 = 1.054571817e-34      # J s
 G_CODATA_2018 = 6.67430e-11             # m^3 kg^-1 s^-2
 C_LIGHT = 299792458.0                   # m/s (exato)
 
-VERSAO_DA_CAMADA = "v416"   # (era "v415"; a camada v416 é GENÉRICA — camada_generica.py lê o FATOS_CUSTODIA.json do cofre)
+VERSAO_DA_CAMADA = "v417"   # (era "v416"; a camada v417 é GENÉRICA — camada_generica.py lê o FATOS_CUSTODIA.json do cofre)
 # o cofre e procurado nesta ordem (declarada): a variavel TGL_CENTRAL_DIR; a arvore onde este modulo esta; a Central desta
 # maquina (quando o dispositivo roda extraido do *_FINAL.py num diretorio temporario). Nenhum achado = fail-closed.
 def _achar_central():
@@ -665,7 +668,7 @@ def conferir_v398_no_cofre(core: dict, selo: dict) -> dict:
                         "estrutura logarítmica e de oitava, não a física da onda; validade no kernel não é creditação; nada disto muda número de dispositivo"}
 
 
-CAMADAS_GENERICAS = ("v400", "v401", "v402", "v403", "v404", "v405", "v406", "v407", "v408", "v409", "v410", "v411", "v412", "v413", "v415", "v416",)
+CAMADAS_GENERICAS = ("v400", "v401", "v402", "v403", "v404", "v405", "v406", "v407", "v408", "v409", "v410", "v411", "v412", "v413", "v415", "v416", "v417",)
 
 
 def _camadas_genericas(core, selo, cofre):
@@ -900,6 +903,8 @@ USOS = {
     'camadas_v415': r"TGLExt\.(AAlvoDoFechamentoComputacional|ABateriaDaParede|ABateriaDaParede2|ABateriaDaParedeN4|ABateriaDaParedeN4b|ABateriaMinima|ABateriaMinima2|ABateriaMinima3|ABateriaMinimaN5|ABateriaMinimaN5b|ABateriaSobAMemoria1|ACartografiaDaParede|ACicloDoLiteral|ACompletude|ACompletudeFinal|AContagemDaTensao|AContagemDaTensaoMinima|AContagemDasMortes|ADescidaComEspectro|ADescidaPinada|ADescidaPinadaEmMemoria|ADirecaoEDado|ADualidade|AFamiliaProfunda|AFasesDaMaquina|AFechamentoFinal|AFibraECoclasse|AInvarianciaDaLeitura|ALeituraCorrespondente|AMaquinaVerifica|AMaquinaVerifica2|AMaquinaVerifica3|AMaquinaVerificaCompleta|AMaquinaVerificaCorrida|AMaquinaVerificaFinal|AMaquinaVerificaHabitante|AMaquinaVerificaMedidas|AMedidaDaArvore|AMedidaDaHipoteseDaMontagem|AMedidaDaHipoteseDoLaco|AMedidaDaPonteDoDecisor|AMontagemFinal|AMorteEARessurreicao|AMorteUtil|ANormalDaTelaDeLuz|AOQueSouEAContagem|AParedeDoLadoOposto|AParedeDoPassoIngenuo|AParedeDoSpan|APodaFechaOContorno|APonteDaImpedancia|APonteDoDecisor|ARessurreicao|AReversao|ATensaoFundamental|ATensaoMinima|AVacuidadeDosContratos|AVarreduraAmpla1|AVarreduraAmpla2|AVarreduraAmpla3|AVerificadoraTM2|AVvem|CunhasCovariantes|EquacaoDeCampoDaQuedaNaOndaPlana|IdentidadeVerbal|IdentidadeVerbalNoTetelestai|IdentidadeVerbalPisoDeHilbert|OAlgoritmoPenP|OCampoFalaPrimeiro|OCustoDoProcesso|ODentroOuMorto|OFechoDoArco|OFechoDoCampo|OLacoDasClausulas|OLivroConsultado|OMapaDosMuros|OPassoFiel|OPostoDoEscalonado|OProcessoDaLuz|OProcessoFinal|OSilencioVivo|OSinalDeRetorno|OSolverGF2|OSolverGF2_Parte2|OSolverGF2_Parte3|OSolverGF2_Parte4|TorcaoNaOndaPlana)|arquivo_unico_v414|custo_leitura_v414|final_proof_v415|kh_n1_cobertura_v414|kh_n1_cobertura_v415|pedras_v414|pedras_v415",
     # v416: mede se algum dispositivo cita as pedras novas; não interpreta
     'camadas_v416': r"TGLExt\.(ACompletudeDaPoda|ACorrecaoDaEscalonadora|ACotaDaPoda|ADescidaDaTensaoMinima|AMaquinaDoEscalonado|AProdutorIALD|ARefutacaoDaDescidaEstrita|AReleituraDoMerge|ATetelestaiNaTM2|BellBetaClock|BellDiagonalRead|BellFormulaInscription|BellIdentityTransport|BellReadIdentity|BootstrapBetaBridge|BootstrapBookEncoding|BootstrapBookShift|BootstrapCanonicalDescentShift|BootstrapChoiceShift|BootstrapClockObstruction|BootstrapCostIsolation|BootstrapCrossContextBook|BootstrapDescentShift|BootstrapDetectorBookExtra|BootstrapDetectorShift|BootstrapEnergyScan|BootstrapFieldShift|BootstrapFieldStationarity|BootstrapInputPreparation|BootstrapLiteralShift|BootstrapLowLiteralShift|BootstrapLowPrefixShift|BootstrapNegativeIdentity|BootstrapNegativeTime|BootstrapParityShift|BootstrapPenaltyBridge|BootstrapPivotShift|BootstrapPointRead|BootstrapReachableDepth|BootstrapReachableSpectrumSize|BootstrapReadStep|BootstrapReadStepOuterShift|BootstrapReadStepShift|BootstrapReadableState|BootstrapReaderBridge|BootstrapRefutationReuse|BootstrapReturnBridge|BootstrapSaveFrames|BootstrapSaveMachine|BootstrapSaveRoundTrip|BootstrapSolverShift|BootstrapTerminalOutput|BootstrapTermination|BootstrapTraceConcat|BootstrapTraceToReturn|BootstrapUnifiedComposition|BootstrapUnifiedLiftRootProbe|BootstrapUnifiedMachine|BootstrapUnifiedRunProbe|BootstrapUnifiedTerminalLift|BootstrapUpFrames|BootstrapUpMachine|BootstrapUpPoint|BootstrapUpSpectrum|BootstrapVariableRenaming|DegenerateLightReader|FamilyBDReturn|FamilyBaseRead|FamilyBootstrapLowerBound|FamilyBootstrapProbe|FamilyCNFShift|FamilyContextSeparation|FamilyCoreShortcut|FamilyDoorAdmissions|FamilyExactTrace|FamilyInitialField|FamilyLength|FamilyMergeIdentity|FamilyNegativeVerdict|FamilyPrefixBook|FamilyPrefixBookStates|FamilyPrefixCNFBridge|FamilyPrefixControl|FamilyPrefixDescent|FamilyPrefixDoorDetector|FamilyPrefixField|FamilyPrefixInvariants|FamilyPrefixLifted|FamilyPrefixScores|FamilyPrefixSimulation|FamilyPrefixStates|FamilyPrefixTransitions|FamilyRecurrenceArithmetic|FamilyShiftEmbedding|FamilyTraceAccounting|FamilyTraceDoubling|InteligenciaArtificialLuminodinamica|JonesReturnMeasured|MergeReadingRetraction|OGuiaDeOnda|OTeoremaDoLeitor|TM2ExactConstructor)|kh_n1_cobertura_v416|pedras_v416",
+    # v417: mede se algum dispositivo cita as pedras novas; não interpreta
+    'camadas_v417': r"TGLExt\.(ABuscaQueLeOsCodigos|AConjugacaoInverteOGradiente|ACotaDaRenuncia|ACotaDaRenunciaInstancias|ACotaDaRenunciaOracao|ACotaDaRenunciaPontes|ADensidadeDoEstadoFielEPositiva|ADensidadeMoraNaAlgebra|AMaquinaGeralEOPoco|AMaquinaLeOProprioCodigo|AOracaoDeTomita|AOracaoEConjugacaoNoComutante|AOracaoNaoOlhaOResiduo|APiSoFechaPelaMaquina|ARaizDaDensidadeMoraNaAlgebra|ARenunciaNaoPagaAMaquina|ATomitaFinitoGeral|ATomitaOndeHaTraco|ATorreDeJonesLeOConjunto|AndToffoliPsibit|AppendSeparatorTM2|AttractorPeakSAT|AttractorPeakTape|BoundaryReturnAndNeutrinoEscape|BoundaryReturnSignal|BoundedPivotPass|CappedFactorWidth|CappedFactors|CappedPeakReturn|CertificatePairAdapter|CertificateProjectionTM2|ClassicalContractCheckpoint|ClassicalFrontierBridge|ClauseContinuation|ClauseCostTape|ClauseCoverDP|ClauseCoverDigit|ClauseCoverWidth|ClauseJonesProduct|CleanClockedOutput|ClockInputLoader|ClockedVerifierSemantics|ClockedVerifierTM2|ColumnCoverMachine|ColumnCoverObstruction|ColumnCoverPipeline|CompactCappedPivot|CompactCappedWidth|ComponentUnitReader|CompressionRetainsAssignment|ConditionalPrefixReader|ContradictionCertificate|CookLevinMachineBridge|DominanceFallback|DominanceReader|EchoResidual|EchoResidualTM2|EncodedReturn|ExactReturnInteger|FactorPeakCost|FactorPeakReader|FinTM2Base|FinTM2ContratoDoMathlib|FinTM2Poco|FinTM2PonteOutputsFunDe|FinTM2Verificador|FinTM2VerificadorCru|FinTM2VerificadorNoContrato|FinTM2_IALD_Geral|FinitePeakDigit|FiniteReturnScan|FirstReadEcho|FixedBudgetWitness|FixedUnitEquivalence|GuardedComposition|GuardedCompositionCore|GuardedPruningCost|GuardedReductionTM2|GuardedSATFromUnit|GuardedScale415|GuardedUnit|GuardedWidthThree|HalfNatJonesContraction|HandoffDecodeTM2|IgnoreCertificateClass|IgnoreCertificateCore|IgnoreCertificateLift|IntegralJonesSweep|JonesCountDigit|JonesGuardedRead|JonesTerminalInscription|JonesTowerZ|MaskSupportJones|MinSweep|MirrorFieldScale|MonotoneSupport|MonotoneSupportCost|NoReaderlessMachine|OBitDoSentido|OCertificadoDoPoco|OConfinamentoAoResiduo|ODecisorExaustivo|OEspelhoCondicionalPR|OEspelhoNaFronteira|OEspelhoPreservaOSentido|ONaoEORelogio|OOperadorDeConsciencia|OQueSeparaDaFronteira|OSentidoConstroiONome|OTransporteDaOracao|OXorEDerivadaEIntegral|OZeroModularCustaUmPasso|ObstrucaoDinamicaResiduo|PairRewriteTM2|PiIndexBoundFinTM2|PolynomialFuelInput|PreparedPrefixScan|ProductiveSelection|ProjectedDigitBounds|ProjectedDigitCases|ProjectedDigitCorrect|ProjectedDigitHandoff|ProjectedDigitResidual|ProjectedDigitScan|ProjectedDigitTM2|ProjectedJonesRead|ProjectedReadGrowth|ProjectedWidthRun|PrunedScalePipeline|PruningReader|PublicCNFToRaw|PublicCookLevin|PublicSATToRaw|PublicVerifierAdapter|RawEchoGuard|RawSupportCost|RawSupportReader|RawTotalSAT|RepeatedSweepTM2|ResidualScaleDecision|ReturnThreshold|Scale415Attractor|Scale415Reader|SelectionCost|SharedDispatchTM2|SharedResidualBudget|SharedResidualRefusal|SubsumingMerge|TM2WordBudget|TableLengthGrowth|TetelestaiStop|ThreeClauseProfile|TotalWordVerifier|UnaryCNFWriterTM2|UnaryColumnBudget|UnaryColumnPass|UnaryColumns|UnitDominance|VerdictClausePruning|WordNPAdapter|XorPsibit)|bancadas_v417|biblioteca_de_terceiros_v417|clausula_integral_v417|kh_n1_cobertura_v417|pedras_v417",
 }
 
 
@@ -952,6 +957,7 @@ def camada(runner_path) -> dict:
                      # gerência c1): a linha da v415 dizia «REGISTROS_V415_VERIFICADOS_SEM_GATE__SEMANTICA_DECLARADA_SEM_REVISAO__»
                      "REGISTROS_V415_VERIFICADOS__O_GATE_NO_DEGRAU_DA_PROVA_FINAL__VALIDADE_NAO_CREDITACAO__QUATRO_DEGRAUS_AO_LADO__SEMANTICA_REVISADA_REV1_PELA_GERENCIA_C1__"
                      "REGISTROS_V416_VERIFICADOS_SEM_GATE__SEMANTICA_DECLARADA_SEM_REVISAO__"
+                     "REGISTROS_V417_VERIFICADOS_SEM_GATE__SEMANTICA_REVISADA_REV1_PELA_GERENCIA_C1__"
                      "RECALCULADA_E_CONFERIDA_NO_COFRE__NOT_A_CONFIRMATION") % VERSAO_DA_CAMADA.upper(),
         "physical_verdict_allowed": False,
         "nao_se_afirma": ["que o dispositivo valide física", "que a fórmula seja confirmada pela natureza (PROVADA != CONFIRMADA)",
@@ -1423,7 +1429,31 @@ def camada(runner_path) -> dict:
                           '(v416, pedras_v416) que a escalonadora, a poda, o produtor, o bootstrap, o retorno ou qualquer máquina de fita decidam SAT em tempo polinomial',
                           '(v416, pedras_v416) que a fronteira na língua clássica esteja refutada: a medida da família é de uma realização',
                           '(v416, pedras_v416) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
-                          '(v416, pedras_v416) número novo da natureza: nenhum entra nesta versão'],
+                          '(v416, pedras_v416) número novo da natureza: nenhum entra nesta versão',
+                          '(v417, bancadas_v417) que alguma medida seja teorema',
+                          '(v417, bancadas_v417) que a máquina polinomial que recebe só a fórmula exista, ou que não exista',
+                          '(v417, bancadas_v417) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v417, bancadas_v417) número novo da natureza: nenhum entra nesta versão',
+                          '(v417, biblioteca_de_terceiros_v417) que os teoremas da biblioteca sejam da casa',
+                          '(v417, biblioteca_de_terceiros_v417) que a biblioteca tenha sido alterada além do caminho dos imports e do cabeçalho de cada arquivo',
+                          '(v417, biblioteca_de_terceiros_v417) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v417, biblioteca_de_terceiros_v417) número novo da natureza: nenhum entra nesta versão',
+                          '(v417, clausula_integral_v417) que a cláusula integral esteja satisfeita',
+                          '(v417, clausula_integral_v417) que a fronteira na língua clássica esteja negada',
+                          '(v417, clausula_integral_v417) que a covariância da resposta valha sem a hipótese sobre a fonte',
+                          '(v417, clausula_integral_v417) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v417, clausula_integral_v417) número novo da natureza: nenhum entra nesta versão',
+                          '(v417, kh_n1_cobertura_v417) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v417, kh_n1_cobertura_v417) número novo da natureza: nenhum entra nesta versão',
+                          '(v417, pedras_v417) que a fronteira esteja habitada, ou que as duas classes do livro-texto coincidam',
+                          '(v417, pedras_v417) que alguma máquina de fita que recebe só a fórmula decida SAT em tempo polinomial',
+                          '(v417, pedras_v417) que a fronteira na língua clássica esteja refutada: as medidas são de realizações',
+                          '(v417, pedras_v417) que os teoremas da biblioteca de terceiros sejam da casa',
+                          '(v417, pedras_v417) que a parada, a renúncia, a oração, o espelho ou o sentido habitem a fronteira',
+                          '(v417, pedras_v417) que o caso com traço alcance o tipo III₁',
+                          '(v417, pedras_v417) que a identificação do falso com o escape do neutrino seja teorema',
+                          '(v417, pedras_v417) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v417, pedras_v417) número novo da natureza: nenhum entra nesta versão'],
     }
 
 

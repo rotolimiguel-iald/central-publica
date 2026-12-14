@@ -39,7 +39,16 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:  # noqa: BLE001
         pass
 
-TETO = 40960                       # L01 da G1: o teto do README
+# AO LADO (01/12/2026, claude-site-custodia; decisão do operador por bytes, work\cunhagens_13out\OPERADOR_01dez_nao_tem_problema_aumentarmos_o_
+# readme_o_problema_e_informacao_essencial_nao_visivel_e_nao_indexada_verbatim.txt, sha16 7b1ede3ce6736fbe; decisoes\TETO_README_v416.json): era
+# TETO = 40960. Na v416 o resumo do artigo selado não cabia (o README daria 41.249 bytes) e sairia do README; o operador decidiu que o README
+# cresce, porque o problema é a informação essencial ficar invisível e sem índice. O teto passa a 49.152 bytes (48 KiB).
+# AO LADO (13/12/2026, claude-site-custodia; ordem do operador por bytes, work\cunhagens_13out\OPERADOR_13dez_melhorar_o_readme_signo_beta_tgl_
+# anotacao_permanente_indice_singular_portas_e_leitura_das_ias_teoremas_verbatim.txt, sha16 ce16443033c56c9c; decisoes\TETO_README_v2_13dez.json):
+# era TETO = 49152. O README passa a ser o índice singular (o signo, como ler tudo, os teoremas versão a versão); o teto sobe a 81.920 bytes
+# (80 KiB), abaixo do corte medido de ~100.000 caracteres por documento de um leitor real (19/09/2026): o README inteiro segue numa leitura só.
+TETO = 81920                       # L01 da G1: o teto do README
+MARCA_SIGNO = "<!-- SIGNO_BETA_TGL"   # a nota permanente do signo (13/12/2026): o README sem ela não sai do gerador
 MARCA_INI, MARCA_FIM = "<!-- PORTAS:INI -->", "<!-- PORTAS:FIM -->"
 # fórmulas da régua que o README usa e o portão da G1 (textos.FORMULAS) ainda não conhece — declaradas aqui e gravadas na GUARDA.json
 FORMULAS_README_EXTRA = ("NOT_FALSIFIED ≠ CONFIRMED", "NOT_FALSIFIED ≠ `CONFIRMED`")
@@ -432,9 +441,154 @@ def registro_fase9_v2(C):
             + hub + "\n" + _hubble_pt_registro(C))
 
 
+# ================================================================================================= o signo, a leitura e os teoremas (13/12/2026)
+# AO LADO (13/12/2026, claude-site-custodia; ordem do operador por bytes, sha16 ce16443033c56c9c): (1) a nota PERMANENTE do signo β_TGL, com os
+# números calculados aqui do α e do β que o PRIMORDIAL lê (nada digitado); (2) o índice de leitura e (3) os teoremas versão a versão, lidos do
+# LEITURA/LEITURA.json que tools/custodia_g1/leitura_ia.py gera no espelho (URLs geradas por script do repo_raw_base + quote; pinado no PINO).
+def _leitura(C):
+    if getattr(C, "_leitura", None) is None:
+        p = getattr(C, "leitura_path", None)
+        if not p or not Path(p).is_file():
+            raise Falha("LEITURA/LEITURA.json ausente (%s): rode tools/custodia_g1/leitura_ia.py --espelho <TB> antes do README" % p)
+        C._leitura_bytes = Path(p).read_bytes()
+        C._leitura = json.loads(C._leitura_bytes.decode("utf-8"))
+        if C._leitura.get("schema") != "LEITURA_IA_V1" or C._leitura.get("versao") != C.v("selo.versao"):
+            raise Falha("LEITURA.json de schema ou versão que não é a do selo (%s, %s)" % (C._leitura.get("schema"), C._leitura.get("versao")))
+    return C._leitura
+
+
+def _texto_leitura(C, tid):
+    for t in _leitura(C)["textos"]:
+        if t["id"] == tid:
+            return t
+    raise Falha("LEITURA.json sem o texto %r" % tid)
+
+
+def _pt(s):
+    return s.replace(".", ",")
+
+
+def _cient(x, nd=4):
+    m, e = ("%.*e" % (nd, x)).split("e")
+    return "%s×10%s" % (m, str(int(e)).translate(_SUP))
+
+
+def b_signo(C):
+    import math
+    a, b = C.v("hubble.alpha"), C.v("hubble.beta_runtime")
+    if abs(a * math.sqrt(math.e) - b) > 1e-15:
+        raise Falha("o β do PRIMORDIAL não é α·√e em runtime: a nota do signo não sai com número que não confere")
+    beta, rb, th, inv, al, a2 = "%.6f" % b, "%.5f" % math.sqrt(b), "%.2f" % math.degrees(math.asin(math.sqrt(b))), "%.3f" % (1 / a), "%.7f" % a, _cient(a * a)
+    f = _texto_leitura(C, "fatoracao")
+    partes = (" · in parts: " + " · ".join("[%d](%s)" % (k + 1, p["url"]) for k, p in enumerate(f["partes"]))) if f["partes"] else ""
+    return ("\n## ⚑ The sign of the coupling · o signo do acoplamento: **β_TGL** `[permanent note of the author · nota permanente do autor]`\n\n"
+            "%s · nota permanente (ordem do autor, 13/12/2026): o gerador do README recusa um README sem ela -->\n\n"
+            "**β_TGL = α·√e ≈ %s is the central constant of the whole theory**: the coupling between the boundary and the bulk, the geometric cost of absolute "
+            "zero. It is never a literal: `um.py` computes it at runtime as `ALPHA_FINE_CODATA_2018 × √e`, with α = 1/%s (CODATA 2018); older files that "
+            "still write it under its old name with a literal value (`ALPHA2 = 0.012`) are read through this note.\n\n"
+            "**The sign.** Before the factorization, this same coupling was written **α²** (also α₂, the “Miguel Constant”; `ALPHA2`, `alpha2`, `alpha_2` in code). "
+            "The factorization found the fine-structure constant α as one of its factors, β_TGL = α·√e. From then on the coupling is written **β_TGL**, so that the "
+            "algebra has no collision: kept as α², the factorization would read “α² = α·√e”, as if α were √e.\n\n"
+            "**How to read any file of this repository, old or new · como ler qualquer arquivo:**\n\n"
+            "| where you read · onde se lê | it means · significa |\n|---|---|\n"
+            "| `α²`, `α₂`, `ALPHA2`, `alpha2`, `alpha_2` ≈ %s — material written before the factorization, and old variable names kept in code for continuity "
+            "| the OLD NAME of **β_TGL**, the same coupling; never the square of the fine-structure constant |\n"
+            "| `α` alone ≈ %s (= √%s) — the same older material | √β_TGL = sin θ_M, Miguel’s angle (θ_M ≈ %s°) |\n"
+            "| `α` ≈ %s = 1/%s — from the factorization on, and in every runtime of `um.py` | the fine-structure constant and nothing else (measured, CODATA 2018) |\n"
+            "| `α²` ≈ %s — as in `1 = q² + α²` (the Lagrange identity of `um.py`) and in `β_TGL² = α²·e` | the square of the fine-structure constant, not the coupling |\n\n"
+            "Old files are not rewritten: they are read through this note. The convention in its source: the factorization article, section “Notational convention: "
+            "from α² to β_TGL” ([`The_Factorization_of_Miguels_Constant_v2.tex`](%s)%s).\n\n"
+            "*PT — **β_TGL = α·√e ≈ %s é a constante central de toda a teoria**: o acoplamento entre a fronteira e o bulk, o custo geométrico do zero absoluto; "
+            "nunca literal: o `um.py` a calcula em runtime como `ALPHA_FINE_CODATA_2018 × √e`, e arquivos antigos que ainda a escrevem com o nome antigo e valor "
+            "literal (`ALPHA2 = 0.012`) leem-se por esta nota. **O signo:** antes da fatoração, o mesmo acoplamento se escrevia "
+            "**α²** (também α₂, a “Constante de Miguel”; `ALPHA2`, `alpha2`, `alpha_2` no código). A fatoração achou a constante de estrutura fina α como um de seus "
+            "fatores, β_TGL = α·√e; daí em diante o acoplamento se escreve **β_TGL**, para não haver confusão algébrica: mantido como α², a fatoração se leria "
+            "«α² = α·√e», como se α fosse √e. **Como ler:** α², α₂, `ALPHA2` ≈ %s em material antigo = o NOME ANTIGO de β_TGL, o mesmo acoplamento, nunca o "
+            "quadrado da constante de estrutura fina; "
+            "α sozinho ≈ %s no mesmo material = √β_TGL = sen θ_M; α ≈ 1/%s = só a constante de estrutura fina; α² ≈ %s em `1 = q² + α²` e em `β_TGL² = α²·e` = "
+            "o quadrado dela, não o acoplamento. O que é antigo não se reescreve: lê-se por esta nota.*\n"
+            % (MARCA_SIGNO, beta, inv, beta, rb, beta, th, al, inv, a2, f["url"], partes, _pt(beta), _pt(beta), _pt(rb), _pt(inv), _pt(a2)))
+
+
+def b_leitura_curta(C):
+    R = _leitura(C)
+    return ("**How to read all of it · como ler tudo:** [`LEITURA/LEIA_PRIMEIRO.md`](%s) — every large file whole or in parts · the theorems, version by version: "
+            "[`LEITURA/teoremas/MAPA.md`](%s)" % (R["guia"]["url"], R["teoremas"]["mapa"]["url"]))
+
+
+def _partes_curtas(lst):
+    if not lst:
+        return ""
+    if len(lst) <= 4:
+        return " · ".join("[%d](%s)" % (k + 1, p["url"]) for k, p in enumerate(lst))
+    return "[1](%s) · [2](%s) … [%d](%s)" % (lst[0]["url"], lst[1]["url"], len(lst), lst[-1]["url"])
+
+
+def b_leitura_ia(C):
+    R = _leitura(C)
+    T, A = R["teoremas"], R["avancos"]
+    L = ["## ◈ HOW TO READ ALL OF IT · como ler tudo — the single index, for readers and AIs `[REAL — generated from git ls-files]`", "",
+         "**This README is the index; everything it points to is a raw URL generated by script.** A real chat reader cuts near 100,000 characters per "
+         "document and refuses above 10 MB; GitHub’s viewer shows nothing above ~5 MB (the page looks empty: the file is there; fetch the raw URL); PDF "
+         "on the raw host is not read by chat readers (read the TXT or TeX beside it). So every text that does not fit one reading is **cut in parts** of "
+         "at most %s bytes, at line breaks, and the parts concatenate to the source byte for byte; every other large file has its **route**. "
+         "The whole guide: [`LEITURA/LEIA_PRIMEIRO.md`](%s). *Tudo por URL raw gerada por script; o que não cabe numa leitura está em partes ou tem rota.*"
+         % (format(R["parte_max_bytes"], ","), R["guia"]["url"]), "",
+         "**The order · a ordem:**", "",
+         "1. this README, and in it **the sign of the coupling** (above): `α²`, `α₂`, `ALPHA2` in older material are the old name of β_TGL;",
+         "2. [`read-brief.md`](%s) and `secoes/` — the theory in eight short parts, sources verbatim;" % C.u("brief"),
+         "3. **the theorems** — [`LEITURA/teoremas/MAPA.md`](%s): the kernel in the order in which it entered this mirror, version by version (%s modules, "
+         "%s declarations read from the source; the kernel audits %s names by `#print axioms`); then the modules (%d parts), then the statements (%d parts: "
+         "every declaration with its docstring and its statement, the proof elided), then the `.lean` files;"
+         % (T["mapa"]["url"], format(T["modulos"], ","), format(T["declaracoes_extraidas"], ","), format(T["manifesto"]["declaracoes_auditadas"], ","),
+            len(T["partes_modulos"]), len(T["partes_enunciados"])),
+         "4. **the advances** — the %d registers of the core that carry a verdict, in `um.py`’s own order: %s;" % (A["registros"], _partes_curtas(A["partes"])),
+         "5. the texts below, whole or in parts; 6. [`TUNEL.json`](%s) — every file of the repository with its raw URL, size and hash." % C.u("tunel_json"), "",
+         "| text · texto | size | read it whole · leia inteiro |", "|---|---:|---|"]
+    for t in R["textos"]:
+        leia = ("%d parts: %s" % (len(t["partes"]), _partes_curtas(t["partes"]))) if t["partes"] else "[whole · inteiro](%s)" % t["url"]
+        L.append("| [`%s`](%s) — %s | %s B | %s |" % (t["caminho"].split("/")[-1], t["url"], t["titulo"].split(" · ")[0], format(t["bytes"], ","), leia))
+    L += ["", "| GitHub does not render these (> 5 MB) · o GitHub não os renderiza | size | the route · a rota |", "|---|---:|---|"]
+    nomes = [g["caminho"].split("/")[-1] for g in R["grandes"] if not g["renderiza_no_github"]]
+    for g in R["grandes"]:
+        if not g["renderiza_no_github"]:
+            nome = g["caminho"].split("/")[-1] if nomes.count(g["caminho"].split("/")[-1]) == 1 else "/".join(g["caminho"].split("/")[-2:])
+            L.append("| [`%s`](%s) | %s B | %s |" % (nome, g["url"], format(g["bytes"], ","), g["rota"].split(" · ")[0]))
+    return "\n".join(L) + "\n\n"
+
+
+def b_teoremas(C):
+    R = _leitura(C)
+    T = R["teoremas"]
+    M = T["manifesto"]
+    en = T["partes_enunciados"]
+    L = ["## ∴ The theorems, version by version · os teoremas, versão a versão `[REAL — read from the kernel sources; audited by the kernel]`", "",
+         "The kernel of `um.py` (Lean 4 + mathlib) in the order in which its modules entered this mirror: the concatenation of ideas in the order in which "
+         "the kernel received them. Each row opens the first part of that version’s statements (the docstring and the statement of every declaration, the proof "
+         "elided); [`MAPA.md`](%s) has every part of every version. The kernel audits %s names by `#print axioms`, all in the trio; PROVED = validity in "
+         "the kernel, and CONFIRMED is accreditation, the one refused word. *O kernel na ordem em que entrou no espelho; cada linha abre os enunciados da versão.*"
+         % (T["mapa"]["url"], format(M["declaracoes_auditadas"], ",")), "",
+         "| entered in · entrou na | modules | declarations | statements · enunciados |", "|---|---:|---:|---|"]
+    for v in T["versoes"]:
+        pe = v.get("partes_enunciados")
+        L.append("| %s | %d | %s | %s |" % (v["versao"], v["modulos"], format(v["declaracoes"], ","),
+                                           ("[part %d](%s)" % (pe[0], en[pe[0] - 1]["url"]) + (" – %d" % pe[1] if pe[1] != pe[0] else "")) if pe else "—"))
+    L += ["", "The proof manifest names, beside the map: %d unconditional kernel theorems, %d conditional, %d external theorems taken as known and named "
+              "`[KNOWN]`, %d open witness obligations `[OPEN]` — all listed in [`MAPA.md`](%s)."
+          % (len(M["incondicionais"]), len(M["condicionais"]), len(M["conhecidos_externos"]), len(M["obrigacoes_abertas"]), T["mapa"]["url"]), ""]
+    if T.get("terceiros"):      # AO LADO (13/12/2026): bibliotecas de terceiros, à parte, com a referência; fora da tabela da casa
+        tt = T["terceiros"]
+        L += ["Beside, and not counted in the table: %s — embedded with their reference, audited by the kernel in the trio, with no flag in the ladder "
+              "(%d modules, %s declarations; [one entry per module](%s)). *Bibliotecas de terceiros, à parte e com a referência.*"
+              % ("; ".join("%s (`%s`)" % (b["rotulo"], b["prefixo"].split("/tgl_kernel/")[-1]) for b in tt["bibliotecas"]), tt["modulos"],
+                 format(tt["declaracoes_extraidas"], ","), tt["partes"][0]["url"]), ""]
+    return "\n".join(L) + "\n"
+
+
 BLOCOS = {"primordial": b_primordial_h0dn, "hubble_pt": b_hubble_pt_h0dn, "status": b_status_h0dn, "apoios": b_apoios_h0dn, "ritos": b_ritos_h0dn, "selo": b_selo,
           "proveniencia": b_proveniencia_h0dn, "mudou": b_mudou, "h0dn_paragrafo": b_h0dn_paragrafo, "h0dn_paragrafo_en": b_h0dn_paragrafo_en,
-          "gate_ao_lado": b_gate_ao_lado, "gate_ao_lado_campo": b_gate_ao_lado_campo}   # AO LADO (26/11/2026): os quatro degraus ao lado do gate
+          "gate_ao_lado": b_gate_ao_lado, "gate_ao_lado_campo": b_gate_ao_lado_campo,   # AO LADO (26/11/2026): os quatro degraus ao lado do gate
+          "signo": b_signo, "leitura_curta": b_leitura_curta, "leitura_ia": b_leitura_ia, "teoremas": b_teoremas}   # AO LADO (13/12/2026)
 
 
 # ================================================================================================= o resumo e o encerramento do artigo (tex -> Markdown)
@@ -947,6 +1101,9 @@ def renderizar(C, template, partes_dir, portas):
     sobra = re.search(r"\{\{[^{}]*\}\}", texto)
     if sobra:
         raise Falha("placeholder não resolvido no README gerado: %s" % sobra.group(0))
+    # AO LADO (13/12/2026, claude-site-custodia; ordem do operador por bytes, sha16 ce16443033c56c9c): a nota do signo β_TGL é PERMANENTE
+    if texto.count(MARCA_SIGNO) != 1:
+        raise Falha("o README tem de trazer a nota permanente do signo β_TGL exatamente uma vez ({{bloco:signo}} no template); achadas %d" % texto.count(MARCA_SIGNO))
     return texto, segs
 
 
@@ -1079,6 +1236,8 @@ def montar_pino(C, readme_bytes, prim_bytes, template, partes_dir, readme_nome, 
         "pin_um_py": C.v("selo.pin_um_py"),
         "gerador": {"readme_pinado.py": sha256f(Path(gerador_dir) / "readme_pinado.py"), "primordial.py": sha256f(Path(gerador_dir) / "primordial.py")},
         "tex": C.tex["info"],      # AO LADO (25/11/2026): de onde vieram o resumo e o encerramento (sha256 do tex, conferido com o selo?), ou por que ficou o resumo antigo
+        # AO LADO (13/12/2026): o índice de leitura de que os blocos signo/leitura_ia/teoremas saíram
+        "leitura_ia": {"arquivo": "LEITURA/LEITURA.json", "sha256": sha256b(C._leitura_bytes)} if getattr(C, "_leitura_bytes", None) else None,
         "regra": "o README so se edita pelo gerador; qualquer byte fora dele reprova o --verificar e a custodia",
     }
 
@@ -1171,6 +1330,10 @@ def cmd_verificar(a, C, prim_bytes):
     atuais = partes_hashes(a.partes)
     if atuais != pino["partes"]:
         erros.append("as partes mudaram desde o pino: %s" % sorted(set(atuais.items()) ^ set(pino["partes"].items()))[:4])
+    if pino.get("leitura_ia"):     # AO LADO (13/12/2026): o LEITURA.json do disco é o de que o README nasceu
+        lp = Path(getattr(C, "leitura_path", "") or "")
+        if not lp.is_file() or sha256f(lp) != pino["leitura_ia"]["sha256"]:
+            erros.append("o LEITURA/LEITURA.json do disco não é o do pino (regenere a LEITURA e o README)")
     if a.nos:
         sp = Path(a.nos) / "um_absoluto_selo.json"
         if sp.is_file() and sha256f(sp) != pino["selo"]["sha256"]:
@@ -1240,6 +1403,7 @@ def main(argv=None):
     ap.add_argument("--resultado")
     ap.add_argument("--handoff")
     ap.add_argument("--operador")
+    ap.add_argument("--leitura", help="o LEITURA/LEITURA.json (padrão: o do --espelho)")   # AO LADO (13/12/2026)
     a = ap.parse_args(argv)
     prim_bytes = Path(a.primordial).read_bytes()
     P = json.loads(prim_bytes.decode("utf-8"))
@@ -1247,6 +1411,7 @@ def main(argv=None):
         raise Falha("PRIMORDIAL.json de schema desconhecido")
     C = Ctx(P, prim_bytes)
     a.portas_de = a.portas_de or str(Path(a.espelho or cam.TB) / "README.md")
+    C.leitura_path = a.leitura or str(Path(a.espelho or cam.TB) / "LEITURA" / "LEITURA.json")   # AO LADO (13/12/2026)
     a.nos = a.nos or str(cam.NOS)
     if not a.extrair_partes:
         C.tex = carregar_tex(a)    # AO LADO (25/11/2026): o resumo e o encerramento do artigo (falha visivel, nunca quebra: ver carregar_tex)
