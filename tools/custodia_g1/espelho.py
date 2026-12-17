@@ -1216,6 +1216,16 @@ def _ja_e12b(ctx):
         return falta("o manifesto não traz o pino do selo de: %s" % ", ".join(dif[:4]))
     if (m.get("selo") or {}).get("sha256") != util.sha256_arquivo(c.NOS / "um_absoluto_selo.json"):
         return falta("o sha256 do selo no manifesto não é o do selo do Nós")
+    # AO LADO (14/12/2026, claude-site-custodia; custódia v417, rito do Zenodo): o depósito pode vir DEPOIS do commit do manifesto (a v413 e a
+    # v417). Se o CITATION.cff do espelho já cita o depósito DESTA versão, com o pino do selo, e o manifesto não traz DOI, a âncora do manifesto
+    # ainda é o selo e tem de passar ao registro público: o passo é FALTA, e o _ap_e12b lê o DOI do CITATION.cff (nada digitado). Antes o passo
+    # lia «aplicado» e o rito do Zenodo regerava o manifesto à mão.
+    try:
+        dep = textos.deposito_zenodo(c)
+    except Parar:
+        dep = None
+    if dep and dep.get("versao") == ctx.versao and dep.get("pin16") == ctx.pin16 and not m.get("doi"):
+        return falta("o CITATION.cff cita o depósito desta versão (%s) e o manifesto ainda não traz o DOI" % dep.get("doi"))
     if not util.git(c.TB, "ls-files", p.name).strip() or util.git(c.TB, "status", "--porcelain", "--", p.name).strip():
         return falta("o manifesto não está commitado no espelho")
     if not util.git_ancestral(c.TB, "HEAD", "origin/main"):

@@ -67,6 +67,8 @@ REGRAS_PADRAO = {"dirs": ["_identidade", "Versões Anteriores", "Música", "v3.0
                  "files": ["*.bak_*", "_gen_device_lines.py", "SUBIR_*.md", "tgl_demo_dipole_ORIGINAL_backup.mp4", ".env", "CLAUDE.md", "LEIA-ME.md",
                            "MANIFESTO_SUBIDA.json", "*.tmp", "Thumbs.db", ".DS_Store", "*.bak"]}
 MAX_ENSAIOS = 8          # quantos ensaios (do mais novo) se examinam na versão corrente
+# AO LADO (14/12/2026): o aviso que o subir_site.py escreve no veredito quando não reenvia arquivos iguais no docroot (o texto é o dele)
+RE_NAO_REENVIADOS = re.compile(r"AVISO MEDIDO \(14/12/2026\): (\d+) arquivo\(s\) NAO reenviado\(s\)")
 
 
 def _manifesto(ctx):
@@ -946,8 +948,14 @@ def _ap_e18(ctx):
     verificada, nada = "SUBIDA VERIFICADA" in r["saida"], bool(RE_NADA.search(r["saida"]))
     if r["rc"] != 0 or not (verificada or nada):
         raise Divergencia("subir_site.py não terminou em «SUBIDA VERIFICADA» nem em «nada a subir: o ar já é igual ao manifesto» (rc %s)" % r["rc"], r["saida"].strip().splitlines()[-8:])
+    # AO LADO (14/12/2026, achado da revisão independente da custódia v417): quando o subir_site.py não reenvia arquivos (HEAD 200 com o tamanho
+    # local, GET caído por transporte, bytes do docroot iguais), o aviso ficava só no RELATORIO.md; o recibo e o fim da execução passam a dizê-lo.
+    mnr = RE_NAO_REENVIADOS.search(r["saida"])
+    nao_reenviados = int(mnr.group(1)) if mnr else 0
+    if nao_reenviados:
+        ctx.aviso("E18: %d arquivo(s) não foram reenviados nem relidos por HTTP nesta subida (iguais no docroot; o GET caiu por transporte): ver a seção 2 do relatório da subida" % nao_reenviados)
     return dict({"veredito": "SUBIDA VERIFICADA" if verificada else "NADA A SUBIR: o ar já era igual ao manifesto (comparado por HTTP, sha256 de cada arquivo)",
-                 "ensaio_da_guarda": ens.name, "ensaio_refeito_no_e18": refeito}, **guarda)
+                 "ensaio_da_guarda": ens.name, "ensaio_refeito_no_e18": refeito, "nao_reenviados_iguais_no_docroot": nao_reenviados}, **guarda)
 
 
 # =================================================================== E19 — leitor de IA

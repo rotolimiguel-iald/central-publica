@@ -602,6 +602,7 @@ def gerar(C):
         "versao": C.versao,
         "pin_um_py": C.pin,
         "parte_max_bytes": PARTE_MAX,
+        "parte_max_bytes_conta": "o conteúdo da parte, sem o cabeçalho: nas partes cortadas de uma fonte, os bytes da fonte; nas listas geradas, a soma dos blocos (content only, header excluded)",   # errata de 14/12/2026 (custódia v417)
         "guia": {"arquivo": PASTA + "/LEIA_PRIMEIRO.md", "url": C.url(PASTA + "/LEIA_PRIMEIRO.md")},
         "limites_medidos": {"corte_por_documento_caracteres": 100000, "recusa_acima_de_bytes": 10 * 1024 * 1024, "github_nao_renderiza_acima_de_bytes": LIMITE_GITHUB,
                             "pdf_raw": "application/octet-stream: não lido por leitores de chat", "medido_em": "19/09/2026 (leitor real); 5 MB do GitHub medido em 03/09/2026"},
@@ -648,7 +649,7 @@ def mapa_md(C, vers, l_mod, l_en, man, cob, por_tipo, n_mods, terceiros=None):
          "",
          "**What this is.** The kernel of `um.py` (Lean 4 + mathlib, materialized in `%s`) in the order in which its modules entered this mirror, "
          "custody by custody: the concatenation of ideas in the order in which the kernel received them. Three layers, each readable whole by a chat reader "
-         "(every part ≤ %s bytes): the **modules** (one entry each), the **statements** (every declaration with its docstring; proofs elided) and, "
+         "(every part carries ≤ %s bytes of content, after a short header): the **modules** (one entry each), the **statements** (every declaration with its docstring; proofs elided) and, "
          "beneath them, the `.lean` files themselves (raw). *O kernel na ordem em que entrou no espelho: módulos, enunciados, e os .lean.*"
          % (KERNEL.rstrip("/"), format(PARTE_MAX, ",")),
          "",
@@ -694,7 +695,7 @@ def guia_md(C, R):
          "",
          "**For AI readers and for people.** This repository is read through raw URLs: every link below is absolute, percent-encoded and generated "
          "from `git ls-files` — never guess a folder name. Every file that a chat reader cannot take whole is either **cut in parts** here (each part "
-         "≤ %s bytes, cut at line breaks, with its byte range and the sha256 of the source) or given its **route**. *Para leitores de IA e pessoas: "
+         "carries ≤ %s bytes of content, cut at line breaks, after a short header with its byte range and the sha256 of the source) or given its **route**. *Para leitores de IA e pessoas: "
          "tudo por URL raw; o que não cabe numa leitura está cortado em partes ou tem a sua rota.*" % format(PARTE_MAX, ","),
          "",
          "## The limits of readers, measured · os limites medidos",

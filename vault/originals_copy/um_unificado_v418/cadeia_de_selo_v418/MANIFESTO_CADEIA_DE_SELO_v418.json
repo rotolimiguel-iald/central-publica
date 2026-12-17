@@ -1,0 +1,24 @@
+{
+ "regra": "cópia de bytes dos arquivos de primeiro nível e das subpastas de registro; FORA: ensaios a seco, simulações, bases, tentativas, estados superados (pastas antes_* e arquivos .bak_), rascunhos, árvores simuladas e o falso Nós de teste, cópias do kernel (o kernel vai inteiro em tgl_kernel_v418) e todo arquivo > 5 MB — ficam em work\\cadeia_de_selo, fora do git",
+ "pastas": {
+  "v418": {
+   "arquivos_no_cofre": 1692,
+   "subpastas_fora": {
+    "copias_de_teste_e_caminhos_longos": {
+     "arquivos": 177,
+     "bytes": 35613483
+    },
+    "estados_superados_bak": {
+     "arquivos": 59,
+     "bytes": 3034467
+    },
+    "kernel": {
+     "arquivos": 24,
+     "bytes": 195974809
+    }
+   },
+   "arquivos_grandes_fora": []
+  },
+  "v418_selo": "AUSENTE em work\\cadeia_de_selo"
+ }
+}

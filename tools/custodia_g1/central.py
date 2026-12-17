@@ -440,8 +440,27 @@ def _conf_c3(ctx):
 
 # =================================================================== C4 — medição cofre × cofre (a pedra genérica, em modo leitura)
 def _ja_c4(ctx):
-    if ctx.trabalho_da_versao("medicao_%s_contra_%s.json" % (ctx.versao, ctx.anterior_cofre)):
-        return aplicado("medição gravada")
+    # AO LADO (14/12/2026, claude-site-custodia, custódia v417): era
+    #     if ctx.trabalho_da_versao("medicao_%s_contra_%s.json" % (ctx.versao, ctx.anterior_cofre)):
+    #         return aplicado("medição gravada")
+    # e a marca valia pela existência do arquivo. Na v417 a medição REPROVADA das 06:34 (S8_registro) ficou no disco, e a chamada seguinte, já com
+    # a semântica revisada no cofre, deu o C4 por aplicado sem medir de novo (a pedra do runner mediu no C7 e aprovou). Medição reprovada ou
+    # ilegível não é marca: o passo mede de novo.
+    # AO LADO do ao lado (14/12/2026, achado da revisão independente): com a pedra já no runner (C6), quem mede é a pedra (C7), e a medição prévia
+    # reprovada que ficou no disco não devolve FALTA: sem isto, as versões históricas com medição prévia reprovada (v400, v406, v410, v411, v412,
+    # v415, v416) deixavam de ter o plano completo.
+    pm = ctx.trabalho_da_versao("medicao_%s_contra_%s.json" % (ctx.versao, ctx.anterior_cofre))
+    if pm:
+        try:
+            d = util.ler_json(pm)
+            passou = isinstance(d, dict) and d.get("pass") is True
+        except (OSError, FalhaLeitura):
+            passou = None
+        if passou:
+            return aplicado("medição gravada")
+        if _runner_tem_pedra(ctx):
+            return aplicado("a pedra do runner já lê o cofre (C6); a medição prévia gravada %s, e quem mede é a pedra" % ("reprovou" if passou is False else "não se lê"))
+        return falta("a medição gravada %s: medir de novo" % ("reprovou (pass != True)" if passou is False else "não se lê"))
     return aplicado("a pedra do runner já lê o cofre (C6)") if _runner_tem_pedra(ctx) else falta("medição ainda não feita")
 
 
@@ -796,7 +815,11 @@ def _ap_c8(ctx):
     nao = []
     for k in novos:
         nao += ["(%s, %s) %s" % (v, k, x) for x in (core.get(k) or {}).get("nao_diz", [])]
-    mods = [textos._base(m) for m in Fa["kernel"]["modulos_novos"]]
+    # AO LADO (14/12/2026, claude-site-custodia, custódia v417): era
+    #     mods = [textos._base(m) for m in Fa["kernel"]["modulos_novos"]]
+    # A medida «algum dispositivo cita as pedras novas» é das pedras DA CASA. Os 689 arquivos da biblioteca de terceiros (TGLExt/CLRSLean/) têm
+    # nomes genéricos (At, Core, Run, Basic…): `TGLExt\.(…|At|…)`, lido sem caixa, casaria com `TGLExt.Atrator…` e contaria uso que não existe.
+    mods = [textos._base(m) for m in textos.modulos_da_casa_e_de_terceiros(Fa["kernel"]["modulos_novos"])[0]]
     chave = ("camadas_%s" % v)
     rx = r"TGLExt\.(%s)|%s" % ("|".join(mods) or "NENHUM", "|".join(novos) or "NENHUM")
     r = patches.aplicar_em_arquivo(FORMULA(ctx.c), lambda s: patches.formula_por_versao(s, v, Fa["anterior"], par, suf, nao, chave, 'r"%s"' % rx), v)
@@ -1165,7 +1188,7 @@ def commit_central(ctx, Fa, ps=None, notas=None):
     bd = ctx.bloco_diario
     tit = util.ascii_sem_acento(bd.titulo_pt).lower() if bd else v
     m = _manifest_do_cofre(ctx) or {}
-    mods = ", ".join(textos._base(x) for x in Fa["kernel"]["modulos_novos"]) or "nenhum"
+    mods = textos.lista_de_modulos(Fa["kernel"]["modulos_novos"]) or "nenhum"   # 14/12/2026: era ", ".join(textos._base(x) for x in …) (o teto; terceiros à parte)
     runner_n = patches.runner_numeros(util.ler_eol(RUNNER(ctx.c))[0])[0]
     led = util.ler_json(ctx.c.CEN / "fronteira_tgl" / "ledger_de_pinos.json")
     nd = len(_patentes(ctx.c))

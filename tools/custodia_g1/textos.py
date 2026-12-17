@@ -49,6 +49,45 @@ def sem_aspas_simples(t):
     return t.replace("'", "’")
 
 
+# AO LADO (14/12/2026, claude-site-custodia, custódia v417): a lista dos módulos novos num texto para gente tem TETO, e a biblioteca de terceiros
+# embutida no kernel conta à parte, pelo nome. Medido na v417: 850 módulos novos (161 da casa e 689 arquivos de TGLExt/CLRSLean/); o assunto do
+# commit do espelho saiu com 28.314 bytes (70b6fb00). Sem terceiros e até o teto, o texto é o de antes, letra por letra.
+TETO_DA_LISTA_DE_MODULOS = 12
+
+
+def modulos_da_casa_e_de_terceiros(modulos):
+    """(os da casa, {biblioteca: quantos arquivos}). A divisão é a do índice de leitura (leitura_ia.TERCEIROS: prefixo relativo ao kernel e rótulo)."""
+    from . import leitura_ia
+    casa, terc = [], {}
+    for m in modulos:
+        rot = next((r for p, r in leitura_ia.TERCEIROS if m.startswith(p)), None)
+        if rot is None:
+            casa.append(m)
+        else:
+            nome = rot.split(" (")[0]
+            terc[nome] = terc.get(nome, 0) + 1
+    return casa, terc
+
+
+def lista_de_modulos(modulos, fmt="%s", sep=", ", base=True, lingua="pt"):
+    """Os nomes dos módulos novos para um texto de gente (commit, diário, memória). Sem acento, para servir à mensagem de commit."""
+    casa, terc = modulos_da_casa_e_de_terceiros(modulos)
+    nomes = [fmt % (_base(m) if base else m) for m in casa]
+    teto = TETO_DA_LISTA_DE_MODULOS
+    if not terc and len(nomes) <= teto:
+        return sep.join(nomes)
+    pt = lingua == "pt"
+    partes = []
+    if nomes:
+        cab = sep.join(nomes[:teto])
+        if len(nomes) > teto:
+            cab += (" e mais %d da casa (%d da casa ao todo)" if pt else " and %d more of the house (%d of the house in all)") % (len(nomes) - teto, len(nomes))
+        partes.append(cab)
+    for nome, n in sorted(terc.items()):
+        partes.append(("%d arquivo%s da biblioteca de terceiros %s" if pt else "%d file%s of the third-party library %s") % (n, "" if n == 1 else "s", nome))
+    return "; ".join(partes)
+
+
 def deposito_zenodo(c):
     """O depósito Zenodo lido do CITATION.cff do espelho (L16: nada de DOI digitado nos geradores)."""
     t = util.ler_texto(c.TB / "CITATION.cff", "replace")
@@ -253,7 +292,9 @@ def construir(ctx):
     T.conhecidos = conhecidos_da_rodada(ctx)
     dep = deposito_zenodo(c)
     ant = F["anterior"]
-    mods = [_base(m) for m in F["kernel"]["modulos_novos"]]
+    # AO LADO (14/12/2026, revisão independente da custódia v417): `mods` e `nmod` contam só os módulos DA CASA; os moldes escrevem a lista com
+    # teto (lista_de_modulos), e a biblioteca de terceiros entra contada à parte. Era: mods = [_base(m) for m in F["kernel"]["modulos_novos"]]
+    mods = [_base(m) for m in modulos_da_casa_e_de_terceiros(F["kernel"]["modulos_novos"])[0]]
     nmod = len(mods)
     nb = len(F["bandeiras_novas"])
     grupos = ", ".join("`%s` %d" % (k, n) for k, n in sorted(_grupos(F["bandeiras_novas"]).items()))
@@ -285,7 +326,7 @@ def construir(ctx):
         T.molde_usado.append("ENTROU_EN_" + v)
         regs = "; ".join("`%s` (%s checks%s)" % (k, F["blocos"][k]["n_checks"], ", all verified" if F["blocos"][k]["checks_ok"] else "") for k in novos_mec if F["blocos"].get(k)) or "none besides the fixed ones"
         partes = ["%s: %d new kernel module%s (%s), %d new flag%s (%s); ladder %s -> %s (%d audited declarations, %d theorems, none outside the trio)"
-                  % ((tit_en or v.upper()), nmod, _plural(nmod, "", "s"), ", ".join("`%s`" % x for x in mods), nb, _plural(nb, "", "s"), grupos or "-",
+                  % ((tit_en or v.upper()), nmod, _plural(nmod, "", "s"), lista_de_modulos(F["kernel"]["modulos_novos"], fmt="`%s`", lingua="en"), nb, _plural(nb, "", "s"), grupos or "-",
                      F["escada_anterior"]["texto"], teor, termos, kt),
                   "new registries (names provisional; the operator names them): %s" % regs]
         if cun:
@@ -341,7 +382,7 @@ def construir(ctx):
     T.err_en = Item(cab + "\n\n".join(itens), "molde-factual" if (not m) else "handoff+molde")
     # --- NOTA ---
     ap = F["bandeiras_do_gate"]["apagadas"]
-    fontes_desc = "the new stones (%s), the KH-N1 coverage of %s%s" % (", ".join(mods) or "none", v, (" and the %d inscriptions%s" % (cun["n"], (" of " + cun["data"][:5]) if cun.get("data") else "")) if cun else "")   # 19/11 (claude-site-custodia): a data pode vir vazia (v412), como nas linhas 287/414/428
+    fontes_desc = "the new stones (%s), the KH-N1 coverage of %s%s" % (lista_de_modulos(F["kernel"]["modulos_novos"], lingua="en") or "none", v, (" and the %d inscriptions%s" % (cun["n"], (" of " + cun["data"][:5]) if cun.get("data") else "")) if cun else "")   # 19/11 (claude-site-custodia): a data pode vir vazia (v412), como nas linhas 287/414/428
     ver_nota = ""
     if ver and ver.get("z_disc_calibrado") is not None:
         pdn = ("%.1e" % ver["p_disc_unilateral"]).replace("e-0", "e-")
@@ -421,7 +462,7 @@ def _arco_molde(lang, v, tit_en, tit_pt, mods, nb, teor, termos, F, cun, clausul
         if tit_en:
             t += tit_en.lower() + " — "
         t += ("%d new kernel module%s (%s), %d new flags, ladder %s (named declarations with axioms in the trio; %d audited declarations, none outside the trio)."
-              % (nmod, _plural(nmod, "", "s"), ", ".join(mods), nb, teor, termos))
+              % (nmod, _plural(nmod, "", "s"), lista_de_modulos(F["kernel"]["modulos_novos"], lingua="en"), nb, teor, termos))
         novos = [k for k in F["registros_novos"] if not re.match(r"(kh_n1_cobertura|cunhagens)_v\d+$", k)]
         if novos:
             t += " New registries read from the sealed core (names provisional): %s." % ", ".join(novos)
@@ -435,7 +476,7 @@ def _arco_molde(lang, v, tit_en, tit_pt, mods, nb, teor, termos, F, cun, clausul
     t = "A custódia da %s (rodada completa): " % v
     t += tit_pt.capitalize() + " — "
     t += ("%d módulo%s novo%s no kernel (%s), %d bandeiras novas, escada %s (%d declarações auditadas, nenhuma fora do trio)."
-          % (nmod, _plural(nmod, "", "s"), _plural(nmod, "", "s"), ", ".join(mods), nb, teor, termos))
+          % (nmod, _plural(nmod, "", "s"), _plural(nmod, "", "s"), lista_de_modulos(F["kernel"]["modulos_novos"], lingua="pt"), nb, teor, termos))
     novos = [k for k in F["registros_novos"] if not re.match(r"(kh_n1_cobertura|cunhagens)_v\d+$", k)]
     if novos:
         t += " Registros novos lidos do core selado (nomes provisórios): %s." % ", ".join(novos)
@@ -493,7 +534,7 @@ def _bloco_ledger(ctx, F, T, dep, core, novos_mec, bd):
 def _commit_espelho(ctx, F, mods, nb, grupos, marcador, bd, caminho_h0dn=False):
     v, ant = ctx.versao, F["anterior"]
     tit = util.ascii_sem_acento(bd.titulo_pt).lower()
-    assunto = "custodia(%s): %s - selo, modulo%s %s, escada %s, fontes pinadas da %s, PORTAS, README" % (v, tit, "" if len(mods) == 1 else "s", " e ".join(mods) if mods else "nenhum", F["escada"]["texto"], v)
+    assunto = "custodia(%s): %s - selo, modulo%s %s, escada %s, fontes pinadas da %s, PORTAS, README" % (v, tit, "" if len(mods) == 1 else "s", (lista_de_modulos(F["kernel"]["modulos_novos"], sep=" e ") or "nenhum"), F["escada"]["texto"], v)   # 14/12/2026: era " e ".join(mods) if mods else "nenhum" (o teto)
     corpo = [("um.py %s %s (rodada COMPLETA, autoteste fail-closed; " + gate_movido.frase(F, "pt", ascii_=True).replace("%", "%%") + "; os quatro degraus iguais aos da %s)."
               if gate_movido.movido_nos_fatos(F) else "um.py %s %s (rodada COMPLETA, autoteste fail-closed; gate identico ao da %s).") % (v, F["pin16"], ant),   # AO LADO (26/11/2026, TX-01): a frase pelos fatos
              "Kernel %d formais / %d declaracoes, todas no trio; %d bandeiras novas (%s)." % (F["kernel"]["formais"], F["kernel"]["declaracoes"], nb, util.ascii_sem_acento(grupos).replace("`", "") or "-"),

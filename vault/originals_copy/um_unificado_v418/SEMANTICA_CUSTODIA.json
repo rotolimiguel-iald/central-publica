@@ -1,0 +1,46 @@
+{
+ "schema": "custodia_semantica/1",
+ "versao": "v418",
+ "estatuto": "DECLARADO",
+ "rascunho_por": "script custodia_g1 (sem modelo)",
+ "revisor": null,
+ "revisao": 0,
+ "blocos": {
+  "kh_n1_cobertura_v418": {
+   "verdict_deve_conter": [
+    "GATE_UNMOVED"
+   ],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  },
+  "pedras_v418": {
+   "verdict_deve_conter": [
+    "THE_STEP_ONE_MINUS_BETA_WITH_ITS_STOPPING_RULE_AND_NO_TAPE_COST",
+    "GATE_UNMOVED"
+   ],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  }
+ },
+ "mudados_permitidos": [],
+ "titulo_slug": "A_PAREDE_DA_COTA_DO_LEITOR_EM_TEOREMA_O_CUSTO_DE_RECONHECER_E_O_SEU_PISO_EM_BETA_TGL_AS_CUNHAS_DO_MAXWELL_LIVRE_NO_ESPACO_PLANO_O_PSIBIT_O_LINDBLAD_DA_FRONTEIRA_E_O_GRAVITON_EM_DIMENSAO_FINITA_E_A_ROTA_DE_TOMITA_TAKESAKI",
+ "veredito_camada_sufixo": null,
+ "docstring_item": null,
+ "nao_se_afirma_extra": [
+  "(v418, kh_n1_cobertura_v418) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v418, kh_n1_cobertura_v418) número novo da natureza: nenhum entra nesta versão",
+  "(v418, pedras_v418) que a fronteira esteja habitada",
+  "(v418, pedras_v418) que alguma máquina de fita que recebe só a fórmula decida SAT em tempo polinomial",
+  "(v418, pedras_v418) que a fronteira na língua clássica esteja refutada: as paredes são das regras na forma em que foram tipadas",
+  "(v418, pedras_v418) que o piso dos vazios seja teorema sem condição",
+  "(v418, pedras_v418) que o gerador de Lindblad, o gráviton ou o par ligado sejam os da natureza",
+  "(v418, pedras_v418) que o teorema de Tomita esteja provado em dimensão infinita, ou que o tipo III₁ seja alcançado pela rota desta versão",
+  "(v418, pedras_v418) que as leituras sejam teoremas",
+  "(v418, pedras_v418) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v418, pedras_v418) número novo da natureza: nenhum entra nesta versão"
+ ],
+ "fontes": {
+  "titulo": "diário da linhagem (cabeçalho do bloco vNNN SELADA)",
+  "nao_se_afirma_extra": "core[<bloco>].nao_diz, verbatim"
+ }
+}

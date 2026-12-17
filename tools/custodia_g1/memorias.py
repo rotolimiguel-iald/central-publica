@@ -171,8 +171,19 @@ def site_verificado(ctx):
         # AO LADO (26/11/2026, achado do crítico da verificação independente): o corte no primeiro «:» perdia o nome da subida e a hora do leitor; era:
         #     return "SITE no ar: SUBIDA VERIFICADA (%s); leitor de IA R1 passa (%s)." % (a.detalhe.split(":")[0], b.detalhe.split(":")[0])
         ms, ml = re.search(r"(\d{8}_\d{6})", a.detalhe), re.search(r"(leitor_ia_\S+?\.md) \(([^)]*)\)", b.detalhe)
-        return "SITE no ar: SUBIDA VERIFICADA (%s); leitor de IA R1 passa (%s)." % (
-            ("subida %s" % ms.group(1)) if ms else a.detalhe[:80], ("%s, %s" % (ml.group(1), ml.group(2))) if ml else b.detalhe[:80])
+        # AO LADO (14/12/2026, achado da revisão independente da custódia v417): a ressalva dos arquivos não reenviados acompanha a frase
+        ressalva = ""
+        if ms:
+            from .site import RE_NAO_REENVIADOS
+            try:
+                mnr = RE_NAO_REENVIADOS.search(util.ler_texto(ctx.c.BANC / "subidas" / ms.group(1) / "RELATORIO.md", "replace"))
+            except (OSError, FalhaLeitura):
+                mnr = None
+            if mnr:
+                ressalva = (" Ressalva: %s arquivo(s) não foram reenviados nem relidos por HTTP nessa subida (o HEAD respondeu 200 com o tamanho local, o GET "
+                            "caiu por transporte, e os bytes do docroot são iguais aos locais)." % mnr.group(1))
+        return "SITE no ar: SUBIDA VERIFICADA (%s); leitor de IA R1 passa (%s).%s" % (
+            ("subida %s" % ms.group(1)) if ms else a.detalhe[:80], ("%s, %s" % (ml.group(1), ml.group(2))) if ml else b.detalhe[:80], ressalva)
     return "SITE: não verificado nesta rodada (%s; %s)." % (a.detalhe[:60], b.detalhe[:60])
 
 
@@ -207,7 +218,7 @@ def estado_central(ctx):
         d = textos._data_da_ordem(o)
         data_ordem = (" de %s/2026" % d) if d else ""
     hh = datetime.fromtimestamp(ctx.handoff.caminho.stat().st_mtime).strftime("%H:%M")
-    mods = ", ".join("`%s`" % x for x in Fa["kernel"]["modulos_novos"]) or "nenhum"
+    mods = textos.lista_de_modulos(Fa["kernel"]["modulos_novos"], fmt="`%s`", base=False) or "nenhum"   # 14/12/2026: era ", ".join("`%s`" % x for x in …) (o teto; terceiros à parte)
     mapa = fv["mapa"]
     seg = []
     seg.append("Custódia %s (sessão %s da Central, pela %s do operador%s — «%s»; handoff `Nós\\HANDOFF_%s_CUSTODIA.md`, aparecido às %s; as três marcas conferidas)."
@@ -678,7 +689,7 @@ def _ap_t1(ctx):
     fv = fatos_verificados(ctx)
     rec = [{"id": "f1_espelho_%s_publicado" % v, "kind": "fact", "statute": "REAL",
             "text": "Espelho the_boundary: commit %s = origin/main; um.py %s %s (%s; kernel %d/%d no trio); módulos novos %s; fontes pinadas %d de %d; recibos_bancada_%s; diferencas_%s." % (
-                fv["esp"], v, Fa["pin16"], Fa["escada"]["texto"], Fa["kernel"]["formais"], Fa["kernel"]["declaracoes"], ", ".join(Fa["kernel"]["modulos_novos"]) or "nenhum",
+                fv["esp"], v, Fa["pin16"], Fa["escada"]["texto"], Fa["kernel"]["formais"], Fa["kernel"]["declaracoes"], textos.lista_de_modulos(Fa["kernel"]["modulos_novos"], base=False) or "nenhum",   # 14/12/2026: o teto; terceiros à parte
                 fv["mapa"]["n_publicadas"], fv["mapa"]["n_fontes"], v, v),
             # AO LADO (26/11/2026, crítico, item (c)): o relatório do espelho é de antes dos commits que o fato atesta; vão junto as mensagens dos commits
             "sources": _art(*([c.BANC / "revisoes" / ("custodia_%s_espelho.json" % v), c.TB / "ESTADO_ATUAL.md"]
