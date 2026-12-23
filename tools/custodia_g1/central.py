@@ -31,6 +31,19 @@ FORA_RE = re.compile(r"^(dry_|imp_|sim_|base_|superado_|scratch$|kernel$|kb_stub
 EXCL_RAIZ = re.compile(r"^(CUSTODY_MANIFEST\.json|FATOS_CUSTODIA\.json|SEMANTICA_CUSTODIA(\.rev\d+)?\.json|NOTA_DE_CUSTODIA\.md|HANDOFF_v\d+_CUSTODIA\.md|HANDOFF_CUSTODIA_CONJUNTA.*|rodada_v\d+_stdout.*\.txt)$")   # 03/11/2026 (c1, v406, lição 43): a REVISÃO da semântica (SEMANTICA_CUSTODIA.rev<n>.json, ESPEC §4.3) mora no cofre e não existe no Nós; sem esta exclusão, a custódia SEGUINTE a tomaria como artefato fixo do cofre base e pararia em «falta no Nós»
 LIM = 5 * 1024 * 1024
 LISTA_NEGRA = re.compile(r"\.bak_|\.tmp|/work/|^work/|EPCT/|\.env$|auth\.json|stack_v7|psion_state|terceiros|iald_privado|andamentos/|frontend/", re.I)
+# AO LADO (17/12/2026, claude-site-custodia, com a palavra do operador por bytes: OPERADOR_17dez_sim_as_regras_das_ferramentas_..._verbatim.txt,
+# sha16 0cbb9b9f3588132d; e OPERADOR_17dez_nao_ha_proibicao_de_publicar_arquivos_de_terceiros_publicos_..._verbatim.txt, sha16 378379fd62632fc2):
+# arquivo público de terceiros, citado, não é proibido. O termo `terceiros` pegou a PORTA pública da pasta `LEITURA/teoremas/terceiros` do
+# the_boundary (os teoremas da biblioteca citada), copiada no instantâneo do ramo do autor que a cadeia de selo guarda no cofre. Exceção
+# estreita: só o termo `terceiros`, só no cofre, só sob `/LEITURA/teoremas/terceiros/`; os outros termos seguem valendo nesses caminhos.
+LISTA_NEGRA_SEM_TERCEIROS = re.compile(r"\.bak_|\.tmp|/work/|^work/|EPCT/|\.env$|auth\.json|stack_v7|psion_state|iald_privado|andamentos/|frontend/", re.I)
+TERCEIROS_PUBLICOS_NO_COFRE = re.compile(r"^vault/originals_copy/um_unificado_v\d+/cadeia_de_selo_v\d+/.*/LEITURA/teoremas/terceiros/[^/]+$")
+
+
+def _na_lista_negra(x):
+    if TERCEIROS_PUBLICOS_NO_COFRE.match(x):
+        return bool(LISTA_NEGRA_SEM_TERCEIROS.search(x))
+    return bool(LISTA_NEGRA.search(x))
 TRIO = set(nos.TRIO)
 
 
@@ -1133,7 +1146,7 @@ def commitar_so_a_lista(cen, ps, msg_arquivo, pasta_tmp):
     todos = util.git(cen, "diff", "--cached", "--name-only").splitlines()
     no_escopo = [x for x in todos if _no_escopo(x, ps)]
     alheios = [x for x in todos if not _no_escopo(x, ps)]
-    ruins = [x for x in no_escopo if LISTA_NEGRA.search(x)]
+    ruins = [x for x in no_escopo if _na_lista_negra(x)]   # AO LADO 17/12/2026 (v418): ver TERCEIROS_PUBLICOS_NO_COFRE
     if ruins:
         raise Parar("arquivo da lista negra no escopo do commit da Central", ruins[:8])
     if not no_escopo:

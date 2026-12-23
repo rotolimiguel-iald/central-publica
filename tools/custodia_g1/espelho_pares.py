@@ -304,6 +304,29 @@ def _fontes_pinadas(ctx, P):
                 P.avisos.append("sem par de fontes (os registros da versão têm fontes e verbatins vazios): %s" % ", ".join(_vazios))
                 faltam = [k for k in faltam if k not in _vazios]
     if faltam:
+        # AO LADO (17/12/2026, claude-site-custodia, em nome próprio; a v418): a mesma razão da nota de 19/11, por sufixo. Versão
+        # K >= 418 cujos registros `_vK` com veredito têm TODOS `verbatim` vazio não tem `_VK_VERBATINS2` a exigir: o dicionário
+        # mapearia nada (o um.py da v418 traz `_V418_FONTES` e não traz `_V418_VERBATINS2`). `_VK_FONTES` segue exigido como antes.
+        # Fica dito em P.avisos. Backup .bak_<data>_v418_verbatins2.
+        try:
+            _core418 = (util.ler_json(c.NOS / "um_absoluto.json").get("core") or {})
+        except Exception:  # noqa: BLE001
+            _core418 = None
+        if _core418 is not None:
+            _sem_fala = []
+            for k in faltam:
+                if not k.endswith("_VERBATINS2"):
+                    continue
+                K = k[len("_V"):].split("_")[0]
+                if not K.isdigit() or int(K) < 418:
+                    continue
+                regs = [x for x in _core418 if x.endswith("_v" + K) and isinstance(_core418.get(x), dict) and "verdict" in _core418[x]]
+                if regs and all(not (_core418[x].get("verbatim") or {}) for x in regs):
+                    _sem_fala.append(k)
+            if _sem_fala:
+                P.avisos.append("sem dicionário de falas (os registros da versão têm verbatins vazios; as fontes seguem exigidas): %s" % ", ".join(_sem_fala))
+                faltam = [k for k in faltam if k not in _sem_fala]
+    if faltam:
         P.faltas.append("dicionários do um.py ausentes ou não literais (a ESPEC exige o par para todo K de 392 a N): %s" % ", ".join(faltam))
     ls = _git_ls(c)
     idx = {}

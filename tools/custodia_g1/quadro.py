@@ -223,6 +223,18 @@ def _ap_c19(ctx):
 
 
 # =================================================================== C20 — as pernas que o selo já puxa (só conferir)
+_VEREDITO_DE_APLICACAO = re.compile(r"REPINADA_B\d+(__CANDIDATA_TARDIA_V\d+)?(__SALTO_v\d{3,4}_v\d{3,4})?__APLICADA__SERVICO_DEVE_SER_REINICIADO_COM_RECIBO", re.ASCII)
+
+
+def _veredito_de_aplicacao(veredito):
+    """[14/12/2026, claude-site-custodia; sugestão do Codex da Interface no canal da Bancada, work\\bancada_custodia_14dez\\001_CODEX.md, e a
+    revisão independente] True só para a família EXATA de vereditos de aplicação que o emissor escreve (sincronizar_bancada.py):
+    REPINADA_B<n>[__CANDIDATA_TARDIA_V<nnn>][__SALTO_<de>_<ate>]__APLICADA__SERVICO_DEVE_SER_REINICIADO_COM_RECIBO. Antes o teste era por pedaço
+    de texto ("APLICADA" in veredito), que casaria também com NAO_APLICADA. Os 20 recibos de produção em disco (v392 a v415) são desta família;
+    se o emissor mudar a gramática, esta leitura recusa (visível) e tem de ser revista junto."""
+    return isinstance(veredito, str) and bool(_VEREDITO_DE_APLICACAO.fullmatch(veredito))
+
+
 def _pernas_do_selo(ctx):
     c, v = ctx.c, ctx.versao
     out = {}
@@ -240,10 +252,12 @@ def _pernas_do_selo(ctx):
             out["Bancada Um (recibo de sincronização)"] = (False, "ausente")
     else:
         d = util.ler_json(rec[-1])
-        prod = d.get("producao") is True and d.get("sandbox") is False and d.get("modo") == "aplicar" and "APLICADA" in str(d.get("veredito")) and d.get("versao_alvo") == v
+        if not isinstance(d, dict):       # recibo que não é objeto JSON: não é recibo de produção (antes, AttributeError)
+            d = {}
+        prod = d.get("producao") is True and d.get("sandbox") is False and d.get("modo") == "aplicar" and _veredito_de_aplicacao(d.get("veredito")) and d.get("versao_alvo") == v
         out["Bancada Um (recibo de sincronização)"] = (prod, "%s%s" % (os.path.basename(rec[-1]), "" if prod else
-                                                                      " — NÃO é recibo de produção aplicado (producao=%s sandbox=%s modo=%s versao_alvo=%s)" % (
-                                                                          d.get("producao"), d.get("sandbox"), d.get("modo"), d.get("versao_alvo"))))
+                                                                      " — NÃO é recibo de produção aplicado (producao=%s sandbox=%s modo=%s versao_alvo=%s veredito=%s)" % (
+                                                                          d.get("producao"), d.get("sandbox"), d.get("modo"), d.get("versao_alvo"), re.sub(r"[^\x20-\x7e]", "?", str(d.get("veredito")))[:120])))
     act = c.CEN / "Chatgpt" / "IALD_ORQUESTRACAO_20260923" / "state" / "canonical_memory" / "ACTIVE.json"
     if not act.is_file():
         out["memória canônica da fila/app (ACTIVE.json)"] = (False, "ACTIVE.json ausente")
@@ -475,18 +489,93 @@ def _procurar_chave(d, chave, prof=0):
     return None
 
 
-def bancada_ao_vivo(timeout=8):
-    """(versao, deployment_id, detalhe) servidos em GET /api/contratos — só leitura, nunca POST, nunca /api/estado."""
+def bancada_ao_vivo_lida(timeout=8):
+    """[14/12/2026, claude-site-custodia; sugestão do Codex da Interface no canal da Bancada, 001_CODEX.md, e a revisão independente] A leitura
+    inteira de GET /api/contratos — só leitura, nunca POST, nunca /api/estado. Separa o que o detalhe antigo juntava em "HTTP 200": o HTTP, a
+    PRONTIDÃO (ok e science_ready, quando a resposta os traz) e a VERSÃO servida. Quando a Bancada recusa, o código da recusa vai para o
+    detalhe; o campo de erro NÃO vai (traz caminho da casa). O formato de /api/contratos segue não sendo contrato desta custódia: chave
+    ausente não reprova; chave presente só conta como pronta com o True exato ("false", 0 e null reprovam). Versão e deployment só saem no
+    formato esperado; fora dele ficam None e o detalhe diz."""
+    out = {"http": None, "ok": None, "science_ready": None, "codigo": None, "versao": None, "deployment_id": None, "detalhe": ""}
     try:
         with urllib.request.urlopen(URL_CONTRATOS, timeout=timeout) as r:
             raw = r.read(2_000_001)
-            st = r.status
+            out["http"] = r.status
         if len(raw) > 2_000_000:
-            return None, None, "resposta grande demais"
+            out["detalhe"] = "resposta grande demais"
+            return out
         d = json.loads(raw)
     except (urllib.error.URLError, OSError, ValueError) as e:
-        return None, None, "fora do ar ou ilegível (%s)" % e.__class__.__name__
-    return _procurar_chave(d, "canonical_version"), _procurar_chave(d, "deployment_id"), "HTTP %s" % st
+        out["detalhe"] = "fora do ar ou ilegível (%s)" % e.__class__.__name__
+        return out
+    topo = d if isinstance(d, dict) else {}
+    for k in ("ok", "science_ready"):
+        if k in topo:
+            out[k] = topo[k] is True
+    cod = topo.get("code")
+    if isinstance(cod, str) and cod:
+        out["codigo"] = cod if re.fullmatch(r"[A-Za-z0-9_.:-]{1,80}", cod) else "código fora do formato"
+    cv, dep = _procurar_chave(d, "canonical_version"), _procurar_chave(d, "deployment_id")
+    out["versao"] = cv if isinstance(cv, str) and re.fullmatch(r"v\d{3,4}", cv, re.ASCII) else None
+    out["deployment_id"] = dep if isinstance(dep, str) and re.fullmatch(r"[A-Za-z0-9_.:-]{1,80}", dep) else None
+    det = "HTTP %s" % out["http"]
+    if (cv is not None and out["versao"] is None) or (dep is not None and out["deployment_id"] is None):
+        det += ", versão ou deployment fora do formato"
+    if out["ok"] is False or out["science_ready"] is False:
+        det += ", a Bancada RECUSA (código %s; ok=%s, science_ready=%s)" % (out["codigo"] or "não informado", out["ok"], out["science_ready"])
+    out["detalhe"] = det
+    return out
+
+
+def bancada_ao_vivo(timeout=8):
+    """(versao, deployment_id, detalhe) servidos em GET /api/contratos — só leitura, nunca POST, nunca /api/estado."""
+    lida = bancada_ao_vivo_lida(timeout)
+    return lida["versao"], lida["deployment_id"], lida["detalhe"]
+
+
+_IDENTIDADE_DA_APLICACAO = ("stamp", "script_sha256", "versao_alvo", "veredito", "modo", "producao", "sandbox", "manifesto_novo")
+_VARIAM_ENTRE_AS_COPIAS = ("aplicacao", "fim_utc", "recusa")
+
+
+def _aplicacao_do_ciclo_e_a_de_producao(c, v, res):
+    """[14/12/2026, claude-site-custodia; sugestão do Codex da Interface (001 e 002_CODEX.md) e a revisão independente] (problemas, notas) sobre
+    o recibo de APLICAÇÃO guardado no ciclo contra o recibo de produção mais novo da versão. As duas cópias não são iguais byte a byte: nos 20
+    pares em disco (v392 a v415) variam a lista aplicacao.conferencia_pos_troca, o fim_utc e a chave recusa (nula, só no ciclo). A identidade
+    que tem de ser a mesma, e estar presente nas duas, é o carimbo, o script, o alvo, o veredito, o modo, producao, sandbox e o manifesto novo.
+    Recibo no ciclo sem o original de produção é problema. O que diferir fora desse esquema é NOTA (dita no detalhe, não reprova): outra chave
+    do topo, outra chave dentro de aplicacao, ou a lista de conferências da produção não ser o começo da do ciclo. Sem recibo de aplicação
+    resolvido no ciclo, nada a comparar (a falta dele já é dita na parte dos três recibos). Falha de leitura sobe (visível)."""
+    ap = (res or {}).get("aplicacao")
+    if not ap:
+        return [], []
+    rec = sorted(glob.glob(str(c.BU / "estado" / "sincronizacao" / ("RECIBO_SINCRONIZACAO_%s_*.json" % v))))
+    if not rec:
+        return ["há recibo de aplicação no ciclo (%s), mas falta o original de produção em estado\\sincronizacao" % ap.get("rel")], []
+    a, b = util.ler_json(ap["caminho"]), util.ler_json(rec[-1])
+    if not isinstance(a, dict) or not isinstance(b, dict):
+        return ["o recibo de aplicação do ciclo ou o de produção não é um objeto JSON"], []
+    nomes = "do ciclo (%s) e o de produção (%s)" % (ap.get("rel"), os.path.basename(rec[-1]))
+    sem = [k for k in _IDENTIDADE_DA_APLICACAO if a.get(k) is None or b.get(k) is None]
+    dif = [k for k in _IDENTIDADE_DA_APLICACAO if k not in sem and a.get(k) != b.get(k)]
+    prob = []
+    if sem:
+        prob.append("no recibo de aplicação %s falta %s" % (nomes, ", ".join(sem)))
+    if dif:
+        prob.append("o recibo de aplicação %s NÃO são da mesma aplicação: diferem em %s" % (nomes, ", ".join(dif)))
+    def limpo(k):
+        return re.sub(r"[^\x20-\x7e]", "?", str(k))[:40]
+
+    outros = sorted(limpo(k) for k in set(a) | set(b) if k not in _IDENTIDADE_DA_APLICACAO and k not in _VARIAM_ENTRE_AS_COPIAS and a.get(k) != b.get(k))
+    aa, ab = a.get("aplicacao"), b.get("aplicacao")
+    if isinstance(aa, dict) and isinstance(ab, dict):
+        outros += sorted("aplicacao." + limpo(k) for k in set(aa) | set(ab) if k != "conferencia_pos_troca" and aa.get(k) != ab.get(k))
+        la, lb = aa.get("conferencia_pos_troca"), ab.get("conferencia_pos_troca")
+        if (la is not None or lb is not None) and not (isinstance(la, list) and isinstance(lb, list) and la[:len(lb)] == lb):
+            outros.append("aplicacao.conferencia_pos_troca (a da produção não é o começo da do ciclo)")
+    elif aa != ab:
+        outros.append("aplicacao")
+    notas = ["fora do esquema conhecido, as duas cópias do recibo de aplicação diferem em %s" % ", ".join(outros[:12])] if outros else []
+    return prob, notas
 
 
 def _ja_b1(ctx):
@@ -502,12 +591,21 @@ def _ja_b1(ctx):
             return superado_rel("o B(n) de %s foi dispensado pelo operador (decisoes\\BN_DISPENSADO_%s.json): não há Bancada da versão a conferir" % (v, v))
     rec_ok, rec_det = _pernas_do_selo(ctx)["Bancada Um (recibo de sincronização)"]
     res, prob = F.recibos_bn_resolvidos(ctx.c, v, None)
-    cv, dep, det = bancada_ao_vivo()
-    ao_vivo = (cv == v)
-    if not ctx.corrente and cv and util.versao_num(str(cv)) > ctx.n:
+    # AO LADO (14/12/2026, claude-site-custodia; sugestões do Codex da Interface no canal da Bancada, 001 e 002_CODEX.md, e a revisão
+    # independente): (1) a leitura ao vivo separa o HTTP, a prontidão e a versão: resposta com ok ou science_ready que não seja True não é
+    # Bancada servindo, mesmo que traga a versão, e o código da recusa aparece no detalhe; (2) o «já serve versão posterior» só vale com a
+    # Bancada pronta; (3) o recibo de aplicação do ciclo tem de ser o da MESMA aplicação que o recibo de produção, e só é lido depois do
+    # teste da versão posterior (um recibo ilegível não para a leitura de versão histórica já superada).
+    viva = bancada_ao_vivo_lida()
+    cv, dep, det = viva["versao"], viva["deployment_id"], viva["detalhe"]
+    pronta = viva["ok"] is not False and viva["science_ready"] is not False
+    ao_vivo = (cv == v) and pronta
+    if not ctx.corrente and cv and pronta and util.versao_num(str(cv)) > ctx.n:
         return superado("a Bancada já serve a %s (posterior a %s)" % (cv, v))
+    prob_ap, notas_ap = _aplicacao_do_ciclo_e_a_de_producao(ctx.c, v, res)
+    prob = list(prob) + prob_ap
     partes = ["recibo de produção: %s" % rec_det, "três recibos do B(n): %s" % ("ok" if not prob else "; ".join(prob)),
-              "ao vivo: %s, versão %s, deployment %s" % (det, cv, dep)]
+              "ao vivo: %s, versão %s, deployment %s" % (det, cv, dep)] + notas_ap
     if rec_ok and not prob and ao_vivo:
         return aplicado("Bancada na %s — %s" % (v, " | ".join(partes)))
     return operador("a Bancada não está inteira na %s — %s. O B(n) é da gerência, na cadeia (ordem do operador de 20/11: «a gerência já estava "

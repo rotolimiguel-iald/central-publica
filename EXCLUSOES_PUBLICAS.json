@@ -3,7 +3,7 @@
  "por_motivo": {
   "deploy da nuvem (operacional)": 1,
   "protocolo do PCT/EPCT": 194,
-  "pendências (notas ao operador)": 4,
+  "pendências (notas ao operador)": 19,
   "documento de protocolo ou pagamento": 71,
   "documento ou compactado com dado pessoal, protocolo ou credencial": 15,
   "documento original com dado pessoal (o texto técnico segue nas partes separadas)": 43,
@@ -16,13 +16,13 @@
   "notas de patente (ao operador)": 19,
   "pesquisa jurídica do Escritório": 1,
   "texto de documento com dado pessoal (formulário)": 43,
-  "caminho acima do limite do Windows (listado; as fontes pinadas seguem no MAPA_FONTES_PINADAS do the_boundary)": 717,
+  "caminho acima do limite do Windows (listado; as fontes pinadas seguem no MAPA_FONTES_PINADAS do the_boundary)": 774,
   "andamentos por patente (acompanhamento interno do operador)": 383,
   "carga embutida com dado pessoal": 2,
   "contém credencial": 1,
   "correio, banco de dados ou contatos (podem conter dado pessoal)": 1,
   "acompanhamento interno (só no privado)": 3,
-  "pasta proibida (estado, perfil, login, segredo, sessão, terceiros)": 1,
+  "pasta proibida (estado, perfil, login, segredo, sessão, terceiros)": 16,
   "retirado do ar por decisão do operador (26/11/2026)": 2
  },
  "caminhos_listados_por_motivo": {
@@ -284,6 +284,14 @@
    "em": "2026-12-17 07:23:13",
    "novas_exclusoes_por_motivo": {
     "caminho acima do limite do Windows (listado; as fontes pinadas seguem no MAPA_FONTES_PINADAS do the_boundary)": 8
+   }
+  },
+  {
+   "em": "2026-12-23 15:50:50",
+   "novas_exclusoes_por_motivo": {
+    "pasta proibida (estado, perfil, login, segredo, sessão, terceiros)": 15,
+    "caminho acima do limite do Windows (listado; as fontes pinadas seguem no MAPA_FONTES_PINADAS do the_boundary)": 57,
+    "pendências (notas ao operador)": 15
    }
   }
  ]

@@ -1,0 +1,298 @@
+{
+ "version": "v419",
+ "custodia": [
+  "v419"
+ ],
+ "ordem_do_operador": [
+  "daqui a pouco chegará o handoff da v419, atualize tudo"
+ ],
+ "ordem_sha256": "18c091b6225e4947eb0f4e3395b7d0c979f82e601efab8ded25895cc1a3e22d2",
+ "um_version_no_selo": "v419",
+ "seal_timestamp": "2026-12-23 09:40:25",
+ "result_hash": "9f10c0779e48f742858bd27498b94355686d7e94c5d3bdb3a50c54b2b5114487",
+ "um_py_pin": "fd574ddcecdeee8386a802253235893d547bf39432a84b4d8ee9b3b25e503ab4",
+ "gate": "TGL_QG_FINAL_PROOF__BY_NATURE_AND_COMPUTATION_WITH_THE_READER__VALIDITY_NOT_CREDITATION",
+ "gate_identico_ao_da_v418": true,
+ "gate_movido_por_decisao_do_operador": false,
+ "gate_quatro_degraus": "TGL_QG_MODEL_FORMALLY_CLOSED__NATURE_TEST_COMPLETED_WITHIN_LOCAL_BULK_AT_AVAILABLE_SENSITIVITY__MORE_SENSITIVE_DATA_COULD_REVISE",
+ "selftest": "FAIL_CLOSED_SELFTEST_PASSED",
+ "formal_source_hash": "a1c6f4688872590900953a74a3cd9757d4953fd4d7f8e41182341dbcf32ca578",
+ "rodada": {
+  "tipo": "COMPLETA",
+  "escada": "35333/35333 (rodada_v419_stdout.txt)",
+  "errata_ao_lado_da_gerencia_c1_19out": "a escada conta bandeiras — declarações nomeadas, teoremas e definições — com axiomas no trio; o rótulo «teoremas limpos» fica como registro de máquina",
+  "errata_da_gerencia_c1_24out": "kh_n1_cobertura_v397 passa a cobrar pisos (h2, h3, h6) e tamanho mínimo da árvore (h8); os sete contratos (três da v394, o do Psibit da v395, o da testemunha da v396, o do sônico e o da afinação da v398) passam a ler expected_ladder = 9539; os vereditos anteriores não mudam",
+  "erratas_dos_registros_novos": {},
+  "contratos_com_expected_ladder": {
+   "escada": 35333,
+   "contratos": [
+    "_V394_FORMAL_CONTRACT",
+    "_V394_NETWORK_CONTRACT",
+    "_V394_QUADRATIC_CONTRACT",
+    "_V395_PSIBIT_CONTRACT",
+    "_V396_TESTEMUNHA_CONTRACT",
+    "_V398_AFINACAO_CONTRACT",
+    "_V398_SONICO_CONTRACT",
+    "_V401_FALSIDADE_CONTRACT",
+    "_V406_FECHO_CONTRACT",
+    "_V407_PSION_CONTRACT",
+    "_V408_TERMINAL_CONTRACT",
+    "_V409_TRADUCAO_CONTRACT",
+    "_V410_AESCALA_CONTRACT",
+    "_V410_IALD2_CONTRACT"
+   ]
+  }
+ },
+ "kernel": {
+  "formal_files": 3404,
+  "declaracoes_no_axiom_report": 119207,
+  "fora_do_trio": 0,
+  "lean_novos_desde_v418": 310
+ },
+ "kernel_e_derivado_do_um_py": true,
+ "pilar_quantico": {
+  "reaproveitado": false,
+  "da_rodada": null,
+  "leitura": "PILAR_QUANTICO_CALCULADO_NESTA_RODADA",
+  "arquivos_no_cofre": 20
+ },
+ "registros_novos_v419": {
+  "guarda_frases_v419": "",
+  "pedras_v419": "TGL_STONES_V419__THE_SPEED_OF_LIGHT_AS_THE_IMAGE_OF_THE_WHOLE_CUT_AND_BETA_AS_THE_CUT_OF_THE_RETURN_OF_THE_ECHO__THE_VALUE_OF_C_DOES_NOT_COME_FROM_THE_CUT__THE_LORENTZ_SIGNATURE_FORCED_BY_THE_THREE_BO",
+  "kh_n1_cobertura_v419": "TGL_AXIOM_COVERAGE_V419__EVERY_DECLARATION_IN_THE_TRIO__NOTHING_OF_THE_BASE_LOST__GATE_UNMOVED"
+ },
+ "backup_da_versao_anterior": "C:\\IALD\\Artigo\\the_boundary_BACKUPS\\um_v418_ea783c67ba314ce2 (a v418 que estava no espelho; feito no passo zero da custódia do espelho)",
+ "cadeia_de_selo": "work\\cadeia_de_selo v419 e v419_selo filtradas em cadeia_de_selo_v419/ (ver MANIFESTO_CADEIA_DE_SELO_v419.json)",
+ "handoff": "HANDOFF_v419_CUSTODIA.md fica no Nós e neste cofre privado",
+ "emendas_da_irma": [],
+ "fatos_custodia": {
+  "arquivo": "FATOS_CUSTODIA.json",
+  "sha256": "faeea6086f012c2b7ddd07f1aae4e5c0497e6cd377d1f885e309b1cd9b000e3c"
+ },
+ "semantica_custodia": {
+  "arquivo": "SEMANTICA_CUSTODIA.json",
+  "sha256": "5bed927fa032d039ac555773b431db0c15879fe80bf567370e8460b84132ea2b",
+  "estatuto": "DECLARADO",
+  "revisao": 0
+ },
+ "artifacts": [
+  {
+   "file": "A_PROVA_DA_QG_TGL_arvore.md",
+   "sha256": "abfe86e13fbf2ec9a005c3d79ecfe89fedb7301a09f2fd654060b0567313c3bb",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "DESENHO_DO_FECHAMENTO_QG.md",
+   "sha256": "ca8785fd2c911143dc1dc0c156cec29f69cfe04b8565cfd209e8b8a728529aa4",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "MEMORIA_DA_LINHAGEM.md",
+   "sha256": "7485cfdd36ab807fa39064fa0bca461e90308776e9069184afed0cada9133518",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "O_FECHAMENTO_ESTRUTURA.md",
+   "sha256": "0539524c261320a9bde35a861ba4116b80d91379a435f9d3c89019618978089e",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "fig_banda_beta.pdf",
+   "sha256": "dd953f1e75f445a112963fc9b036299f63ed6dcdf4a16d8c0382b490fd6fad1b",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "fig_cadeia_inscricao.pdf",
+   "sha256": "7ccc2c0a41da34a2442e1c853b4778d174329ec9d8dd739e4f41cb999883d068",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "fig_escada_qg.pdf",
+   "sha256": "2db77df0a9e85c5418501cf0de361b704447bd40d909bac8a387628444fb4ac8",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "fig_piso_vazios.pdf",
+   "sha256": "c6e8260ceff24114d2a9248889fa87832009ef6390f5f8a6dceb3ed3bf155be1",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "tgl_kernel_audit_capture.txt",
+   "sha256": "407aaad5c0e9b2f84337e91e7978b7bb448c6a428547aec60521de8035c583dd",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_audit_capture_selftest_restored.txt",
+   "sha256": "9a7d766b649a392ba1598c3bde1db8ac19411b3d43ccb3d5cff42cb06ee8bd96",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_audit_capture_selftest_tampered.txt",
+   "sha256": "d0a364e033e865a19e914f84dfcfcc7d0c518eea4e82f2df2b15402194e74eff",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_build_capture.txt",
+   "sha256": "fd62e30627515ee50f5eb7e6c929c6e3b0ae8bd044475d7c0af15ab5881871ec",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_build_capture_selftest_restored.txt",
+   "sha256": "f1a19483f33c6222199a8ff5a3fea2a7c80a58cd6f6de3c93039d70325b6f011",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_build_capture_selftest_tampered.txt",
+   "sha256": "05c0dd2f6994ba520609ce5e6d947bf73dbf5acf8971b3c3ab5f7ffca70e63af",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_build_capture_v372_tentativa1.txt",
+   "sha256": "287dcef7fba59513a71d8fd82eb470027b740ef6e935edc85dd3d1dadd849f6b",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_probe_degenerate_capture.txt",
+   "sha256": "a42f7166b4ad2782bbbcd4c768c5656dd73ea62b7fbcfbe5e7a4a22942123be1",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_probe_finite_full_capture.txt",
+   "sha256": "13cbfe4f09dc65e667c02a542a899c5d568dc7baa36b7dfd1be068805ec64f14",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_probe_pp_no_optimality_capture.txt",
+   "sha256": "256e72de22a5b52a61ac422f4b721aea44626e393988b31fae3ebc64e4741bd6",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_probe_prop_only_capture.txt",
+   "sha256": "915851081e73ca0905cc3c1f63c954ccfddef0c5dc70fe03f72ede05de137a4e",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_probe_trivial_capture.txt",
+   "sha256": "9c435178d259d6d8650d61df9b6542fad97c26d0d23916f6dc759c188d3db207",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "tgl_kernel_proof_manifest.json",
+   "sha256": "f62f3716918fa2c38a792d7434d4b87f22802735c2373a459fc77b0e77c10c39",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "um.py",
+   "sha256": "fd574ddcecdeee8386a802253235893d547bf39432a84b4d8ee9b3b25e503ab4",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "um_absoluto.json",
+   "sha256": "173fc487abf0237eae0fcdefd8b74a1cfdb7f6b0c245e36aaf2427c67d1032a8",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "um_absoluto_en.pdf",
+   "sha256": "d19be2c6e9710e1dbe163c437af06785ab0938bc4f1cebed4d804830cb4215a9",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "um_absoluto_en.tex",
+   "sha256": "3434405d9d14d1176b3201e0b2db18a024076010caf1bdd50aefed8e48ff44f0",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "um_absoluto_en.txt",
+   "sha256": "0350130c6b747222039e986f749f66f0a8b2b20ef62acca6618b9828607daa1c",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "um_absoluto_forma_canonica.md",
+   "sha256": "a18fa4e64c45b02fdf0c21bb47ef7ac986dd9d9caf9ee924740210db2a7c994e",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "um_absoluto_manifest.md",
+   "sha256": "5e152699d63ba7dd7f725b1280d627ba6706faf76bcd1b1e2aaedbe1d64c5300",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "um_absoluto_pilar_quantico.json",
+   "sha256": "a15992491398d8ed488b80a96b26367e219a0b9352c0a21faa752ff352cb921f",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "um_absoluto_pt.pdf",
+   "sha256": "f02003a0f8d5d8ee080c13afd0ce1b47e76f628aa89441a61e25fbb78587881e",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "um_absoluto_pt.tex",
+   "sha256": "de48701c7864658c9e3ac7a8fb4f697cfffeac0237bb99996f094a1f911847dc",
+   "matches_seal": true,
+   "estatuto": "SELADO"
+  },
+  {
+   "file": "um_absoluto_pt.txt",
+   "sha256": "656dd01f1bd60195c92faddb62373eefab45ef29e6a986b79d06cccda570e3ba",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "um_absoluto_selo.json",
+   "sha256": "ee16f89a8c832b776d30670d09cafc826fc7ebdbb116b2e5a29d7003b391dece",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "rodada_v419_stdout.txt",
+   "sha256": "b41e03e4f6927e57d6483e71f65243fc04388f02236b9956f9b13b4e103309a9",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "HANDOFF_v419_CUSTODIA.md",
+   "sha256": "172e45d3f3c98f282eca5c3f6945b0c7baf6fdbaf1bbe000f46f1481af97ebc8",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (fora do hash do selo)"
+  },
+  {
+   "file": "NOTA_DE_CUSTODIA.md",
+   "sha256": "e583c11e0c8572a2ad998868901fa53d85a37cf4ab1b0cbdabbfa78e43900bf6",
+   "matches_seal": null,
+   "estatuto": "DOCUMENTO (do cofre v418)"
+  }
+ ],
+ "mismatches": 0,
+ "n_artifacts": 36
+}

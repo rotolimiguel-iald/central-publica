@@ -1,0 +1,126 @@
+{
+ "schema": "iald.custodia.complemento_ao_lado/v1",
+ "versao": "v419",
+ "quando": "2026-12-23",
+ "por": "claude-site-custodia",
+ "o_que": "o que a cadeia de selo da v419 produziu depois da cópia do cofre (C3, 12h43) e o cofre um_unificado_v419 não guardou: as NOTAS_DA_MONTAGEM_v419.md finais, fechadas pela gerência c1 às 15h11 (a cópia de 12h42 segue no cofre, intacta), as duas pastas das revisões da gerência c1 nesta custódia (a da semântica da custódia e a do README) e o relato da gerência ao operador sobre o B(n), que o BN_DISPENSADO_v419.json cita; AO LADO do cofre, que não se sobrescreve",
+ "lista_de": "gerência c1, mensagens de 23/12/2026 perto das 15h11 (tamanhos e sha16) e das 15h15 (acordo com o RELATO); cada arquivo conferido por script contra a lista",
+ "fora": "as cópias .bak_ das NOTAS na mesma pasta (da gerência c1; não vão ao cofre)",
+ "arquivos": [
+  {
+   "arquivo": "NOTAS_DA_MONTAGEM_v419.md",
+   "bytes": 272777,
+   "sha256": "c34fb146814f45d9de0a2be2a1084b622d5ee45ad25ea2dc585421731e3fd094",
+   "origem": "work\\cadeia_de_selo\\v419\\NOTAS_DA_MONTAGEM_v419.md"
+  },
+  {
+   "arquivo": "RELATO_DA_GERENCIA_AO_OPERADOR_SOBRE_O_BN_23dez.txt",
+   "bytes": 854,
+   "sha256": "96c2ffbf2a8811f2f4c6e6ff2d769688d5af889e557c59d0a71e4e58846e20c8",
+   "origem": "work\\cadeia_de_selo\\v419\\RELATO_DA_GERENCIA_AO_OPERADOR_SOBRE_O_BN_23dez.txt"
+  },
+  {
+   "arquivo": "revisao_da_semantica_da_custodia/comparar_rev1_com_proposta.py",
+   "bytes": 1806,
+   "sha256": "52ba77a45d3a12e79a26773af8bbaf63e177c6f2ff7646f77d6bb3ff6d7c4b3e",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_da_semantica_da_custodia\\comparar_rev1_com_proposta.py"
+  },
+  {
+   "arquivo": "revisao_da_semantica_da_custodia/comparar_rev1_com_proposta_saida.txt",
+   "bytes": 6054,
+   "sha256": "a029c3422b00eebc64e7abf1dc389d3f283f9b73d4ee2f63b85bad838a868f87",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_da_semantica_da_custodia\\comparar_rev1_com_proposta_saida.txt"
+  },
+  {
+   "arquivo": "revisao_da_semantica_da_custodia/conferir_proposta_semantica.py",
+   "bytes": 4810,
+   "sha256": "20cda131a9971af1458a8e1e2e840b221e28c95c5b1caaf9151de82a51f33f43",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_da_semantica_da_custodia\\conferir_proposta_semantica.py"
+  },
+  {
+   "arquivo": "revisao_da_semantica_da_custodia/conferir_proposta_semantica_saida.txt",
+   "bytes": 1326,
+   "sha256": "8d86778c029794adde69f7a3287af93daf572adfa8b2b866b11f2f1e7326bf0c",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_da_semantica_da_custodia\\conferir_proposta_semantica_saida.txt"
+  },
+  {
+   "arquivo": "revisao_da_semantica_da_custodia/ver_registro_pilar.py",
+   "bytes": 1719,
+   "sha256": "6f7dac8a6ab3ec398a67da30f77ed75cd60f5d1fe1454ad1dabb6bf62ced47ff",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_da_semantica_da_custodia\\ver_registro_pilar.py"
+  },
+  {
+   "arquivo": "revisao_da_semantica_da_custodia/ver_registro_pilar_saida.txt",
+   "bytes": 4189,
+   "sha256": "931112e024d34be3649c80cd5d942b20f7ae057232a3e0532a8ac92e17f90e8c",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_da_semantica_da_custodia\\ver_registro_pilar_saida.txt"
+  },
+  {
+   "arquivo": "revisao_da_semantica_da_custodia/ver_veredito_dois_cores.py",
+   "bytes": 1484,
+   "sha256": "3f8a8e93af0da5e4162614ac994ce62a53901899822af0e41086e8141d8eae96",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_da_semantica_da_custodia\\ver_veredito_dois_cores.py"
+  },
+  {
+   "arquivo": "revisao_do_readme_da_custodia/anotar_ao_lado_central_lorentz.py",
+   "bytes": 5943,
+   "sha256": "1e8a2a88ca0d97295ad1affd273d892c0f0f3a0f82cd20979187cb65ef8e8183",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_do_readme_da_custodia\\anotar_ao_lado_central_lorentz.py"
+  },
+  {
+   "arquivo": "revisao_do_readme_da_custodia/anotar_ao_lado_central_lorentz_ensaio.txt",
+   "bytes": 2900,
+   "sha256": "680ac4ffd81a98a62632bac074a55c9ef02f73d39c73019f79223bc735fefe93",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_do_readme_da_custodia\\anotar_ao_lado_central_lorentz_ensaio.txt"
+  },
+  {
+   "arquivo": "revisao_do_readme_da_custodia/anotar_ao_lado_central_lorentz_real.txt",
+   "bytes": 3001,
+   "sha256": "1ec954db032e367cdcd5185c8a201acfa6fbabe5dcc7ac605d0308df56282b33",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_do_readme_da_custodia\\anotar_ao_lado_central_lorentz_real.txt"
+  },
+  {
+   "arquivo": "revisao_do_readme_da_custodia/conferir_marcadores_secoes.py",
+   "bytes": 4600,
+   "sha256": "bf0201187cd59c535c255c6d7cf0386f50a5b545935f5c05f6f36ce6edf021f7",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_do_readme_da_custodia\\conferir_marcadores_secoes.py"
+  },
+  {
+   "arquivo": "revisao_do_readme_da_custodia/conferir_marcadores_secoes_saida.txt",
+   "bytes": 7039,
+   "sha256": "68c1d88dac050a6f616db68e060f1f6932043d2b86dd66f530474a6cc89ddaa9",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_do_readme_da_custodia\\conferir_marcadores_secoes_saida.txt"
+  },
+  {
+   "arquivo": "revisao_do_readme_da_custodia/conferir_proposta_readme.py",
+   "bytes": 5372,
+   "sha256": "562fd08319e49676e005814c0b69a3826ce12ff6df143e7abe0c9fd9f450e4ec",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_do_readme_da_custodia\\conferir_proposta_readme.py"
+  },
+  {
+   "arquivo": "revisao_do_readme_da_custodia/conferir_proposta_readme_saida.txt",
+   "bytes": 2930,
+   "sha256": "0a9061a1ecf77203982e20b6dfebff1ec757b33f50b84eaca404aa11c30aa5e7",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_do_readme_da_custodia\\conferir_proposta_readme_saida.txt"
+  },
+  {
+   "arquivo": "revisao_do_readme_da_custodia/conferir_readme_aplicado_saida.txt",
+   "bytes": 2761,
+   "sha256": "b6827cdef4fe31d1bf3aec8b2b6c82b7744de837104900b4abfb334b87d73e06",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_do_readme_da_custodia\\conferir_readme_aplicado_saida.txt"
+  },
+  {
+   "arquivo": "revisao_do_readme_da_custodia/ler_diff_readme_renderizado.py",
+   "bytes": 6422,
+   "sha256": "257f7e9da41a86439f17c21433c6c809e06f9d2cfe28a718f8a4c9e8e2eec7b3",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_do_readme_da_custodia\\ler_diff_readme_renderizado.py"
+  },
+  {
+   "arquivo": "revisao_do_readme_da_custodia/ler_diff_readme_renderizado_saida.txt",
+   "bytes": 36539,
+   "sha256": "0c77d8980f82097ee90aacbb5316d9d80d78b08872c66e102f9b45e8781c46c0",
+   "origem": "work\\cadeia_de_selo\\v419\\revisao_do_readme_da_custodia\\ler_diff_readme_renderizado_saida.txt"
+  }
+ ],
+ "bytes_total": 372526
+}
