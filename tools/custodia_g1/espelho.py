@@ -1005,6 +1005,7 @@ def _conf_e08(ctx):
     # AO LADO (01/12/2026, claude-site-custodia; decisão do operador por bytes, decisoes\TETO_README_v416.json): era 40960 («README passou do
     # teto de 40.960 bytes (L01)»). O teto passa a 49.152 bytes, o mesmo de readme_pinado.TETO; a guarda do bloco tirado pelo teto segue abaixo.
     # AO LADO (13/12/2026, claude-site-custodia; decisoes\TETO_README_v2_13dez.json): era 49152; o teto vem de TETO_README (81.920 bytes)
+    # AO LADO (23/12/2026, claude-site-custodia; decisoes\TETO_README_v3_23dez.json): era 81920; o teto vem de TETO_README (98.304 bytes)
     if len(ctx.ler(ctx.c.TB / "README.md").encode("utf-8")) > TETO_README:
         f.append("README passou do teto de %s bytes (L01)" % format(TETO_README, ","))
     f += _verificar_leitura_ia(ctx)   # AO LADO (13/12/2026): a LEITURA/ é a do gerador
@@ -1026,7 +1027,7 @@ def _conf_e08(ctx):
 
 
 # =================================================================== E08B — os parágrafos prontos do handoff no README (L01)
-TETO_README = 81920   # AO LADO (13/12/2026; ordem do operador por bytes, sha16 ce16443033c56c9c; decisoes\TETO_README_v2_13dez.json): era 49152 (01/12), antes 40960
+TETO_README = 98304   # AO LADO (23/12/2026, claude-site-custodia; pedido do operador de 20/12 por bytes, sha16 19203b3adc448d9a; decisoes\TETO_README_v3_23dez.json): era 81920 (13/12), 49152 (01/12), antes 40960
 
 
 def _paragrafos_novos(ctx):

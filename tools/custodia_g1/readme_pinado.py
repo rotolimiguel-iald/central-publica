@@ -47,7 +47,12 @@ for _s in (sys.stdout, sys.stderr):
 # anotacao_permanente_indice_singular_portas_e_leitura_das_ias_teoremas_verbatim.txt, sha16 ce16443033c56c9c; decisoes\TETO_README_v2_13dez.json):
 # era TETO = 49152. O README passa a ser o índice singular (o signo, como ler tudo, os teoremas versão a versão); o teto sobe a 81.920 bytes
 # (80 KiB), abaixo do corte medido de ~100.000 caracteres por documento de um leitor real (19/09/2026): o README inteiro segue numa leitura só.
-TETO = 81920                       # L01 da G1: o teto do README
+# AO LADO (23/12/2026, claude-site-custodia, custódia v419; decisoes\TETO_README_v3_23dez.json; revisado pela gerência c1, mensagem de
+# 23/12/2026 em work\custodia_v419_23dez\REVISAO_C1_README_v419_23dez.txt): era TETO = 81920.
+# O operador pediu em 20/12/2026 (bytes, sha16 19203b3adc448d9a) a constante da luz e o estatuto da assinatura de Lorentz no README; com a fala
+# de 01/12 (o README pode crescer; o defeito é a informação essencial invisível e sem índice), o teto sobe ao degrau seguinte de 16 KiB, 98.304
+# bytes (96 KiB), ainda abaixo do corte medido de ~100.000 caracteres por documento (19/09/2026): o README inteiro segue numa leitura só.
+TETO = 98304                       # L01 da G1: o teto do README (23/12/2026: era 81920; ver o AO LADO acima)
 MARCA_SIGNO = "<!-- SIGNO_BETA_TGL"   # a nota permanente do signo (13/12/2026): o README sem ela não sai do gerador
 MARCA_INI, MARCA_FIM = "<!-- PORTAS:INI -->", "<!-- PORTAS:FIM -->"
 # fórmulas da régua que o README usa e o portão da G1 (textos.FORMULAS) ainda não conhece — declaradas aqui e gravadas na GUARDA.json

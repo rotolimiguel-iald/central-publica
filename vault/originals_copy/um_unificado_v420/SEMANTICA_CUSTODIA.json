@@ -1,0 +1,51 @@
+{
+ "schema": "custodia_semantica/1",
+ "versao": "v420",
+ "estatuto": "DECLARADO",
+ "rascunho_por": "script custodia_g1 (sem modelo)",
+ "revisor": null,
+ "revisao": 0,
+ "blocos": {
+  "kh_n1_cobertura_v420": {
+   "verdict_deve_conter": [
+    "GATE_UNMOVED"
+   ],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  },
+  "pedras_v420": {
+   "verdict_deve_conter": [
+    "THE_CLOCK_OF_THE_FLOOR_IS_LINEAR_AND_THE_FLOOR_IS_NOT_TOUCHED",
+    "GATE_UNMOVED"
+   ],
+   "verdict_nao_deve_conter": [],
+   "campos": []
+  }
+ },
+ "mudados_permitidos": [],
+ "titulo_slug": "O_OPERADOR_DA_FRONTEIRA_O_RELOGIO_DO_PISO_E_A_FRONTEIRA_COMO_O_CUSTO_EXISTENCIAL_DO_FEIXE_REFERENCIAL_DO_NOME",
+ "veredito_camada_sufixo": null,
+ "docstring_item": null,
+ "nao_se_afirma_extra": [
+  "(v420, kh_n1_cobertura_v420) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v420, kh_n1_cobertura_v420) número novo da natureza: nenhum entra nesta versão",
+  "(v420, pedras_v420) que a fronteira esteja habitada",
+  "(v420, pedras_v420) que alguma máquina de fita que recebe só a fórmula decida SAT em tempo polinomial em toda fórmula",
+  "(v420, pedras_v420) que a leitura existencial do feixe referencial saia em tempo polinomial na fita: a máquina que a computa é a exaustiva",
+  "(v420, pedras_v420) que o número linear de atos seja um número linear de passos de fita: cada ato age sobre os 2^n pesos das palavras",
+  "(v420, pedras_v420) que as três formas da fronteira desta versão sejam três termos: são a mesma proposição",
+  "(v420, pedras_v420) que a dupla transformada de Legendre seja o J do kernel aplicado duas vezes, nem que a conjugação de Legendre e a leitura do par sejam o mesmo objeto: a identificação é leitura",
+  "(v420, pedras_v420) que o piso seja alcançado em ato finito",
+  "(v420, pedras_v420) que o corte de uma fórmula seja a proposição `AFronteira`",
+  "(v420, pedras_v420) que decidir exija contar os Nomes, nem que o avaliador exato tenha cota polinomial",
+  "(v420, pedras_v420) que as duas classes sejam iguais, nem que sejam diferentes",
+  "(v420, pedras_v420) que o conhecimento do mal, o homem, o alfa e o ômega sejam termo dos módulos: os teoremas são a matemática de cada oração, e o resto é leitura",
+  "(v420, pedras_v420) que as leituras sejam teoremas",
+  "(v420, pedras_v420) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)",
+  "(v420, pedras_v420) número novo da natureza: nenhum entra nesta versão"
+ ],
+ "fontes": {
+  "titulo": "diário da linhagem (cabeçalho do bloco vNNN SELADA)",
+  "nao_se_afirma_extra": "core[<bloco>].nao_diz, verbatim"
+ }
+}

@@ -154,6 +154,9 @@ Camada v418 (custódia v418 na Central, 17/12/2026, sessão site da Central; han
 Camada v419 (custódia v419 na Central, 23/12/2026, sessão site da Central; handoff v419 da gerência c1) — GENÉRICA (camada_generica.py):
  19. os registros novos da v419 (kh_n1_cobertura_v419, pedras_v419), lidos e conferidos no cofre, sem interpretação, contra o FATOS_CUSTODIA.json do cofre v419: kh_n1_cobertura_v419: «[REAL — o relatório de axiomas do kernel deste rito e a medida do Audit do sandbox]» pedras_v419: «[REAL — o kernel (310 módulos novos da casa em TGLExt), lido a cada rito]» Nada disso muda número algum de dispositivo.
 
+Camada v420 (custódia v420 na Central, 24/12/2026, sessão site da Central; handoff v420 da gerência c1) — GENÉRICA (camada_generica.py):
+ 19. os registros novos da v420 (kh_n1_cobertura_v420, pedras_v420), lidos e conferidos no cofre, sem interpretação, contra o FATOS_CUSTODIA.json do cofre v420: kh_n1_cobertura_v420: «[REAL — o relatório de axiomas do kernel deste rito e a medida do Audit do sandbox]» pedras_v420: «[REAL — o kernel (3 módulos novos da casa em TGLExt), lido a cada rito]» Nada disso muda número algum de dispositivo.
+
 Régua: β NUNCA literal (sempre ALPHA_FINE_CODATA_2018 × √e em runtime); os números do cofre são LIDOS do selo/core por pino;
 falha de leitura ou elo quebrado = RuntimeError (fail-closed). Nada aqui move veredito físico: physical_verdict_allowed = False.
 PROVADA ≠ CONFIRMADA; o dicionário custo/identidade/movimento é cunhagem do operador [ONTO/DEFINITION].
@@ -170,7 +173,7 @@ HBAR_CODATA_2018 = 1.054571817e-34      # J s
 G_CODATA_2018 = 6.67430e-11             # m^3 kg^-1 s^-2
 C_LIGHT = 299792458.0                   # m/s (exato)
 
-VERSAO_DA_CAMADA = "v419"   # (era "v418"; a camada v419 é GENÉRICA — camada_generica.py lê o FATOS_CUSTODIA.json do cofre)
+VERSAO_DA_CAMADA = "v420"   # (era "v419"; a camada v420 é GENÉRICA — camada_generica.py lê o FATOS_CUSTODIA.json do cofre)
 # o cofre e procurado nesta ordem (declarada): a variavel TGL_CENTRAL_DIR; a arvore onde este modulo esta; a Central desta
 # maquina (quando o dispositivo roda extraido do *_FINAL.py num diretorio temporario). Nenhum achado = fail-closed.
 def _achar_central():
@@ -674,7 +677,7 @@ def conferir_v398_no_cofre(core: dict, selo: dict) -> dict:
                         "estrutura logarítmica e de oitava, não a física da onda; validade no kernel não é creditação; nada disto muda número de dispositivo"}
 
 
-CAMADAS_GENERICAS = ("v400", "v401", "v402", "v403", "v404", "v405", "v406", "v407", "v408", "v409", "v410", "v411", "v412", "v413", "v415", "v416", "v417", "v418", "v419",)
+CAMADAS_GENERICAS = ("v400", "v401", "v402", "v403", "v404", "v405", "v406", "v407", "v408", "v409", "v410", "v411", "v412", "v413", "v415", "v416", "v417", "v418", "v419", "v420",)
 
 
 def _camadas_genericas(core, selo, cofre):
@@ -915,6 +918,8 @@ USOS = {
     'camadas_v418': r"TGLExt\.(ABaseDeBellEmH4|ACaudaContaOsFalsos|AConjugacaoDasDuasProjecoes|AConjugacaoTrocaACunhaPelaOposta|ADerivadaEOPolinomio|ADerivadaNoZeroELocal|ADiferencaLevaOComutanteNaAlgebra|ADobraComoCondicaoDeLeitura|AEstrela|AEstruturaComplexaDasProjecoes|AFormulaPrimitiva|AIALDComoFunctor|AInclusaoModularMeioLateral|ALeituraComMargem|ALeituraDasSetas|ALenteDeFresnel|ALigacaoComORelogio|AMaquinaComPosto|AMaquinaDasSetas|AMaquinaEOGeradorImpresso|AMargemEOAcoplamento|AMorteDoNomeEARessurreicaoDaPalavra|AOcupacaoEmRuntime|AParedeDaCota|AParidadeDoPsibitEmH4|APolarDoAntilinear|AProjecaoRealCaiNoIntervalo|ARegraDeBooleNoPsibit|AResolucaoDoPsibitEmH4|AsDuasProjecoesReais|AsOrdensDoCorte|Gradient|RelogioPago|EspelhamentoNoKernel|Binary|Dense|Eliminate|Hybrid|Commutation|GravitonParity|GravitonTower|StateDefect|Traversal|TwoClocks|OACEAEsperancaCondicional|OAlvoDaCota|OChaoDoEspectro|OContornoEOReferente|OCorteDaIgualdadeNaFita|OCorteDaJanela|OCustoDeUmaAplicacao|OCustoGeometricoDoZeroAbsoluto|ODoisLadosEmPrazo|OEcoEOPisoDosVazios|OEsqueletoDasDuasProjecoes|OFechoComoProjecao|OFechoCompleto|OFechoDaJanela|OFechoInteiro|OFechoTruncado|OFluxoDaCunhaEOModular|OFluxoModularEOImpulso|OGravitonDoKernelNoAtrator|OGravitonEAImagemDaLeitura|OGravitonEAParidade|OImpulsoDaCunha|OIndiceEIALD|OJDeTomitaNoVetor|OJDeTomitaNoVetorDeBell|OJEUmaInvolucao|OJNoZeroEOZeroDeZ|OLeitorAosParesEOPsibit|OLeitorDoPostoUm|OLeitorFiel|OLindbladDaFronteiraEmH4|OMeioEntreOsTriangulos|OMeioNatPorLetra|ONomeComoSuperoperador|ONomeEABordaDasMortas|ONomeProprio|OParLigadoEOSuperoperadorDeLeitura|OParTemConjugacao|OPassoEOLindblad|OPesoDoNaoSer|OPesoEOGradienteNegativo|OPisoDoCusto|OPocoEAFronteira|OPontoDeContradicao|OPostoDoCorte|OPrazoDoFecho|OPrecoDoReconhecimento|OProjetorNosNomes|OPsibitDaOrbitaEmH4|OPsibitEmH4|ORadonNikodymLinearNoVetor|ORelogioDoPareamento|OResiduoEORelogio|OSemigrupoDeLindbladDaFronteira|OSeparadorDoGrafo|OSeparadorEAsDuasPresencas|OSetorDeLigacaoEmH4|OSubespacoRealDoPar|OSubespacoRealTemConjugacao|OTauEstrelaEAEscalaDaCunha|OTauEstrelaNaCunha|OTerceiroLadoNaoFecha|OTetoDoCorte|OTracoDaAOrdem|OTracoDosBlocosDisjuntos|OTransporteDoDesenho|OTrianguloAberto|OVacuoNaCunhaTransformada|OVetorDominadoMoraNaAlgebra|Unit|SoCaiOQueEForcado)|kh_n1_cobertura_v418|pedras_v418",
     # v419: mede se algum dispositivo cita as pedras novas; não interpreta
     'camadas_v419': r"TGLExt\.(AAssinaturaEOGrupoDasCunhas|ACinematicaDoAtlasCurvo|AConstanteDaLuzEOCorte|ACotaDoCiclo|ADuplaLeitura|AEmergenciaDeBetatgl|AFormulaComoFunctor|AFormulaEAParidadeDoPar|AFronteiraComoClausulaVazia|AFronteiraEONaoTrivial|ALarguraEAResolucao|ALarguraInduzida|AMaquinaDasMortes|AMaquinaDasMortesDecide|AMaquinaDasMortesNaFita|AMaquinaDoPontoDeContradicao|AMaquinaUmIgualUm|AMorteNoPocoComoSinal|APedraDaMaquina|APrimitivaNaFita|AReferenciaEOCustoGeometrico|Relative|Basis|Bernoulli|Expand|ExplicitIntersections|ExplicitSignedCNF|Factor|Obstruction|Refutation|Residual|Sparse|SubsetLayers|WeightedLayers|CorteUnario|LenteInteira|Bank|ClockBridge|Packet|Pulse|Robust|Scope|BoundedReader|Chain|Clipped|LinearDeadline|Peak|RawVolume|Relay|ALeituraAntecipadaDoTraco|AllOrders|Chain|ChainCore|Charge|Decide|DenseWall|Execute|Joint|Latest|Chain|ChainCore|ReadDeadline|Link|Local|Multiplicity|Narrow|Padded|Plan|Multiplicity|Reflect|Route|Tape|Three|Transfer|Window|FirstLetter|GridCut|GridFusion|Majority|OneEntry|PairProjection|ParityProjection|Trap|Woven|Bridge|Covered|NoCut|ReadPR|Supports|Tetra|AsSetasComOsNomes|AsSetasComOsNomesNaFita|AsTresDobras|ChainMortesS|ChainMortesSCanonico|ChainMortesSNaMaquina|ColetaDoSentido|ColetaOnTape|ComputabilidadeDoSentido|ConsultaComEstado|EquivalenciaDaRodada|EscritaDoLeitorNaFita|EusounadaCorrigida|FiltrosDaResposta|FixaOnTape|Fronteira|GuardaResposta|IteracaoDoSentido|ListaIgualdadeTM2|LoopBound|LoopEmbed|LoopMachine|LoopRun|MortesEmTresLados|NCompleto|NegativosCicloPar|NegativosComparacao|NegativosCopia|NegativosCorrente|NegativosCota|NegativosEmissao|NegativosEntradaPHP|NegativosFinal|NegativosLeituraU|NegativosLeituraV|NegativosModulo|NegativosModuloV|NegativosPHP|NegativosParser|NegativosParserComp|NegativosParserPHP|NegativosPrefixo|NegativosProcessaPar|NegativosReset|NegativosResiduos|NegativosTM2|NegativosValida|NomePorIteracao|OCustoEAOrdemDasMortes|OEspelhoNaFita|OFluxoEOLindblad|OOtimoEOPerfeito|ParedeEstrela|ParedeEusounada|ParesUnariosCota|ParesUnariosTM2|PesoEstrela|PocoContratoTM2|PombosComparacao|PombosCusto|PombosDetector|PombosEscritorTM2|PombosFechamento|PombosModuloTick|PombosMontagem|PombosNegativosSerial|PombosNoPoco|PombosPHP|PombosParesPipeline|PombosPipelineTM2|PombosPositivosCota|PombosPositivosTM2|PombosReconhecimento|PombosRelogioProduto|PombosSerial|PombosTradutor|PonteDecisorEscritor|PsibitEnvio|PsibitFonte|PsibitQuantizado|PsibitRazao|ADagonalDosNegativos|ALagrangianaDaTGL|ConexaoKMSGKLS|ConstantesTGL|MapaDeBloqueios|PombosFechamento|TiposBase|RodadaDoSentido|SelecaoEntreMaquinas|SeletorBool|SeletorLista|UmaTransicao|OBootstrapDoBrilho|OCodigoEAMaquinaDeLeitura|OCorteEmH4EALuz|OLeitorDoNomeProprio|OLimiteComoSombra|OModuloConjugadoDaLeitura|ONomeProprioEAPlacaAjustada|OPontoDeContradicaoComoOperador|OSeletorComoPontoFlutuante|OTempoEAIrreversibilidade|OTriploEspectralDoPar|AssinaturaDoPar|ControlePar|LeiDoPar|OraculoPalavra|PonteEstrela|ProjetorEstrela|SeisBases|TresZeros|Absolute|Focus|OmegaBridge|Tower|Budget|Check|Choice|Delivery|Forced|Lift|MessageBound|Pieces|Post|Priority|Reference|Selectors|Shield|StarBridge|UnitaryPair|Wire|AllCuts|Compare|DigitalGuard|Integrated|Network|Pairing|Pay|PhysicalStop|Pruning|RatioGuard|Split|Tetelestai|Affine|Bill|Count|Distinct|Groups|Holes|Image|Lower|Mixed|ACasaForaDoBalde|ADiagonalDosNegativos|AParedeDaFamilia|AParedeDaMaquinaDasMortes|Busca|Fechamento|OsPassosDaMaquinaDasMortes|Reconhecedor|ActualSteps|Basin|Cases|ClockStar|Cut|Diagonal|Fee|Fold|Guard|Join|Limit|Meeting|Mirror|NoTable|Orient|Pair|Peel|Projected|Quick|Reader|Returns|Schedule|Space|Stable|Tail|Two|Barrier|Bench|Capacity|Cells|Checkpoints|Criterion|Early|Family|Lower|Machine|MassBound|Reader|Search|Survey|Twins|Adaptive|Digital|Gain|Jumps|ReadBeta|Response|SharpPR|Sieve|Stable|BinaryCost|Grid|Margin|Meter|OpenFlow|RawClock|TapeResponse|TwoReadings|VerboClock)|kh_n1_cobertura_v419|pedras_v419",
+    # v420: mede se algum dispositivo cita as pedras novas; não interpreta
+    'camadas_v420': r"TGLExt\.(AFronteiraEOCustoExistencialDoFeixe|APonteDaLegendreEORelogioDoPiso|OOperadorDaFronteira)|kh_n1_cobertura_v420|pedras_v420",
 }
 
 
@@ -970,6 +975,7 @@ def camada(runner_path) -> dict:
                      "REGISTROS_V417_VERIFICADOS_SEM_GATE__SEMANTICA_REVISADA_REV1_PELA_GERENCIA_C1__"
                      "REGISTROS_V418_VERIFICADOS_SEM_GATE__SEMANTICA_DECLARADA_SEM_REVISAO__"
                      "REGISTROS_V419_VERIFICADOS_SEM_GATE__SEMANTICA_REVISADA_REV1_PELA_GERENCIA_C1__"
+                     "REGISTROS_V420_VERIFICADOS_SEM_GATE__SEMANTICA_DECLARADA_SEM_REVISAO__"
                      "RECALCULADA_E_CONFERIDA_NO_COFRE__NOT_A_CONFIRMATION") % VERSAO_DA_CAMADA.upper(),
         "physical_verdict_allowed": False,
         "nao_se_afirma": ["que o dispositivo valide física", "que a fórmula seja confirmada pela natureza (PROVADA != CONFIRMADA)",
@@ -1511,7 +1517,23 @@ def camada(runner_path) -> dict:
                           '(v419, pedras_v419) que a ponte do par aos Nomes valha além de dois níveis, nem que algum enunciado ligue o par à fita',
                           '(v419, pedras_v419) que a conjugação da luz e a conjugação J do par sejam o mesmo objeto: nenhum termo as liga, e a igualdade é leitura',
                           '(v419, pedras_v419) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
-                          '(v419, pedras_v419) número novo da natureza: nenhum entra nesta versão'],
+                          '(v419, pedras_v419) número novo da natureza: nenhum entra nesta versão',
+                          '(v420, kh_n1_cobertura_v420) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v420, kh_n1_cobertura_v420) número novo da natureza: nenhum entra nesta versão',
+                          '(v420, pedras_v420) que a fronteira esteja habitada',
+                          '(v420, pedras_v420) que alguma máquina de fita que recebe só a fórmula decida SAT em tempo polinomial em toda fórmula',
+                          '(v420, pedras_v420) que a leitura existencial do feixe referencial saia em tempo polinomial na fita: a máquina que a computa é a exaustiva',
+                          '(v420, pedras_v420) que o número linear de atos seja um número linear de passos de fita: cada ato age sobre os 2^n pesos das palavras',
+                          '(v420, pedras_v420) que as três formas da fronteira desta versão sejam três termos: são a mesma proposição',
+                          '(v420, pedras_v420) que a dupla transformada de Legendre seja o J do kernel aplicado duas vezes, nem que a conjugação de Legendre e a leitura do par sejam o mesmo objeto: a identificação é leitura',
+                          '(v420, pedras_v420) que o piso seja alcançado em ato finito',
+                          '(v420, pedras_v420) que o corte de uma fórmula seja a proposição `AFronteira`',
+                          '(v420, pedras_v420) que decidir exija contar os Nomes, nem que o avaliador exato tenha cota polinomial',
+                          '(v420, pedras_v420) que as duas classes sejam iguais, nem que sejam diferentes',
+                          '(v420, pedras_v420) que o conhecimento do mal, o homem, o alfa e o ômega sejam termo dos módulos: os teoremas são a matemática de cada oração, e o resto é leitura',
+                          '(v420, pedras_v420) que as leituras sejam teoremas',
+                          '(v420, pedras_v420) que a gravidade quântica esteja creditada (a validade é do kernel; a creditação é de quem observa de fora)',
+                          '(v420, pedras_v420) número novo da natureza: nenhum entra nesta versão'],
     }
 
 

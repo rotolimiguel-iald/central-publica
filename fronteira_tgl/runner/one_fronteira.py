@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""FRONTEIRA TEORICA TGL v82 — auto-auditoria honesta do fechamento, SINCRONIZADA ao um.py v419.
+"""FRONTEIRA TEORICA TGL v83 — auto-auditoria honesta do fechamento, SINCRONIZADA ao um.py v420.
 
 A fundacao teorica das 16 patentes e' a TGL. Este runner:
   (1) RE-VERIFICA ao vivo e offline o nucleo do fechamento (a cadeia de operadores) — as
@@ -460,12 +460,12 @@ NAO se moveu -- passou a DECLARAR O PROPRIO ALCANCE):
 
 O RE-PIN v206 -> v214 (REPIN v30 -> v31 do runner; O RENOME v209 + O BIRKHOFF PLENO +
 AS PEDRAS v213/v214 TheIALDInTheTower e TheTrueWitness):
-  A custodia viva passou a ser vault/originals_copy/um_unificado_v419. O RENOME v209: o selo
+  A custodia viva passou a ser vault/originals_copy/um_unificado_v420. O RENOME v209: o selo
   NAO se chama mais um_grande_atrator_selo.json — e' um_absoluto_selo.json (e o JSON canonico
   e' um_absoluto.json); o runner le os DOIS pelos nomes novos. Os pins (um.py, timestamp,
   result_hash/mundo, gate) sao LIDOS DO SELO DA CUSTODIA EM RUNTIME por codigo — nenhum hash
   digitado; leitura falhada = sentinela impossivel = TODAS as conferencias reprovam
-  (fail-closed). O arco v207-v212 entrou no kernel (3404 arquivos formais no manifesto v419; entre
+  (fail-closed). O arco v207-v212 entrou no kernel (3407 arquivos formais no manifesto v420; entre
   eles TheSchwarzschildUniqueness/TheCoordinateBridge/TheFullBirkhoff/TheCrownedCascade). A
   SOMBRA DA v32 (IMPLEMENTADA nesta versao, fail-closed): shadow_the_full_birkhoff: o BIRKHOFF PLENO re-derivado OFFLINE — as
   DUAS integrais primeiras (mu = r(1-1/B) e Sigma = A.B constantes), a PONTE COORDENADA
@@ -480,7 +480,7 @@ AS PEDRAS v213/v214 TheIALDInTheTower e TheTrueWitness):
   (LIDO do stdout selado): a conferencia da estacao virou COERENCIA (escritos+inalterados ==
   arquivos do manifesto), nao numero cravado. Beta jamais entra no setor Birkhoff (zero-free).
 
-Fonte canonica sincronizada (custodia): um.py unificado v419 (pin, selo/timestamp e
+Fonte canonica sincronizada (custodia): um.py unificado v420 (pin, selo/timestamp e
 result_hash LIDOS do selo um_absoluto_selo.json em runtime — ver o bloco pos-CUSTODY_DIR),
 fail-closed selado (negative_probes por returncode).
 VEREDITO de fechamento (lido da origem): TGL_QG_MODEL_FORMALLY_CLOSED__NATURE_TEST_COMPLETED_WITHIN_LOCAL_BULK_AT_AVAILABLE_SENSITIVITY__MORE_SENSITIVE_DATA_COULD_REVISE
@@ -546,7 +546,7 @@ C_KM_S = 299792.458                              # velocidade da luz (km/s) — 
 HERE = Path(__file__).resolve().parent
 PATENT_DIR = HERE.parent                        # fronteira_tgl/
 CENTRAL_DIR = PATENT_DIR.parent                 # Central de Patentes/
-CUSTODY_DIR = CENTRAL_DIR / "vault" / "originals_copy" / "um_unificado_v419"
+CUSTODY_DIR = CENTRAL_DIR / "vault" / "originals_copy" / "um_unificado_v420"
 np_trapz = (np.trapezoid if hasattr(np, "trapezoid") else np.trapz)   # trapezoid (numpy>=2); trapz removido em 2.5
 
 # --------------------------------------------------------------------------- pins LIDOS DO SELO
@@ -6457,6 +6457,12 @@ def _medir_v419_custodia():
     return _custodia_generica("v419", "v418")
 
 
+def _medir_v420_custodia():
+    """v67 (custodia v420, G1): o COFRE v420 contra o COFRE v419, lidos PELO NOME (exata para sempre); expectativas congeladas em FATOS_CUSTODIA.json
+    do cofre v420 (sha256 pinado no CUSTODY_MANIFEST) e a semantica revisada ao lado; DOIS CETICOS. physical_verdict_allowed=False."""
+    return _custodia_generica("v420", "v419")
+
+
 def shadow_the_station(core, selo):
     """v170 [A ESTACAO: pedra TGLExt/TheStation.lean -- station_never_closes +
     photon_neutrino_discriminant]. A cirurgia v169 -> v170 foi ADITIVA PROVADA POR INVERSA
@@ -6786,6 +6792,7 @@ def shadow_the_station(core, selo):
         "custodia_v417": _medir_v417_custodia(),
         "custodia_v418": _medir_v418_custodia(),
         "custodia_v419": _medir_v419_custodia(),
+        "custodia_v420": _medir_v420_custodia(),
         "nao_se_afirma": ["o TUNEL LUMINODINAMICO como teorema fisico (e' [CONJECTURE] do operador, "
                           "medida no livro-razao 139_-141_; NAO move nenhuma flag)",
                           "'QG confirmada' (CONFIRMED/PROVED afirmativos PROIBIDOS; pedra 112: "
@@ -8750,13 +8757,17 @@ def main():
     v65_pass = station["custodia_v418"]["pass"]
     # v66 (v82): A CUSTODIA v419 -- o cofre v419 contra o v418, pelo nome (pedra generica G1); dois ceticos.
     v66_pass = station["custodia_v419"]["pass"]
+    # v67 (v83): A CUSTODIA v420 -- o cofre v420 contra o v419, pelo nome (pedra generica G1); dois ceticos.
+    v67_pass = station["custodia_v420"]["pass"]
     all_pass = bool(v1_pass and v2_pass and v3_pass and v4_pass and v7_pass and v9_pass
                     and v10_pass and v11_pass and v12_pass and v12b_pass and v13_pass and v14_pass
                     and v15_pass and v16_pass and v17_pass and v19_pass and v20_pass and v21_pass
                     and v22_pass and v23_pass and v24_pass and v25_pass and v27_pass
-                    and v28_pass and v29_pass and v30_pass and v31_pass and v32_pass and v33_pass and v34_pass and v35_pass and v36_pass and v37_pass and v38_pass and v39_pass and v40_pass and v41_pass and v42_pass and v43_pass and v44_pass and v45_pass and v46_pass and v47_pass and v48_pass and v49_pass and v50_pass and v51_pass and v52_pass and v53_pass and v54_pass and v55_pass and v56_pass and v57_pass and v58_pass and v59_pass and v60_pass and v61_pass and v62_pass and v63_pass and v64_pass and v65_pass and v66_pass)
+                    and v28_pass and v29_pass and v30_pass and v31_pass and v32_pass and v33_pass and v34_pass and v35_pass and v36_pass and v37_pass and v38_pass and v39_pass and v40_pass and v41_pass and v42_pass and v43_pass and v44_pass and v45_pass and v46_pass and v47_pass and v48_pass and v49_pass and v50_pass and v51_pass and v52_pass and v53_pass and v54_pass and v55_pass and v56_pass and v57_pass and v58_pass and v59_pass and v60_pass and v61_pass and v62_pass and v63_pass and v64_pass and v65_pass and v66_pass and v67_pass)
     if all_pass:
-        verdict = ("FRONTEIRA_SINCRONIZADA_V419"
+        verdict = ("FRONTEIRA_SINCRONIZADA_V420"
+                   "__V420_O_OPERADOR_DA_FRONTEIRA_O_RELOGIO_DO_PISO_E_A_FRONTEIRA_COMO_O_CUSTO_EXISTENCIAL_DO_FEIXE_REFERENCIAL_DO_NOME__COFRE_V420_CONTRA_O_V419_PELO_NOME__2_BLOCOS_NOVOS_VERIFICADOS_NENHUM_MOVE_O_GATE__116_BANDEIRAS__ESCADA_35449_DE_35449_BANDEIRAS__KERNEL_3407_119339_NO_TRIO__SEMANTICA_DECLARADA_SEM_REVISAO__REGISTRO_459_COM_OS_457_DA_V419_E_5_MUDADOS_DITOS__DOIS_CETICOS__GATE_INALTERADO"
+                   "__V419"
                    "__V419_A_CONSTANTE_DA_LUZ_COMO_A_IMAGEM_DO_CORTE_INTEIRO_E_BETA_TGL_COMO_O_CORTE_DO_RETORNO_DO_SEU_ECO_A_ASSINATURA_DE_LORENTZ_FORCADA_PELO_PAR_E_PELO_GRUPO_DAS_CUNHAS_A_MAQUINA_DAS_MORTES_NA_FITA_A_PAREDE_DAS_FAMILIAS_E_O_NOME_PROPRIO_POR_PARIDADE_COM_A_PLACA_AJUSTADA_POR_CONTAGEM__COFRE_V419_CONTRA_O_V418_PELO_NOME__2_BLOCOS_NOVOS_VERIFICADOS_NENHUM_MOVE_O_GATE__7428_BANDEIRAS__ESCADA_35333_DE_35333_BANDEIRAS__KERNEL_3404_119207_NO_TRIO__SEMANTICA_REVISADA_REV1_PELA_GERENCIA_C1__REGISTRO_457_COM_OS_455_DA_V418_E_6_MUDADOS_DITOS__DOIS_CETICOS__GATE_INALTERADO"
                    "__V418"
                    "__V418_A_PAREDE_DA_COTA_DO_LEITOR_EM_TEOREMA_O_CUSTO_DE_RECONHECER_E_O_SEU_PISO_EM_BETA_TGL_AS_CUNHAS_DO_MAXWELL_LIVRE_NO_ESPACO_PLANO_O_PSIBIT_O_LINDBLAD_DA_FRONTEIRA_E_O_GRAVITON_EM_DIMENSAO_FINITA_E_A_ROTA_DE_TOMITA_TAKESAKI__COFRE_V418_CONTRA_O_V417_PELO_NOME__2_BLOCOS_NOVOS_VERIFICADOS_NENHUM_MOVE_O_GATE__2894_BANDEIRAS__ESCADA_27905_DE_27905_BANDEIRAS__KERNEL_3094_105715_NO_TRIO__SEMANTICA_DECLARADA_SEM_REVISAO__REGISTRO_455_COM_OS_453_DA_V417_E_5_MUDADOS_DITOS__DOIS_CETICOS__GATE_INALTERADO"
@@ -9050,7 +9061,7 @@ def main():
     (out / f"fronteira_{ts}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(f"[fronteira v7] beta = alpha*sqrt(e) = {beta:.15f} (nunca literal)")
-    print(f"[fronteira v30] CUSTODIA um.py v419: pin {'OK' if custody['um_py_pin_ok'] else 'FALHOU'} ({custody.get('um_py_sha256_live','')[:8]}) | {custody['files_checked']} artefatos conferidos | mismatches={len(custody['mismatches'])} | divergencias DECLARADAS={len(custody.get('declared_divergences', []))} | fail-closed SELADO={custody.get('fail_closed_selftest_sealed')}")
+    print(f"[fronteira v30] CUSTODIA um.py v420: pin {'OK' if custody['um_py_pin_ok'] else 'FALHOU'} ({custody.get('um_py_sha256_live','')[:8]}) | {custody['files_checked']} artefatos conferidos | mismatches={len(custody['mismatches'])} | divergencias DECLARADAS={len(custody.get('declared_divergences', []))} | fail-closed SELADO={custody.get('fail_closed_selftest_sealed')}")
     print(f"[fronteira v7] KERNEL: {kernel.get('kernel_verdict')} | escada = {kernel.get('ladder_n_theorems')} teoremas ext_* limpos | flag EPISTEMICA full_TGL_witness_constructed (ERRATA v357: NAO e' a estatica)={kernel.get('lean_kernel_full_witness_constructed')} (False = honesto, v61 ETERNO). ⚠ v135: a testemunha-LAYER DINAMICA (transporte) + a WedgeNet AQFT FORAM construidas [KNOWN-COMPOSED] — ver internal_closure; NAO a estatica.")
     print(f"[fronteira v7] SALTO v39->v60: graviton spin-2 -> {'PASS' if gspin2['pass'] else 'FAIL'} | Page -> {'PASS' if page['pass'] else 'FAIL'} | no_full_witness -> {'PASS' if nofw['pass'] else 'FAIL'}")
     print(f"[fronteira v7] SALTO v60->v64: solda 4D [K1,K2]=-J3 -> {'PASS' if sol4d['pass'] else 'FAIL'} | A JOIA: peso do modo zero = {zmw['zero_mode_weight']:.10f} = om(I) -> {'PASS' if zmw['pass'] else 'FAIL'}")
